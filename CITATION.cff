@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "Certified Patch Bounds: Finite-Patch Holographic Stability, Regular Cores, and Real-Sky Benchmarks"
+message: "If you reference this repository, its certified bounds, or its observational benchmarks, please cite it as below."
+type: software
+authors:
+  - alias: "uptimelord"
+repository-code: "https://github.com/uptimelord/certified-patch-bounds"
+version: "0.6.0"
+date-released: "2026-12-05"
+keywords:
+  - finite-patch holography
+  - regular black holes
+  - gravitational stability bounds
+  - dark matter
+  - MIT bag model
+  - Stieltjes moment problem
+abstract: >-
+  A self-certified numerical and algebraic framework testing regular r = 0 gravitational cores
+  against finite S^1 x S^2 boundary-value ODE stability, Wick conformal Hessian positivity,
+  260-digit centered Stieltjes Hankel Gram-matrix LDLT certificates, positive cosmological
+  constant Nariai bounds, and real-sky dark-matter, ordinary-matter, and Standard Model
+  compatibility checks.

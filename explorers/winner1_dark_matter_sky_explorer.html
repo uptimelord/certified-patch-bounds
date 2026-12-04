@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Winner #1 Real-Sky Dark-Matter Explorer (3-Squeeze Bullseye)</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #475569;
+    --teal: #0f766e;
+    --teal-soft: #ccfbf1;
+    --green: #15803d;
+    --green-bg: #dcfce7;
+    --green-border: #86efac;
+    --amber: #b45309;
+    --amber-bg: #fef3c7;
+    --amber-border: #fcd34d;
+    --red: #b91c1c;
+    --red-bg: #fee2e2;
+    --red-border: #fca5a5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 22px 16px 48px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%);
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  }
+  .kicker {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--teal);
+    background: var(--teal-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: 25px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 14.5px; max-width: 860px; }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 22px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+  }
+  .squeeze-bar {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 20px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .squeeze-toggles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 18px;
+    align-items: center;
+  }
+  .chk-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #0f172a;
+    cursor: pointer;
+    user-select: none;
+  }
+  .chk-label input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--teal);
+    cursor: pointer;
+  }
+  .leak-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .leak-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-right: 4px;
+  }
+  .leak-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .leak-btn.active {
+    background: #0f766e;
+    border-color: #0f766e;
+    color: #ffffff;
+  }
+  .window-pill {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: #ecfdf5;
+    border: 1px solid #6ee7b7;
+    color: #065f46;
+    font-size: 13.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .window-pill.empty {
+    background: #fef2f2;
+    border-color: #fca5a5;
+    color: #991b1b;
+  }
+  .presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 14px;
+  }
+  .preset-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #1e293b;
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 12.8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .preset-btn:hover { border-color: var(--teal); background: #f0fdfa; color: var(--teal); }
+  .preset-btn.active { background: var(--teal); border-color: var(--teal); color: #ffffff; }
+  .preset-btn.star { border-color: #f59e0b; background: #fffbeb; color: #92400e; }
+  .preset-btn.star.active { background: #d97706; border-color: #d97706; color: #ffffff; }
+  .preset-btn.blocked { border-color: #cbd5e1; background: #f8fafc; color: #64748b; }
+  .preset-btn.blocked.active { background: #475569; border-color: #475569; color: #ffffff; }
+  .slider-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 8px 0 6px;
+  }
+  .slider-row label { font-weight: 700; font-size: 14px; min-width: 125px; }
+  input[type="range"] { flex: 1; accent-color: var(--teal); height: 8px; cursor: pointer; }
+  .slider-readout {
+    min-width: 155px;
+    text-align: right;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--teal);
+  }
+  .verdict {
+    border-radius: 12px;
+    padding: 13px 16px;
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    border: 1px solid transparent;
+  }
+  .verdict.pass { background: var(--green-bg); border-color: var(--green-border); color: #14532d; }
+  .verdict.warn { background: var(--amber-bg); border-color: var(--amber-border); color: #78350f; }
+  .verdict.fail { background: var(--red-bg); border-color: var(--red-border); color: #7f1d1d; }
+  .verdict-title { font-size: 15.5px; font-weight: 800; }
+  .verdict-sub { font-size: 13.3px; margin-top: 2px; opacity: 0.93; }
+  .verdict-pill {
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+    white-space: nowrap;
+  }
+  .svg-wrap { margin-top: 12px; width: 100%; overflow-x: auto; }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+    gap: 13px;
+    margin-bottom: 16px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 15px 17px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.025);
+  }
+  .card-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .card-big { font-size: 19px; font-weight: 800; color: var(--text); line-height: 1.25; margin-bottom: 5px; }
+  .card-detail { font-size: 12.8px; color: var(--muted); }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.2px; color: #334155; }
+  .gates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 11px;
+  }
+  .gate {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 13px;
+    display: flex;
+    gap: 11px;
+    align-items: flex-start;
+    background: #f8fafc;
+  }
+  .gate.ok { background: #f0fdf4; border-color: #bbf7d0; }
+  .gate.bad { background: #fef2f2; border-color: #fecaca; }
+  .gate.off { background: #f8fafc; border-color: #e2e8f0; opacity: 0.68; }
+  .badge {
+    flex-shrink: 0;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 999px;
+    margin-top: 2px;
+  }
+  .gate.ok .badge { background: #16a34a; color: #ffffff; }
+  .gate.bad .badge { background: #dc2626; color: #ffffff; }
+  .gate.off .badge { background: #94a3b8; color: #ffffff; }
+  .gate-title { font-size: 13.5px; font-weight: 700; color: var(--text); }
+  .gate-desc { font-size: 12.3px; color: var(--muted); margin-top: 2px; }
+  .theorem-box {
+    background: linear-gradient(135deg, #fffbeb 0%, #f0fdfa 100%);
+    border: 1px solid #fcd34d;
+    border-radius: 14px;
+    padding: 15px 19px;
+    margin-top: 16px;
+  }
+  .theorem-box h3 { margin: 0 0 5px; font-size: 15px; color: #78350f; }
+  .theorem-box p { margin: 0; font-size: 13.3px; color: #334155; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Winner #1 · 3-Squeeze Real-Sky Bullseye Explorer</div>
+    <h1>Watch 27 Orders of Magnitude Shrink Down to One Eyelash</h1>
+    <p>
+      Flip the three squeezes below on or off to see how the wide-open "pollen-to-asteroid" window collapses down to a sharp, testable target around the weight of a single human eyelash — right where next-generation underground tanks and quantum gravity sensors are about to look.
+    </p>
+  </header>
+
+  <section class="panel">
+    <div class="squeeze-bar">
+      <div class="squeeze-toggles">
+        <label class="chk-label">
+          <input type="checkbox" id="sqBigBang" checked />
+          Squeeze 1: Big Bang Baking (&le; 4.5 g)
+        </label>
+        <label class="chk-label">
+          <input type="checkbox" id="sqNatural" checked />
+          Squeeze 2: Normal Force Grip (26&ndash;105 &mu;g)
+        </label>
+      </div>
+      <div class="leak-group" id="leakBtns">
+        <span class="leak-label">Squeeze 3 · Dark-Light Leak:</span>
+        <button class="leak-btn" data-leak="0">Sealed (0)</button>
+        <button class="leak-btn active" data-leak="1e-6">Tiny Leak (10&supmin;&sup6;)</button>
+        <button class="leak-btn" data-leak="1e-3">Strong Leak (10&supmin;&sup3;)</button>
+      </div>
+      <div class="window-pill" id="activeWindowBanner">
+        <span id="activeWindowText">Active Surviving Bullseye: 32.2 &mu;g &rarr; 104.5 &mu;g (just a 3.2&times; target!)</span>
+        <span class="mono" id="activeWindowDecades">0.51 decades</span>
+      </div>
+    </div>
+
+    <div class="presets" id="presets">
+      <button class="preset-btn star active" data-logm="-3.9807">&#9733; Eyelash Bullseye (105 &mu;g · Twin of Light)</button>
+      <button class="preset-btn" data-logm="-4.6546">Pollen Grain (22 &mu;g)</button>
+      <button class="preset-btn" data-logm="-4.35">Salt Speck (45 &mu;g)</button>
+      <button class="preset-btn" data-logm="-3.0">Sand Grain (1 mg)</button>
+      <button class="preset-btn" data-logm="0.0">Paperclip (1 g)</button>
+      <button class="preset-btn" data-logm="0.648">Big-Bang Edge (4.5 g)</button>
+      <button class="preset-btn blocked" data-logm="12.778">Great Pyramid</button>
+      <button class="preset-btn blocked" data-logm="21.995">City Asteroid (10&sup2;&sup2; g)</button>
+      <button class="preset-btn blocked" data-logm="25.866">Moon (Star-Twinkle Fail)</button>
+    </div>
+
+    <div class="slider-row">
+      <label for="massSlider">Knot Weight Dial</label>
+      <input type="range" id="massSlider" min="-6.0" max="56.5" step="0.02" value="-3.98" />
+      <div class="slider-readout" id="sliderReadout">104.5 &mu;g</div>
+    </div>
+
+    <!-- Live Shrinking SVG Survival Bar -->
+    <div class="svg-wrap">
+      <svg id="mapSvg" viewBox="0 0 980 124" width="100%" height="124" aria-label="Live Shrinking Real-Sky Survival Bar">
+        <defs>
+          <clipPath id="barClip"><rect x="20" y="28" width="940" height="44" rx="10" /></clipPath>
+        </defs>
+        <!-- x(logm) = 20 + (logm - (-6.0)) / 62.5 * 940 -->
+        <g clip-path="url(#barClip)">
+          <!-- Baseline zones muted -->
+          <rect x="20" y="28" width="20.2" height="44" fill="#fecaca" />
+          <rect x="40.2" y="28" width="400.9" height="44" fill="#e2e8f0" />
+          <rect x="441.1" y="28" width="200.1" height="44" fill="#fde68a" />
+          <rect x="641.2" y="28" width="295.5" height="44" fill="#cbd5e1" />
+          <rect x="936.7" y="28" width="23.3" height="44" fill="#e9d5ff" />
+          <!-- Live Active Surviving Window Highlight (updated by JS!) -->
+          <rect id="activeGreenRect" x="42.7" y="28" width="8.0" height="44" fill="#22c55e" />
+        </g>
+        <rect x="20" y="28" width="940" height="44" rx="10" fill="none" stroke="#94a3b8" stroke-width="1.2" />
+
+        <!-- Zone Labels -->
+        <text id="greenBarLabel" x="240" y="54" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e293b">Green band = Active surviving window (shrinks live with squeezes!)</text>
+        <text x="541" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">Star-Twinkle Blocked</text>
+        <text x="789" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Galactic Disruption Blocked</text>
+
+        <!-- Boundary Ticks -->
+        <line x1="40.2" y1="24" x2="40.2" y2="82" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3 2" />
+        <text x="24" y="100" text-anchor="start" font-size="10.5" font-weight="700" fill="#b91c1c">22 &mu;g</text>
+
+        <!-- Twin of light gold star at logm = -3.9807 -> x = 50.4 -->
+        <text x="50.4" y="21" text-anchor="middle" font-size="15" fill="#d97706">&#9733;</text>
+        <text x="64" y="100" text-anchor="start" font-size="10.5" font-weight="700" fill="#15803d">105 &mu;g (Eyelash)</text>
+
+        <!-- Big Bang 4.46 g cutoff at logm = 0.649 -> x = 120.0 -->
+        <line x1="120.0" y1="24" x2="120.0" y2="82" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="3 2" />
+        <text x="155" y="100" text-anchor="start" font-size="10.5" font-weight="700" fill="#0f766e">4.5 g (Big Bang)</text>
+
+        <line x1="441.1" y1="24" x2="441.1" y2="82" stroke="#d97706" stroke-width="1.5" stroke-dasharray="3 2" />
+        <text x="441.1" y="100" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">10&sup2;&sup2; g (Asteroid)</text>
+
+        <line x1="641.2" y1="24" x2="641.2" y2="82" stroke="#475569" stroke-width="1.5" stroke-dasharray="3 2" />
+        <text x="641.2" y="100" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">100 Suns</text>
+
+        <!-- Moving Marker -->
+        <g id="pinGroup" transform="translate(50.4, 0)">
+          <polygon points="-6,16 6,16 0,27" fill="#0f172a" />
+          <line x1="0" y1="27" x2="0" y2="74" stroke="#0f172a" stroke-width="2.4" />
+          <circle cx="0" cy="50" r="5.5" fill="#0f766e" stroke="#ffffff" stroke-width="2.1" />
+        </g>
+      </svg>
+    </div>
+
+    <div class="verdict pass" id="verdictBox">
+      <div>
+        <div class="verdict-title" id="verdictTitle">Hits the Tightened Eyelash Bullseye!</div>
+        <div class="verdict-sub" id="verdictSub">Survives all 5 telescope tests AND every active squeeze!</div>
+      </div>
+      <div class="verdict-pill" id="verdictPill">PASS · BULLSEYE</div>
+    </div>
+  </section>
+
+  <section class="cards">
+    <div class="card">
+      <div class="card-label">Everyday Weight</div>
+      <div class="card-big" id="cardWeight">A single human eyelash</div>
+      <div class="card-detail" id="cardWeightSub"></div>
+    </div>
+    <div class="card">
+      <div class="card-label">Melted-Core Width</div>
+      <div class="card-big" id="cardSize">4.7 quantum stitches</div>
+      <div class="card-detail" id="cardSizeSub"></div>
+    </div>
+    <div class="card">
+      <div class="card-label">Passing Through Earth &amp; Your Bedroom</div>
+      <div class="card-big" id="cardHits">6.0 trillion / yr</div>
+      <div class="card-detail" id="cardHitsSub"></div>
+    </div>
+    <div class="card">
+      <div class="card-label">Big Bang &amp; Galaxy Slip</div>
+      <div class="card-big" id="cardSlip">Ghost-smooth &amp; Safe</div>
+      <div class="card-detail" id="cardSlipSub"></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2 style="margin: 0 0 11px; font-size: 16.5px;">All 8 Real-Sky &amp; Squeeze Checks (Live)</h2>
+    <div class="gates-grid" id="gatesGrid"></div>
+
+    <div class="theorem-box">
+      <h3>Why the "Eyelash Bullseye" (32&ndash;105 &mu;g) Is So Exciting</h3>
+      <p>
+        If the hidden dark force is simply a normal cousin of electricity and magnetism (no invented 26-zero decimals!), and if the Big Bang didn't overcook the baby universe, Winner #1's weight locks right onto <strong>a single human eyelash (~105 &mu;g for an exact twin of ordinary light)</strong>. Current underground xenon tanks (LZ &amp; XENONnT) ran out of floor area right around <strong>32 &mu;g</strong>—just a tiny step away—meaning next-generation detectors (XLZD &amp; tabletop quantum gravity arrays like Windchime) will sweep straight across this exact bullseye!
+      </p>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+  const M_PL_G = 2.176434e-5;
+  const M_PL_GEV = 1.220890e19;
+  const L_PL_CM = 1.616255e-33;
+  const G_CGS = 6.67430e-8;
+  const RHO_DM = 7.13e-25;
+  const V_GAL = 2.20e7;
+  const R_EARTH = 6.371e8;
+  const SEC_YR = 3.15576e7;
+  const M_HAT = 0.82062;
+  const A_HAT = 0.80620;
+  const F_RATIO = 1.0 / (M_HAT * M_HAT);
+  const MICRO_MIN = 1.0e22;
+  const MICRO_MAX = 2.0e35;
+  const E_MIN_NARIAI = 2.0 * Math.sqrt(Math.PI * 1.0e-120);
+  const E_EM_HL = Math.sqrt((4.0 * Math.PI) / 137.035999084);
+  const E_STRONG_HL = Math.sqrt(4.0 * Math.PI * 0.1179);
+  const V_INF_MAX = 1.60e16;
+  const POISSON_90 = 2.302585093;
+  const C_MELT = Math.pow(3.0 / (8.0 * Math.PI * Math.PI * A_HAT * A_HAT), 0.25);
+
+  const M_PLANCK_MIN = (M_HAT / A_HAT) * M_PL_G;
+  const E_MIN_BB = Math.pow(V_INF_MAX / (C_MELT * M_PL_GEV), 2);
+  const M_BB_MAX = (M_HAT * Math.sqrt(Math.PI) * M_PL_G) / E_MIN_BB;
+  const M_SM_MIN = (M_HAT * Math.sqrt(Math.PI) * M_PL_G) / E_STRONG_HL;
+  const M_SM_MAX = (M_HAT * Math.sqrt(Math.PI) * M_PL_G) / E_EM_HL;
+
+  let currentLeak = 1.0e-6;
+
+  function leakFloorG(eps) {
+    let exp = 0;
+    if (eps >= 1e-7) exp = Math.max(exp, 15.0);
+    if (eps >= 1e-4) exp = Math.max(exp, 1.0e5);
+    if (eps >= 1e-2) exp = Math.max(exp, 3.0e6);
+    if (exp <= 0) return 0;
+    return (exp * RHO_DM * V_GAL * SEC_YR * 1.0e4) / POISSON_90;
+  }
+
+  function everydayWeight(m) {
+    if (m < 1e-5) return "Lighter than pollen (too tiny!)";
+    if (m < 4e-5) return "A single grain of pollen";
+    if (m < 2e-4) return "A single human eyelash / fine salt grain";
+    if (m < 5e-3) return "A fine grain of beach sand";
+    if (m < 0.2) return "A housefly or raindrop";
+    if (m < 5.0) return "A metal paperclip or nickel coin";
+    if (m < 250.0) return "An apple or smartphone";
+    if (m < 5e3) return "A pineapple";
+    if (m < 5e6) return "A small car";
+    if (m < 1e11) return "A cruise ship";
+    if (m < 1e14) return "The Great Pyramid of Giza";
+    if (m < 1e18) return "Mount Everest";
+    if (m < 1.05e22) return "A city-sized asteroid";
+    if (m < 1e24) return "A giant asteroid (like Ceres)";
+    if (m < 5e26) return "Earth's Moon";
+    if (m < 1e29) return "Planet Earth";
+    if (m < 1e32) return "Planet Jupiter";
+    if (m < 1e36) return "A star like our Sun";
+    return "A giant galaxy or cosmic lump";
+  }
+
+  function formatSci(x) {
+    if (x === 0) return "0";
+    const exp = Math.floor(Math.log10(Math.abs(x)));
+    const mant = x / Math.pow(10, exp);
+    if (exp >= -2 && exp <= 4) return x.toLocaleString(undefined, { maximumSignificantDigits: 3 });
+    return `${mant.toFixed(2)} &times; 10<sup>${exp}</sup>`;
+  }
+
+  function formatMass(m) {
+    if (m < 1e-3) return `${(m * 1e6).toFixed(1)} &mu;g`;
+    if (m < 1.0) return `${(m * 1e3).toFixed(2)} mg`;
+    if (m < 1e3) return `${m.toFixed(2)} g`;
+    if (m < 1e6) return `${(m / 1e3).toFixed(2)} kg`;
+    if (m < 1e12) return `${(m / 1e6).toLocaleString(undefined, { maximumSignificantDigits: 3 })} tons`;
+    return `${formatSci(m)} g`;
+  }
+
+  function formatCoreSize(rCm) {
+    const stitches = rCm / L_PL_CM;
+    if (rCm < L_PL_CM) return { main: "Smaller than 1 quantum stitch", sub: `${formatSci(rCm)} cm (dissolves into space foam)` };
+    if (stitches < 1000) return { main: `${stitches.toFixed(1)} quantum stitches`, sub: `${formatSci(rCm)} cm — trillions of times narrower than a proton` };
+    if (rCm < 1e-13) return { main: `${formatSci(rCm)} cm`, sub: "Way smaller than a single atomic proton" };
+    if (rCm < 1e-8) return { main: `${formatSci(rCm * 1e7)} nm`, sub: "About the width of an atomic nucleus to an atom" };
+    if (rCm < 1e-4) return { main: `${(rCm * 1e7).toFixed(2)} nm`, sub: "Width of a single protein molecule!" };
+    if (rCm < 0.1) return { main: `${(rCm * 1e4).toFixed(1)} &mu;m`, sub: "Width of a bacterium to a human hair" };
+    if (rCm < 100) return { main: `${rCm.toFixed(2)} cm`, sub: "Marble to beach-ball sized core" };
+    return { main: `${formatSci(rCm / 1e5)} km`, sub: "Mountain to cosmic-horizon scale" };
+  }
+
+  function formatRate(earthYr, bedYr) {
+    let main;
+    if (earthYr >= 1e12) main = `${(earthYr / 1e12).toFixed(1)} trillion / yr (Earth)`;
+    else if (earthYr >= 1e9) main = `${(earthYr / 1e9).toFixed(1)} billion / yr (Earth)`;
+    else if (earthYr >= 1e6) main = `${(earthYr / 1e6).toFixed(1)} million / yr (Earth)`;
+    else if (earthYr >= 1e3) main = `${(earthYr / 1e3).toFixed(1)} thousand / yr (Earth)`;
+    else if (earthYr >= 1.0) main = `${earthYr.toFixed(1)} / yr (Earth)`;
+    else main = `1 every ${formatSci(1.0 / earthYr)} yrs (Earth)`;
+
+    let bedTxt;
+    if (bedYr >= 1.0) bedTxt = `~${bedYr.toFixed(1)} per year drifting through a 10 m² bedroom!`;
+    else if (bedYr >= 0.05) bedTxt = `~1 every ${(1.0 / bedYr).toFixed(1)} years drifting through a 10 m² bedroom!`;
+    else if (bedYr >= 1e-5) bedTxt = `~1 every ${Math.round(1.0 / bedYr).toLocaleString()} years per bedroom`;
+    else bedTxt = `Ultra-rare visitor (${formatSci(bedYr)} / yr per bedroom)`;
+    return { main, sub: bedTxt };
+  }
+
+  const slider = document.getElementById("massSlider");
+  const sqBigBang = document.getElementById("sqBigBang");
+  const sqNatural = document.getElementById("sqNatural");
+  const presetBtns = Array.from(document.querySelectorAll(".preset-btn"));
+  const leakBtns = Array.from(document.querySelectorAll(".leak-btn"));
+
+  function update() {
+    const logM = parseFloat(slider.value);
+    const useBB = sqBigBang.checked;
+    const useNat = sqNatural.checked;
+
+    // Active surviving interval across selected squeezes
+    let winLo = M_PLANCK_MIN;
+    let winHi = MICRO_MIN;
+    if (useBB) winHi = Math.min(winHi, M_BB_MAX);
+    if (useNat) {
+      winLo = Math.max(winLo, M_SM_MIN);
+      winHi = Math.min(winHi, M_SM_MAX);
+    }
+    const detFloor = leakFloorG(currentLeak);
+    winLo = Math.max(winLo, detFloor);
+
+    const winBanner = document.getElementById("activeWindowBanner");
+    const winText = document.getElementById("activeWindowText");
+    const winDec = document.getElementById("activeWindowDecades");
+    const greenRect = document.getElementById("activeGreenRect");
+
+    if (winLo <= winHi) {
+      winBanner.className = "window-pill";
+      const ratio = winHi / winLo;
+      const dec = Math.log10(ratio);
+      const spanWord = ratio < 20 ? `just a ${ratio.toFixed(1)}&times; bullseye!` : `${formatSci(ratio)}&times; span`;
+      winText.innerHTML = `Active Surviving Window: ${formatMass(winLo)} &rarr; ${formatMass(winHi)} (${spanWord})`;
+      winDec.textContent = `${dec.toFixed(2)} decades`;
+      const x0 = 20 + ((Math.log10(winLo) - (-6.0)) / 62.5) * 940;
+      const x1 = 20 + ((Math.log10(winHi) - (-6.0)) / 62.5) * 940;
+      greenRect.setAttribute("x", x0.toFixed(1));
+      greenRect.setAttribute("width", Math.max(x1 - x0, 6.0).toFixed(1));
+      greenRect.setAttribute("fill", "#22c55e");
+    } else {
+      winBanner.className = "window-pill empty";
+      winText.innerHTML = `No weight survives all active squeezes! (Strong leak pushes floor to ${formatMass(detFloor)}, above the 105 &mu;g normal-force ceiling — uncheck Squeeze 2 or lower the leak)`;
+      winDec.textContent = "0 open";
+      greenRect.setAttribute("width", "0");
+    }
+
+    // Current dial point physics
+    const m = Math.pow(10, logM);
+    const eDark = (M_HAT * Math.sqrt(Math.PI) * M_PL_G) / m;
+    const scale = Math.sqrt(Math.PI) / eDark;
+    const rCoreCm = A_HAT * scale * L_PL_CM;
+
+    const nDm = RHO_DM / m;
+    const flux = nDm * V_GAL * SEC_YR;
+    const earthYr = flux * Math.PI * R_EARTH * R_EARTH;
+    const room1Yr = flux * 1e4;
+    const bed10Yr = room1Yr * 10.0;
+
+    const b90Bullet = (2.0 * F_RATIO * G_CGS * m) / Math.pow(4.0e8, 2);
+    const sigBullet = (4.0 * Math.PI * b90Bullet * b90Bullet * 35.0) / m;
+    const b90Dwarf = (2.0 * F_RATIO * G_CGS * m) / Math.pow(3.0e6, 2);
+    const sigDwarf = (4.0 * Math.PI * b90Dwarf * b90Dwarf * 30.0) / m;
+
+    const lambdaMelt = C_MELT * Math.sqrt(eDark) * M_PL_GEV;
+    const kibbleOver = 5.22e28 * Math.sqrt(eDark);
+    const efolds = Math.log(Math.max(kibbleOver, 1.0)) / 3.0;
+
+    const gPlanck = rCoreCm >= L_PL_CM * (1 - 1e-12);
+    const gNariai = eDark > E_MIN_NARIAI;
+    const gCollision = sigBullet < 1.0 && sigDwarf < 1.0;
+    const gMicro = m < MICRO_MIN || m > MICRO_MAX;
+    const gGalactic = m <= MICRO_MAX;
+    const gBigBang = lambdaMelt >= V_INF_MAX * (1 - 1e-12);
+    const gNatural = eDark >= E_EM_HL * (1 - 1e-9) && eDark <= E_STRONG_HL * (1 + 1e-9);
+    const gLeak = detFloor <= 0 || m >= detFloor * (1 - 1e-9);
+
+    const baseViable = gPlanck && gNariai && gCollision && gMicro && gGalactic;
+    const allActiveViable = baseViable && (!useBB || gBigBang) && (!useNat || gNatural) && gLeak;
+
+    // Pin & readout
+    const pinX = 20 + ((logM - (-6.0)) / 62.5) * 940;
+    document.getElementById("pinGroup").setAttribute("transform", `translate(${pinX.toFixed(1)}, 0)`);
+    document.getElementById("sliderReadout").innerHTML = formatMass(m);
+
+    // Verdict box
+    const vBox = document.getElementById("verdictBox");
+    const vTitle = document.getElementById("verdictTitle");
+    const vSub = document.getElementById("verdictSub");
+    const vPill = document.getElementById("verdictPill");
+
+    if (allActiveViable) {
+      vBox.className = "verdict pass";
+      vTitle.textContent = (useBB && useNat)
+        ? "Hits the Tightened Eyelash Bullseye!"
+        : "Survives All Active Real-Sky & Squeeze Checks!";
+      vSub.textContent = "Winner #1 passes every active telescope, Big Bang, force-strength, and underground-detector check at this weight.";
+      vPill.textContent = "PASS · BULLSEYE";
+    } else if (!gPlanck) {
+      vBox.className = "verdict fail";
+      vTitle.textContent = "Blocked: Smaller Than a Quantum Stitch of Space";
+      vSub.textContent = "Below 22.15 micrograms, the melted core shrinks smaller than the smallest pixel of spacetime.";
+      vPill.textContent = "BLOCKED · QUANTUM FOAM";
+    } else if (!gNariai) {
+      vBox.className = "verdict fail";
+      vTitle.textContent = "Blocked: Larger Than Our Cosmic Horizon";
+      vSub.textContent = "Dark energy's cosmic horizon pinches shut and stops these knots from forming.";
+      vPill.textContent = "BLOCKED · COSMIC HORIZON";
+    } else if (!gMicro) {
+      vBox.className = "verdict warn";
+      vTitle.textContent = "Blocked: Star-Twinkling Telescopes Catch It";
+      vSub.textContent = "Lumps this heavy magnify distant stars and make them flash — telescopes ruled them out.";
+      vPill.textContent = "BLOCKED · MICROLENSING";
+    } else if (!gGalactic) {
+      vBox.className = "verdict fail";
+      vTitle.textContent = "Blocked: Tears Apart Wide Twin Stars";
+      vSub.textContent = "Heavier than 100 Suns, passing lumps disrupt loosely bound double stars and galaxy disks.";
+      vPill.textContent = "BLOCKED · GALACTIC DYNAMICS";
+    } else if (!gLeak) {
+      vBox.className = "verdict warn";
+      vTitle.textContent = "Caught by Underground / Ancient-Mineral Detectors!";
+      vSub.textContent = `At this leak setting, passing knots are frequent enough to light up real Earth detectors (ruled out below ${formatMass(detFloor)}).`;
+      vPill.textContent = "CAUGHT · EARTH DETECTOR";
+    } else if (useBB && !gBigBang) {
+      vBox.className = "verdict warn";
+      vTitle.textContent = "Cut Off by Squeeze 1 (Big Bang Overcooking)";
+      vSub.textContent = "Above 4.46 grams, the knot melts below cosmic inflation's ceiling — freezing too late and overcooking the infant universe by trillions of times!";
+      vPill.textContent = "BLOCKED · BIG BANG BAKING";
+    } else {
+      vBox.className = "verdict warn";
+      vTitle.textContent = "Outside Squeeze 2 (Needs a Freakishly Weak Dark Force)";
+      vSub.textContent = "Survives telescopes and Big Bang baking, but requires a dark force much weaker than ordinary electricity or magnetism.";
+      vPill.textContent = "OUTSIDE NORMAL GRIP";
+    }
+
+    // 4 readout cards
+    document.getElementById("cardWeight").textContent = everydayWeight(m);
+    document.getElementById("cardWeightSub").innerHTML =
+      `Exact mass: <span class="mono">${formatSci(m)} g</span><br/>Dark force grip: <span class="mono">e_dark = ${formatSci(eDark)}</span> (light = 0.303)`;
+
+    const sizeInfo = formatCoreSize(rCoreCm);
+    document.getElementById("cardSize").innerHTML = sizeInfo.main;
+    document.getElementById("cardSizeSub").innerHTML = sizeInfo.sub;
+
+    const rateInfo = formatRate(earthYr, bed10Yr);
+    document.getElementById("cardHits").innerHTML = rateInfo.main;
+    document.getElementById("cardHitsSub").innerHTML = rateInfo.sub;
+
+    document.getElementById("cardSlip").textContent = gBigBang ? "Ghost-smooth & Big-Bang Safe" : "Ghost-smooth, Late Freeze";
+    document.getElementById("cardSlipSub").innerHTML =
+      `Galaxy drag: <span class="mono">${formatSci(sigDwarf)} cm²/g</span> (fixed 1.485&times; gravity)<br/>` +
+      `Inflation dilution needed: <span class="mono">${efolds.toFixed(1)} e-folds</span>`;
+
+    // 8 gate cards
+    const gates = [
+      {
+        state: gPlanck ? "ok" : "bad",
+        title: "1. Quantum Stitch Floor",
+        desc: gPlanck ? "Core is at least 1 quantum stitch wide — smooth gravity holds." : "Core shrinks below 1 quantum stitch of spacetime.",
+      },
+      {
+        state: gCollision ? "ok" : "bad",
+        title: "2. Colliding Galaxies & Dwarfs",
+        desc: `Fixed 1.485× gravity ratio keeps dark-halo drag at ${formatSci(sigDwarf)} cm²/g (trillions of times below 1).`,
+      },
+      {
+        state: gMicro ? "ok" : "bad",
+        title: "3. Star-Twinkling Telescopes",
+        desc: gMicro ? "Too compact or rare to trigger star-flashing microlensing." : "Ruled out by Subaru HSC / OGLE / EROS star-twinkling watches.",
+      },
+      {
+        state: gGalactic ? "ok" : "bad",
+        title: "4. Quiet Galaxy Disks & Twin Stars",
+        desc: gGalactic ? "Leaves wide double stars and spiral disks undisturbed." : "Heavier than 100 Suns — rips apart wide twin-star pairs.",
+      },
+      {
+        state: gNariai ? "ok" : "bad",
+        title: "5. Dark-Energy Cosmic Horizon",
+        desc: gNariai ? "Fits comfortably inside our universe's expanding horizon." : "Exceeds the cosmic dark-energy horizon cutoff.",
+      },
+      {
+        state: !useBB ? "off" : (gBigBang ? "ok" : "bad"),
+        title: "6. Squeeze 1 · Big Bang Baking",
+        desc: gBigBang
+          ? `Melts above inflation's ceiling (safe ≤ 4.46 g; exact dark matter after ${efolds.toFixed(1)} e-folds).`
+          : "Freezes after inflation ends — overcooks the infant universe by >10¹⁵×!",
+      },
+      {
+        state: !useNat ? "off" : (gNatural ? "ok" : "bad"),
+        title: "7. Squeeze 2 · Normal Force Grip",
+        desc: gNatural
+          ? "Sits right inside real Standard Model force strengths (pollen to eyelash, 26–105 μg)!"
+          : "Requires a dark force strength outside the known real-world force range.",
+      },
+      {
+        state: gLeak ? "ok" : "bad",
+        title: "8. Squeeze 3 · Underground Leak Detectors",
+        desc: currentLeak === 0
+          ? "Strictly sealed (leak = 0) — invisible to atom-recoil tanks; needs pure gravity sensors."
+          : (gLeak
+              ? `Evades current Earth detectors at leak ${currentLeak} (caught below ${formatMass(detFloor)}).`
+              : `Ruled out by LZ / XENONnT / ancient mica below ${formatMass(detFloor)}!`),
+      },
+    ];
+
+    document.getElementById("gatesGrid").innerHTML = gates.map(g => {
+      const badgeTxt = g.state === "ok" ? "PASS" : (g.state === "bad" ? "FAIL" : "OFF");
+      return `
+        <div class="gate ${g.state}">
+          <span class="badge">${badgeTxt}</span>
+          <div>
+            <div class="gate-title">${g.title}</div>
+            <div class="gate-desc">${g.desc}</div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  slider.addEventListener("input", () => {
+    presetBtns.forEach(b => b.classList.remove("active"));
+    update();
+  });
+  sqBigBang.addEventListener("change", update);
+  sqNatural.addEventListener("change", update);
+
+  presetBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      presetBtns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      slider.value = parseFloat(btn.dataset.logm);
+      update();
+    });
+  });
+
+  leakBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      leakBtns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentLeak = parseFloat(btn.dataset.leak);
+      update();
+    });
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>

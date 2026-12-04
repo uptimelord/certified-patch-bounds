@@ -1,0 +1,488 @@
+{
+  "schema_version": "certified_patch_bounds.audit.v0.5",
+  "seed": 20261203,
+  "elapsed_seconds": 232.39,
+  "n_unseen_walls_passed": 12,
+  "n_unseen_walls_total": 12,
+  "n_unseen_dilatons_passed": 5,
+  "n_unseen_dilatons_total": 5,
+  "n_unseen_desitter_passed": 5,
+  "n_unseen_desitter_total": 5,
+  "n_unseen_supernariai_passed": 5,
+  "n_unseen_supernariai_total": 5,
+  "n_unseen_three_infinities_passed": 5,
+  "n_unseen_three_infinities_total": 5,
+  "n_unseen_blocks_passed": 5,
+  "n_unseen_blocks_total": 5,
+  "n_tamper_attacks_caught": 8,
+  "n_tamper_attacks_total": 8,
+  "violations": [],
+  "all_gates_passed": true,
+  "wall_cases": [
+    {
+      "beta": 3.381,
+      "g1": 1.5505,
+      "P_coupling": 24.67,
+      "bolt_margin_over_P": 0.13424616243959786,
+      "M_min_sigma0": 0.8059007544520661,
+      "M_kink": 0.9166827608885795,
+      "M_test_monopole": 0.8612917576703227,
+      "min_eig_wick_hessian": 1.6758372075789993,
+      "pure_em_status": "REJECTED_POSITIVITY_OR_STABILITY",
+      "monopole_status": "CERTIFIED_GRAVITATIONAL",
+      "passed": true
+    },
+    {
+      "beta": 2.7385,
+      "g1": 1.4506,
+      "P_coupling": 14.05,
+      "bolt_margin_over_P": 0.12623766130511793,
+      "M_min_sigma0": 0.7738367330474945,
+      "M_kink": 0.9341388633659996,
+      "M_test_monopole": 0.853987798206747,
+      "min_eig_wick_hessian": 1.8949834182477732,
+      "pure_em_status": "REJECTED_POSITIVITY_OR_STABILITY",
+      "monopole_status": "CERTIFIED_GRAVITATIONAL",
+      "passed": true
+    },
+    {
+      "beta": 2.28,
+      "g1": 2.0383,
+      "P_coupling": 47.06,
+      "bolt_margin_over_P": 0.10947857921993487,
+      "M_min_sigma0": 0.7523452039499998,
+      "M_kink": 0.8765353038462516,
+      "M_test_monopole": 0.8144402538981257,
+      "min_eig_wick_hessian": 1.9566406342225526,
+      "pure_em_status": "REJECTED_POSITIVITY_OR_STABILITY",
+      "monopole_status": "CERTIFIED_GRAVITATIONAL",
+      "passed": true
+    },
+    {
+      "beta": 3.1579,
+      "g1": 1.4278,
+      "P_coupling": 30.65,
+      "bolt_margin_over_P": 0.13336896429200973,
+      "M_min_sigma0": 0.7945465842025478,
+      "M_kink": 0.9320136425358877,
+      "M_test_monopole": 0.8632801133692177,
+      "min_eig_wick_hessian": 1.7657782892312959,
+      "pure_em_status": "REJECTED_POSITIVITY_OR_STABILITY",
+      "monopole_status": "CERTIFIED_GRAVITATIONAL",
+      "passed": true
+    },
+    {
+      "beta": 2.8115,
+      "g1": 1.0126,
+      "P_coupling": 62.88,
+      "bolt_margin_over_P": 0.12908130521696837,
+      "M_min_sigma0": 0.7752650040329399,
+      "M_kink": 0.9678275897327212,
+      "M_test_monopole": 0.8715462968828305,
+      "min_eig_wick_hessian": 1.966379130072153,
+      "pure_em_status": "REJECTED_POSITIVITY_OR_STABILITY",
+      "monopole_status": "CERTIFIED_GRAVITATIONAL",
+      "passed": true
+    },
+    {
+      "beta": 2.9232,
+      "g1": 0.6985,
+      "P_coupling": 57.45,
+      "bolt_margin_over_P": 0.13197297070308345,
+      "M_min_sigma0": 0.7793796904156105,
+      "M_kink": 0.9844988255568626,
+      "M_test_monopole": 0.8819392579862366,
+      "min_eig_wick_hessian": 1.9862347874462765,
+      "pure_em_status": "REJECTED_POSITIVITY_OR_STABILITY",
+      "monopole_status": "CERTIFIED_GRAVITATIONAL",
+      "passed": true
+    },
+    {
+      "beta": 2.3662,
+      "g1": 2.0576,
+      "P_coupling": 14.27,
+      "bolt_margin_over_P": 0.11281477769063297,
+      "M_min_sigma0": 0.7572163404649627,
+      "M_kink": 0.8725316667504844,
+      "M_test_monopole": 0.8148740036077236,
+      "min_eig_wick_hessian": 1.905736974573647,
+      "pure_em_status": "REJECTED_POSITIVITY_OR_STABILITY",
+      "monopole_status": "CERTIFIED_GRAVITATIONAL",
+      "passed": true
+    },
+    {
+      "beta": 2.7364,
+      "g1": 1.8396,
+      "P_coupling": 49.61,
+      "bolt_margin_over_P": 0.12490655537035344,
+      "M_min_sigma0": 0.7760196805417673,
+      "M_kink": 0.8930082476573369,
+      "M_test_monopole": 0.834513964099552,
+      "min_eig_wick_hessian": 1.7987326685200844,
+      "pure_em_status": "REJECTED_POSITIVITY_OR_STABILITY",
+      "monopole_status": "CERTIFIED_GRAVITATIONAL",
+      "passed": true
+    },
+    {
+      "beta": 3.5426,
+      "g1": 0.8016,
+      "P_coupling": 70.16,
+      "bolt_margin_over_P": 0.13666901911443752,
+      "M_min_sigma0": 0.8077171888113119,
+      "M_kink": 0.9774977601719778,
+      "M_test_monopole": 0.8926074744916448,
+      "min_eig_wick_hessian": 1.8220108382269746,
+      "pure_em_status": "REJECTED_POSITIVITY_OR_STABILITY",
+      "monopole_status": "CERTIFIED_GRAVITATIONAL",
+      "passed": true
+    },
+    {
+      "beta": 3.5203,
+      "g1": 1.0426,
+      "P_coupling": 70.2,
+      "bolt_margin_over_P": 0.13608675039586693,
+      "M_min_sigma0": 0.8083098938120892,
+      "M_kink": 0.9619308536489918,
+      "M_test_monopole": 0.8851203737305404,
+      "min_eig_wick_hessian": 1.7737035965453967,
+      "pure_em_status": "REJECTED_POSITIVITY_OR_STABILITY",
+      "monopole_status": "CERTIFIED_GRAVITATIONAL",
+      "passed": true
+    },
+    {
+      "beta": 3.3648,
+      "g1": 1.453,
+      "P_coupling": 46.83,
+      "bolt_margin_over_P": 0.1345741832678069,
+      "M_min_sigma0": 0.8044092159959859,
+      "M_kink": 0.927216762969587,
+      "M_test_monopole": 0.8658129894827864,
+      "min_eig_wick_hessian": 1.7055069326089987,
+      "pure_em_status": "REJECTED_POSITIVITY_OR_STABILITY",
+      "monopole_status": "CERTIFIED_GRAVITATIONAL",
+      "passed": true
+    },
+    {
+      "beta": 2.8601,
+      "g1": 1.0336,
+      "P_coupling": 77.42,
+      "bolt_margin_over_P": 0.13007801923588058,
+      "M_min_sigma0": 0.7777678471299707,
+      "M_kink": 0.9662260632305819,
+      "M_test_monopole": 0.8719969551802763,
+      "min_eig_wick_hessian": 1.945785179642818,
+      "pure_em_status": "REJECTED_POSITIVITY_OR_STABILITY",
+      "monopole_status": "CERTIFIED_GRAVITATIONAL",
+      "passed": true
+    }
+  ],
+  "dilaton_cases": [
+    {
+      "alpha": 0.6586,
+      "P_coupling": 41.77,
+      "R_wall": 0.9801372392976763,
+      "gmghs_bolt_excl_xy": 1.4924536424847625,
+      "hamiltonian_err": 9.414691248821327e-14,
+      "pure_emd_crash_over_P": 2.914405894751945,
+      "monopole_M_adm": 0.7026338848690341,
+      "monopole_positivity_exp_over_P": -6.145695028716146,
+      "pure_emd_status": "REJECTED_POSITIVITY_OR_STABILITY",
+      "monopole_status": "CERTIFIED_GRAVITATIONAL",
+      "passed": true
+    },
+    {
+      "alpha": 0.5576,
+      "P_coupling": 24.16,
+      "R_wall": 0.9831104408241591,
+      "gmghs_bolt_excl_xy": 1.35634706009179,
+      "hamiltonian_err": 6.061817714453355e-14,
+      "pure_emd_crash_over_P": 2.8376087710080764,
+      "monopole_M_adm": 0.7034271194041988,
+      "monopole_positivity_exp_over_P": -6.327464202846688,
+      "pure_emd_status": "REJECTED_POSITIVITY_OR_STABILITY",
+      "monopole_status": "CERTIFIED_GRAVITATIONAL",
+      "passed": true
+    },
+    {
+      "alpha": 0.4209,
+      "P_coupling": 35.93,
+      "R_wall": 0.9871481547695139,
+      "gmghs_bolt_excl_xy": 1.208007535245475,
+      "hamiltonian_err": 6.372680161348399e-14,
+      "pure_emd_crash_over_P": 2.7178706974681113,
+      "monopole_M_adm": 0.7033509457904973,
+      "monopole_positivity_exp_over_P": -6.625208389266637,
+      "pure_emd_status": "REJECTED_POSITIVITY_OR_STABILITY",
+      "monopole_status": "CERTIFIED_GRAVITATIONAL",
+      "passed": true
+    },
+    {
+      "alpha": 1.1813,
+      "P_coupling": 18.34,
+      "R_wall": 0.9648905687335351,
+      "gmghs_bolt_excl_xy": 2.572969020673946,
+      "hamiltonian_err": 1.9562129693895258e-13,
+      "pure_emd_crash_over_P": 3.2393083862229215,
+      "monopole_M_adm": 0.568004229628595,
+      "monopole_positivity_exp_over_P": -6.527527349404142,
+      "pure_emd_status": "REJECTED_POSITIVITY_OR_STABILITY",
+      "monopole_status": "CERTIFIED_GRAVITATIONAL",
+      "passed": true
+    },
+    {
+      "alpha": 1.2416,
+      "P_coupling": 42.85,
+      "R_wall": 0.963146873927743,
+      "gmghs_bolt_excl_xy": 2.7397890932219,
+      "hamiltonian_err": 2.142730437526552e-13,
+      "pure_emd_crash_over_P": 3.2724387928890213,
+      "monopole_M_adm": 0.4864546044174491,
+      "monopole_positivity_exp_over_P": -7.048550557928509,
+      "pure_emd_status": "REJECTED_POSITIVITY_OR_STABILITY",
+      "monopole_status": "CERTIFIED_GRAVITATIONAL",
+      "passed": true
+    }
+  ],
+  "desitter_cases": [
+    {
+      "lambda_ds": 0.2106,
+      "P_coupling": 46.92,
+      "R_wall": 1.1965161274483944,
+      "M_ext": 0.956011864924935,
+      "M_kink": 0.9221989990971441,
+      "sigma_stab_ceiling": 1.0483936043427515,
+      "sigma_ext_identity_err": 2.220446049250313e-16,
+      "thermo_abs_err": 5.573760120114457e-09,
+      "pure_em_ds_crash_over_P": 1.9852678197274027,
+      "certificate_status": "CERTIFIED_GRAVITATIONAL",
+      "passed": true
+    },
+    {
+      "lambda_ds": 0.0322,
+      "P_coupling": 49.84,
+      "R_wall": 1.017082730178468,
+      "M_ext": 0.9944970354885583,
+      "M_kink": 0.9616743213352299,
+      "sigma_stab_ceiling": 0.8620026473914515,
+      "sigma_ext_identity_err": 4.440892098500626e-16,
+      "thermo_abs_err": 1.0216401946649967e-08,
+      "pure_em_ds_crash_over_P": 1.840795699129556,
+      "certificate_status": "CERTIFIED_GRAVITATIONAL",
+      "passed": true
+    },
+    {
+      "lambda_ds": 0.1395,
+      "P_coupling": 17.52,
+      "R_wall": 1.0960489394278146,
+      "M_ext": 0.973594992723612,
+      "M_kink": 0.9404153523349496,
+      "sigma_stab_ceiling": 0.944711062135287,
+      "sigma_ext_identity_err": 2.220446049250313e-16,
+      "thermo_abs_err": 7.785700972817722e-09,
+      "pure_em_ds_crash_over_P": 1.910952425463238,
+      "certificate_status": "CERTIFIED_GRAVITATIONAL",
+      "passed": true
+    },
+    {
+      "lambda_ds": 0.1677,
+      "P_coupling": 48.02,
+      "R_wall": 1.127316363726675,
+      "M_ext": 0.9671470787233747,
+      "M_kink": 0.9337901924384416,
+      "sigma_stab_ceiling": 0.9771479998917805,
+      "sigma_ext_identity_err": 0.0,
+      "thermo_abs_err": 6.95612634160625e-09,
+      "pure_em_ds_crash_over_P": 1.9357100706788657,
+      "certificate_status": "CERTIFIED_GRAVITATIONAL",
+      "passed": true
+    },
+    {
+      "lambda_ds": 0.092,
+      "P_coupling": 47.22,
+      "R_wall": 1.0555642510924634,
+      "M_ext": 0.983428494905707,
+      "M_kink": 0.9504489231381184,
+      "sigma_stab_ceiling": 0.902457544390372,
+      "sigma_ext_identity_err": 2.220446049250313e-16,
+      "thermo_abs_err": 8.885441715733577e-09,
+      "pure_em_ds_crash_over_P": 1.8764352140646938,
+      "certificate_status": "CERTIFIED_GRAVITATIONAL",
+      "passed": true
+    }
+  ],
+  "supernariai_cases": [
+    {
+      "lambda_ds": 3.06,
+      "lam_tilde": 0.4068,
+      "P_coupling": 20.4,
+      "real_wormhole_exists": false,
+      "cosmo_bolt_exists": false,
+      "constrained_exp_over_Pw": -11.658665031094571,
+      "certificate_status": "CERTIFIED_GRAVITATIONAL",
+      "passed": true
+    },
+    {
+      "lambda_ds": 2.9135,
+      "lam_tilde": 0.3578,
+      "P_coupling": 36.82,
+      "real_wormhole_exists": false,
+      "cosmo_bolt_exists": false,
+      "constrained_exp_over_Pw": -12.818657728834259,
+      "certificate_status": "CERTIFIED_GRAVITATIONAL",
+      "passed": true
+    },
+    {
+      "lambda_ds": 1.4425,
+      "lam_tilde": 0.4443,
+      "P_coupling": 44.83,
+      "real_wormhole_exists": false,
+      "cosmo_bolt_exists": false,
+      "constrained_exp_over_Pw": -3.253015626887313,
+      "certificate_status": "CERTIFIED_GRAVITATIONAL",
+      "passed": true
+    },
+    {
+      "lambda_ds": 1.1459,
+      "lam_tilde": 0.3765,
+      "P_coupling": 20.92,
+      "real_wormhole_exists": false,
+      "cosmo_bolt_exists": false,
+      "constrained_exp_over_Pw": -2.7580249514492134,
+      "certificate_status": "CERTIFIED_GRAVITATIONAL",
+      "passed": true
+    },
+    {
+      "lambda_ds": 2.9773,
+      "lam_tilde": 0.3628,
+      "P_coupling": 39.58,
+      "real_wormhole_exists": false,
+      "cosmo_bolt_exists": false,
+      "constrained_exp_over_Pw": -12.951473018856294,
+      "certificate_status": "CERTIFIED_GRAVITATIONAL",
+      "passed": true
+    }
+  ],
+  "three_infinity_cases": [
+    {
+      "kind": "york_dirichlet_bvp",
+      "p_york": 285.69,
+      "I1_over_P": -6.206968068490589,
+      "max_radial_dev": 0.000347853670861098,
+      "p_times_max_dev": 0.09937831522830708,
+      "passed": true
+    },
+    {
+      "kind": "infinite_dimensions",
+      "D": 6,
+      "isomorphism_abs_err": 2.6548541143256443e-11,
+      "convex_window_width": 0.056962321710987585,
+      "certificate_status": "CERTIFIED_GRAVITATIONAL",
+      "passed": true
+    },
+    {
+      "kind": "infinite_dimensions",
+      "D": 7,
+      "isomorphism_abs_err": 2.1955770534987096e-11,
+      "convex_window_width": 0.02775585360847599,
+      "certificate_status": "CERTIFIED_GRAVITATIONAL",
+      "passed": true
+    },
+    {
+      "kind": "born_infeld",
+      "b_bi": 2.0203,
+      "R_wh": 0.9688909595119607,
+      "M_self_point": 1.756887266866322,
+      "M_ext_EBI": 0.9938217253310431,
+      "geon_status": "REJECTED_POSITIVITY_OR_STABILITY",
+      "core_status": "CERTIFIED_GRAVITATIONAL",
+      "passed": true
+    },
+    {
+      "kind": "born_infeld",
+      "b_bi": 0.7758,
+      "R_wh": 0.7646076776146045,
+      "M_self_point": 1.0887065881249698,
+      "M_ext_EBI": 0.9556311819106245,
+      "geon_status": "REJECTED_POSITIVITY_OR_STABILITY",
+      "core_status": "CERTIFIED_GRAVITATIONAL",
+      "passed": true
+    }
+  ],
+  "building_block_cases": [
+    {
+      "kind": "sharp_phase_melt",
+      "k_steep": 12,
+      "M_adm": 0.82021,
+      "walls_passed": 16,
+      "passed": true
+    },
+    {
+      "kind": "sharp_phase_melt",
+      "k_steep": 14,
+      "M_adm": 0.8189,
+      "walls_passed": 16,
+      "passed": true
+    },
+    {
+      "kind": "braided_su2",
+      "omega": 0.8002,
+      "W_at_wall": 0.8230259752557683,
+      "passed": true
+    },
+    {
+      "kind": "dirac_fermi_bag",
+      "R_bag": 0.28220024845339153,
+      "M_adm": 0.8204468147408368,
+      "passed": true
+    },
+    {
+      "kind": "overloaded_bh_bounce",
+      "M_adm": 1.4313,
+      "r_in": 0.37007780276853963,
+      "r_out": 2.455321332780332,
+      "passed": true
+    }
+  ],
+  "tamper_results": [
+    {
+      "attack": "raw_sha256_mismatch",
+      "caught": true,
+      "error": "SHA-256 mismatch: expected c5bb1907e0d899cf..., got 56475f98c2166ae0..."
+    },
+    {
+      "attack": "forged_ldlt_pivot_rehashed",
+      "caught": true,
+      "error": "M1: forged LDLT factor (max scaled rel residual 1.000e+00 > 1e-80)."
+    },
+    {
+      "attack": "forged_status_upgrade_rehashed",
+      "caught": true,
+      "error": "Forged CERTIFIED_GRAVITATIONAL status despite failed gate."
+    },
+    {
+      "attack": "forged_witness_vector_rehashed",
+      "caught": true,
+      "error": "M1: forged negative-norm witness has v^T A v = 65087863217232508874448489055093450069229757305966.12198416334267318819715098432185444808732955538856481263132784422999040467104557255726772408890108074984323705969428248218131910430 >= 0."
+    },
+    {
+      "attack": "forged_cumulant_rehashed",
+      "caught": true,
+      "error": "C0: forged LDLT factor (max scaled rel residual 8.218e+136 > 1e-80)."
+    },
+    {
+      "attack": "forged_mode_stable_upgrade_rehashed",
+      "caught": true,
+      "error": "Forged mode_stable=True despite reflex kink angle theta1=-0.10809822774083497 < 0."
+    },
+    {
+      "attack": "forged_wall_maxwell_leak_rehashed",
+      "caught": true,
+      "error": "Forged core_fits=True despite wall Maxwell violation 0.338 > 0.01."
+    },
+    {
+      "attack": "forged_multipatch_16wall_pass_rehashed",
+      "caught": true,
+      "error": "Forged universal pass despite failing 4/16 observer walls."
+    }
+  ]
+}
