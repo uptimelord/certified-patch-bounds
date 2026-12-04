@@ -1,47 +1,49 @@
-# Certified Patch Bounds — The "Knots and Bubbles" Model
+# Certified Patch Bounds — An Experimental "Knots and Bubbles" Blueprint
 
-**What happens if you forbid gravity from ever ripping an infinite hole in space?**
+**An experimental math & physics notebook testing what shapes survive strict finite-bubble gravity bounds.**
 
-> **Timestamped Ledger Notice:** Every tracked file in this repository is fingerprinted in [`MANIFEST_SHA256.txt`](MANIFEST_SHA256.txt), and all 20 candidate models carry tamper-proof mathematical certificates in [`certificates.json`](certificates.json).
+> **What this repo is (and isn't):** This is **not** a finished physical theory or grand claim—it is an experimental blueprint built step-by-step from numerical stability bounds we tested in code, recording what broke, what survived, how those surviving shapes compare to real-world measurements, and where the open gaps still are.
+>
+> **Timestamped Ledger Notice:** Every tracked file in this repository is fingerprinted in [`MANIFEST_SHA256.txt`](MANIFEST_SHA256.txt), and all 20 candidate models carry tamper-proof numerical certificates in [`certificates.json`](certificates.json).
 >
 > **Copyright (c) 2026 uptimelord. All rights reserved.**
 
 ---
 
-## The Idea in Plain English
+## The Experiment in Plain English
 
-In standard textbook physics, black holes crush space all the way down to an infinite spike at the dead center—which is where our equations break down.
+In standard black-hole math, gravity crushes space down to an infinite spike at the dead center.
 
-We asked one simple, common-sense question: **What shapes are actually allowed to exist if the center has to stay smooth, and every finite "bubble wall" of space around it has to stay balanced without buckling?**
+We set up an automated numerical sandbox around one constraint: **What shapes survive if the center has to stay smooth, and every finite "bubble wall" of space around it has to balance without buckling?**
 
-We wrote automated computer crash-tests for **20 different designs** across **16 strict bubble walls**. **18 out of 20 shattered immediately.** Literally only **two** blueprints survived every single wall—**"Knots" and "Bubbles"**—and without us forcing them to, those two survivors split cleanly into the two main halves of the real universe:
-
----
-
-### 1. Knots *(Winner #1 — Invisible Dark Matter)*
-A **Knot** is a tiny, permanent dimple made of **pure empty space**—there are zero particles inside. Instead of tearing into a black hole at the dead center, space simply "melts" smoothly.
-
-- **Why it is heavy (not atom-sized):** Because a knot has no inner bubble wall, it can *only* hold together when gravity itself twists space tightly.
-- **The "Eyelash Bullseye":** When we tested Winner #1 against real-sky telescopes, colliding galaxies, the Big Bang, and underground detectors—and asked its hidden force to have the same normal grip strength as regular electricity and magnetism—the whole surviving range shrank down to **the weight of a single human eyelash** (`32` to `105` millionths of a gram), squeezed trillions of times narrower than an atom.
-- **Ghost-smooth & testable:** These knots never evaporate like tiny black holes, glide straight through colliding galaxies like ghosts, and send roughly **one invisible knot drifting quietly through an average bedroom every two years**—right where next-generation underground dark-matter tanks and ultra-quiet gravity sensors are about to look.
-
-### 2. Bubbles *(Winner #2 — Ordinary Matter Everywhere)*
-A **Bubble** is a sharp little pocket of space **stuffed with matter particles**. Earlier tests rejected loose, free-floating nuclear matter—forcing matter particles to live sealed inside tiny bubbles.
-
-- **One Bubble = One Real Proton:** Put three quarks inside one bubble in normal everyday flat space (using real nuclear pressure, with zero extra tweaking). Gravity is basically zero for a single proton, so the bubble wall holds it together all by itself—matching a real proton's measured width to **98.5%**, average proton/neutron weight to **100.0%**, and magnetic ratio to **97.3%**.
-- **Why atoms don't melt into soup:** Trying to fuse separate proton bubbles (like the 56 bubbles inside an Iron atom) into one big quark blob costs **extra energy**, creating a safety wall that protects the Periodic Table, chemistry, and everyday solid objects.
-- **When a star dies:** Only when a collapsing star piles roughly a Sun's worth of protons together does gravity finally overpower that safety wall—popping the separate proton bubbles into one city-sized **9.4-kilometer crushed star core**.
+We crash-tested **20 candidate designs** across **16 strict bubble walls**. **18 out of 20 broke.** Only **two** toy blueprints survived every wall—**"Knots"** and **"Bubbles"**—so we plugged real-sky and nuclear numbers into both to see where they break and where they line up with nature:
 
 ---
 
-### 3. The Rest of Nature's Menu *(Forces, Electrons & Open Questions)*
-- **Only Three Forces Pass the Clean-Wall Rule:** Long-range tangled forces (`89.5%` wall leak) and blurry tails (`33.8%` leak) break our bubble walls. That leaves only three legal force blueprints besides gravity:
+### 1. Knots *(Winner #1 — Dark-Matter Candidate)*
+A **Knot** is a tiny dimple made of **pure empty space** with zero particles inside—instead of tearing into a black hole at the dead center, space "melts" smoothly.
+
+- **Why it is heavy (not atom-sized):** Because a knot has no inner bubble wall, our bounds only let it hold together when gravity itself twists space tightly.
+- **The "Eyelash" Test Window:** Checking Winner #1 against real-sky telescopes, colliding galaxies, the Big Bang, and underground detectors—assuming its hidden force has roughly the same strength as regular electricity and magnetism—narrows the surviving dark-matter test window down to **the weight of a single human eyelash** (`32` to `105` millionths of a gram), squeezed trillions of times narrower than an atom.
+- **What that predicts:** Under those assumptions, knots never evaporate like tiny black holes, glide straight through colliding galaxies like ghosts, and would send roughly **one knot drifting quietly through an average bedroom every two years**—giving a concrete weight class that next-generation underground tanks and gravity sensors can test or rule out.
+
+### 2. Bubbles *(Winner #2 — Ordinary-Matter Analog)*
+A **Bubble** is a sharp pocket of space **holding matter particles inside**. Our wall tests rejected loose, unconfined nuclear matter—forcing matter particles inside this framework to sit inside sharp little bubbles.
+
+- **One Bubble vs. One Real Proton:** Putting three quarks inside one bubble in everyday flat space (using the measured nuclear bag pressure, with zero extra tweaking) needs zero magnetic cushion (gravity is basically zero at one proton) and lands close to a real proton: **98.5%** on width, **100.0%** on the average proton/neutron weight scale, and **97.3%** on the magnetic ratio.
+- **Why atoms stay separate:** Under this bag model, merging separate proton bubbles (like the 56 inside an Iron atom) into one big quark blob costs **extra energy**, leaving a safety wall that keeps Periodic Table atoms separate.
+- **When a star dies:** Only when a collapsing star packs roughly a Sun's worth of protons together does gravity overcome that energy wall—merging separate bubbles into a city-sized **9.4-kilometer crushed star core**.
+
+---
+
+### 3. Checking the Rest of Nature's Menu *(What Fits & What's Still Open)*
+- **Three Force Patterns Pass the Clean-Wall Rule:** Long-range tangled forces (`89.5%` wall leak) and blurry tails (`33.8%` leak) fail our bubble-wall bound. That leaves only three force patterns besides gravity that pass:
   1. *A clean single thread* $\to$ **Light, electricity, and dark-matter knots**.
   2. *A tangled force sealed inside a sharp bubble* $\to$ **Strong nuclear force** (protons & neutrons).
   3. *A tangled force that dies off ultra-fast before touching the wall* $\to$ **Weak radioactive decay**.
-- **Electrons & Ghost Neutrinos:** Protons mathematically *require* electrons and neutrinos to balance charge. Because electrons carry zero tangled nuclear force, they don't need a bubble and puff out into wide atomic clouds **63,000 times wider** than the proton marble at the center. Meanwhile, ghost neutrinos are over **2,000 times too light** to hold small galaxies together—so galaxies still need **Knots** for dark matter.
-- **Three Copies of Matter:** Checking survival limits from both sides pinches the number of duplicate particle families straight onto **3** (fewer leaves no matter after the Big Bang; more blurs or dissolves our sharp proton bubbles).
-- **Honest Open Questions (Still Unsolved):** This is a working blueprint, not a finished Theory of Everything. We explicitly flag what is *not* derived from scratch yet: why pure geometry picks the number `3`, why the three matter families have their exact `1 : 207 : 3,477` weights, why the weak force freezes at its specific softness, and what happens when real waves crash inside spinning black holes.
+- **Electrons & Ghost Neutrinos:** Standard quantum charge balance requires pairing protons with electrons and neutrinos. Because electrons carry zero tangled nuclear force, they pass our wall test without needing a bubble and spread into wide atomic clouds **63,000 times wider** than the proton marble. Meanwhile, real neutrinos are over **2,000 times too light** to hold small galaxies together—so galaxies would still need something heavier like **Knots** for dark matter.
+- **Three Copies of Matter:** Combining matter-antimatter, collider, and sharp-proton-bubble bounds pinches the number of duplicate particle families onto **3** (while a naive "drum overtones of a bubble" guess was **falsified** cleanly by our tests).
+- **Honest Open Gaps:** Because this is a bounds-based blueprint rather than a complete micro-theory, several big pieces remain open and untested here: why pure geometry would pick the number `3`, why the three matter families have their exact `1 : 207 : 3,477` weights, why the weak force freezes at its specific softness, full microscopic quantum gravity, and real-time spinning or waving black-hole interiors.
 
 ---
 

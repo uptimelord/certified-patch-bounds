@@ -1,13 +1,13 @@
 # Certified Patch Bounds v0.6.0 - Deterministic SHA-256 Priority Ledger
 # UTC Date: 2026-12-04 / Local Date: 2026-12-05 (UTC+8)
 # File Count: 45
-# Master Tree SHA-256 (over sorted file entries below): d2c1a2496302c6f665f67706256e87d60723ee199600666ff15be71b461cf774
+# Master Tree SHA-256 (over sorted file entries below): 308dc6acf9ec0d198d2ddc18107fe83304792ff244e47b425e408f385b9d9a8c
 
 5a5439efca5aa11de386b2f83531e7a26f69871382b5fae09de006d961c6864d  .gitignore
 f49186d623c81601576f03fda1617b4d29cf57e52040e6d985d510321d19f8bb  CITATION.cff
 34cf29fb88565f08599fbd4228577b896ad93ce5f5197dae5eb14aa9ca97eae6  MATH_SPEC.md
 460f04ffc0582c520619cd74e3baa353a238bfd3961ebeab668f5cf92ac0f2ca  PLAIN_ENGLISH_SUMMARY.md
-2dbf8d34303ec381dc012891610b3281de99db1331730ec8f0dfdddd3fb02603  README.md
+135403477ae43ebc9af4cb0d5eb57b66e72c89430c7676fec77c182a87e9a32b  README.md
 25896da60eb8fc9b288bd45c42aff8f4287a98e8c61412a2fda19b04072a97a5  audit_adversarial.py
 0c77f5b89626d10c955972665dd2d1d8cd0c74b2b0bf73cfd5b8d5f01b28d59d  audit_adversarial_results.json
 3f89073e66987331fea533581e5b11c862027a1130e826e5eaef9b2fa8b0b697  certificates.json
