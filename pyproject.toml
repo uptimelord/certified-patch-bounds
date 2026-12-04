@@ -5,7 +5,9 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "certified-patch-bounds"
 version = "0.9.1"
-description = "Certified Patch Bounds: finite-patch S^1 x S^2 Euclidean quantum-gravity consistency filter (260-digit centered Stieltjes LDLT & 1-loop robustness, Wick wall Hessian Cholesky stability, positive-Lambda Nariai shielding, r = 0 core shootout) + Winner #1 superheavy dark-matter model & Underground Lab Target Card (JUNO, LZ/XENONnT, Paleo-detectors, Windchime)."
+license = {text = "MIT"}
+authors = [{name = "Paul Maybituin Odantabao II"}]
+description = "Certified Patch Bounds: finite-patch S^1 x S^2 Euclidean quantum-gravity consistency analysis (260-digit centered Stieltjes LDLT & one-loop invariance, Wick wall Hessian Cholesky stability, positive-Lambda Nariai shielding, r = 0 core selection) + superheavy dark-sector core phenomenology & Underground Laboratory Target Card (JUNO, LZ/XENONnT, Paleo-detectors, Windchime)."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

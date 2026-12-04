@@ -1327,11 +1327,11 @@ def make_plot17(out_path: Path) -> None:
     ax2.set_xlim(0.0, 26.2)
     ax2.set_ylim(-0.62, 3.92)
     ax2.set_xlabel("Plasma Instability Growth During Entire Bullet Cluster Crossing  [e-folds]", fontsize=9.0, color="#1e293b")
-    ax2.set_title("B. Winner #1 Dark-Plasma Survival & Relic-Production Audit", fontsize=10.5, fontweight="bold", color="#0f172a", pad=10)
+    ax2.set_title("B. Dark-Plasma Stability & Cosmological Relic Channels", fontsize=10.5, fontweight="bold", color="#0f172a", pad=10)
     ax2.grid(True, axis="x", ls=":", lw=0.7, color="#cbd5e1", alpha=0.85)
 
     fig.suptitle(
-        "v0.7 Peer-Review Audit: Fixing the (beta, g_1) Grid-Edge Illusion & Stress-Testing Winner #1 Plasma + Relic Channels",
+        "Finite-Patch Pinch-Off Boundary & Dark-Plasma / Relic-Abundance Analysis (v0.9.1)",
         fontsize=11.8, fontweight="bold", color="#0f172a", y=0.99,
     )
     fig.tight_layout(rect=(0.0, 0.0, 1.0, 0.95), w_pad=2.4)
@@ -1479,13 +1479,13 @@ def make_plot18(out_path: Path) -> None:
     ax2.set_yticklabels([r[0] for r in lab_rows], fontsize=8.0, fontweight="bold", color="#1e293b")
     ax2.set_xlim(0.08, 2.6e6)
     ax2.set_ylim(-0.65, 5.95)
-    ax2.set_xlabel("Expected Winner #1 Transits  (log scale; 5-yr live run or 500 Myr crystal)", fontsize=9.0, color="#1e293b")
+    ax2.set_xlabel("Expected Core Transits  (log scale; 5-yr live run or 500 Myr crystal)", fontsize=9.0, color="#1e293b")
     ax2.set_title("B. Underground Lab Transit Rates & Falsification Reach", fontsize=10.4, fontweight="bold", color="#0f172a", pad=10)
     ax2.grid(True, axis="x", ls=":", lw=0.7, color="#cbd5e1", alpha=0.85)
 
     fig.suptitle(
-        "v0.9.1 Underground Lab Target Card: Winner #1 Dark-Sector Knots (108.6-127.4 ug, rho = 0.30 GeV/cm^3, <v> = 260 km/s)",
-        fontsize=11.6, fontweight="bold", color="#0f172a", y=0.99,
+        "Underground Laboratory Target Card: Superheavy Dark-Sector Cores (v0.9.1, 108.6-127.4 ug, rho = 0.30 GeV/cm^3)",
+        fontsize=11.5, fontweight="bold", color="#0f172a", y=0.99,
     )
     fig.tight_layout(rect=(0.0, 0.0, 1.0, 0.95), w_pad=2.4)
     out_path.parent.mkdir(parents=True, exist_ok=True)
