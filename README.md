@@ -1,76 +1,86 @@
-# Certified Patch Bounds (`v0.6.0`)
+# Certified Patch Bounds — The "Knots and Bubbles" Model
 
-**Finite-Patch Gravitational Stability, Regular `r = 0` Cores, and Real-Sky Dark-Matter & Ordinary-Matter Benchmarks**
+**What happens if you forbid gravity from ever ripping an infinite hole in space?**
 
-> **Priority & Cryptographic Ledger Notice:** Every file in this snapshot is fingerprinted in [`MANIFEST_SHA256.txt`](MANIFEST_SHA256.txt), and every candidate-theory certificate in [`certificates.json`](certificates.json) carries an independent 260-digit centered Stieltjes LDLT verification and `SHA-256` hash.
+> **Timestamped Ledger Notice:** Every tracked file in this repository is fingerprinted in [`MANIFEST_SHA256.txt`](MANIFEST_SHA256.txt), and all 20 candidate models carry tamper-proof mathematical certificates in [`certificates.json`](certificates.json).
 >
 > **Copyright (c) 2026 uptimelord. All rights reserved.**
 
 ---
 
-## Plain-English Overview
+## The Idea in Plain English
 
-Starting from a single physical requirement—**gravity may not blow up to an infinite singularity at `r = 0`, and finite closed bubble walls surrounding a core must remain stable without buckling**—this repository crash-tests **20 candidate gravitational core models** across **16 independent finite bubble walls** and verifies every result with high-precision algebraic certificates and tamper checks.
+In standard textbook physics, black holes crush space all the way down to an infinite spike at the dead center—which is where our equations break down.
 
-### Headline Certified Findings
+We asked one simple, common-sense question: **What shapes are actually allowed to exist if the center has to stay smooth, and every finite "bubble wall" of space around it has to stay balanced without buckling?**
 
-1. **Universal 16-Wall Stability Bullseye (`M_hat = 0.82062 ± 0.47%`):**
-   - **18 of 20** candidate designs fail (fuzzy `k = 1` tails leak `33.8%` at the wall; unscreened braided `SU(2)` leaks `89.6%` non-Abelian hair; overweight cores `M = 0.86` form reflex kinks on steep walls; unconfined spin-1/2 matter is repelled or collapses).
-   - Exactly **two** regular `r = 0` building blocks pass **16/16** walls (`CERTIFIED_GRAVITATIONAL`):
-     - **Winner #1 (`sharp_phase_melting_knot_k12`):** A pure, horizonless melted-vacuum core (`M_hat = 0.82062`, `a_hat = 0.80620`, `< 0.1%` wall leak). Overloading it past `M > 1` produces outer and inner horizons that bounce smoothly back to a regular de Sitter center `f(0) = +1` with finite curvature.
-     - **Winner #2 (`dirac_fermi_bag_knot`):** Relativistic Dirac fermions sealed inside a sharp-walled vacuum bag (`R_bag = 0.285`, `p = rho_f / 3 - B = 0`).
-
-2. **Winner #1 Real-Sky Dark-Matter Test — The "Eyelash Bullseye" (`32 – 105 μg`):**
-   - **Fixed Force-to-Gravity Ratio Theorem:** `F_dark_mag / F_grav = 1 / M_hat^2 = 1.485x` independent of coupling `e_dark`, keeping colliding-galaxy and dwarf-galaxy drag (`sigma_T / M`) over `100 trillion x` below the `1 cm^2/g` ceiling.
-   - **Progressive 3-Squeeze Funnel:**
-     - Sky telescopes + Planck stitch floor: `22.15 μg -> 10^22 g` (`26.65` decades).
-     - `+ Big Bang Baking` (melting scale `>= 1.6e16 GeV` inflation ceiling): `22.15 μg -> 4.46 g` (`5.30` decades).
-     - `+ Normal Force Grip` (Standard Model gauge range `[e_EM, e_s]`): **`26.0 -> 104.5 μg`** (`4.0x` span).
-     - `+ Tiny Dark-Light Leak (10^-6)`: **`32.2 -> 104.5 μg`** (`3.2x` bullseye!).
-   - At the **exact twin of ordinary electromagnetism (`e_dark = e_EM = 0.30282`)**, each dark-matter knot weighs **`104.5 μg`** (one human eyelash), with roughly **1 knot drifting through a `10 m^2` bedroom every `2.1` years**—right inside the reach of next-generation underground liquid-xenon detectors and quantum gravitational accelerometer arrays.
-
-3. **Winner #2 Ordinary-Matter Ladder — 1 Proton -> Periodic Table -> Dead-Star Core:**
-   - Without black-hole compactness imposed, a single Winner #2 bubble (`3` quarks, nuclear bag scale `B^{1/4} = 145 MeV`) has surface gravity `1.09 x 10^-39` (zero magnetic cushion needed) and matches the real proton's RMS charge radius to **`98.5%`** (`0.829` vs `0.8414 fm`), spin-averaged nucleon mass to **`100.0%`** (`1085 MeV`), and neutron/proton magnetic ratio to **`97.3%`**.
-   - Charge-neutral bulk `(u, d)` quark matter sits **`+64.4 MeV`** per nucleon *above* Iron-56 (`994.8` vs `930.4 MeV`), keeping Periodic Table atoms separate until dead-star collapse (`1.13 x 10^57` baryons, `-67.1 MeV` gravity squeeze) merges them into a **`9.40 km`** stellar quark core.
-
-4. **The Rest of Nature's Menu (`natures_menu.py`):**
-   - The `1%` clean-wall rule leaves **three** surviving force blueprints: open Abelian `U(1)` (light & eyelash dark matter), sharp bag-sealed `SU(3)_C` (strong nuclear protons), and short-range Yukawa-screened `SU(2)_L` (`10^-149` leak at the proton skin -> weak decay).
-   - Anomaly cancellation pairs every 3-color `(u, d)` quark doublet with one free electron (puffed out to a `52,918 fm` Hydrogen cloud) and one ghost neutrino (over `2,000x` too light for dwarf-galaxy Pauli packing, preserving Winner #1's dark-matter role).
-   - Naive radial bag overtones are cleanly **falsified** (`1 : 2.64 : 4.20` vs real `1 : 206.8 : 3,477.2`), while a two-sided consistency vise pinches family count onto **`N_gen = 3`**—with **3 honest open frontiers** explicitly documented (geometric origin of `3`, exact fermion weight staircase, and the `246 GeV` electroweak hierarchy).
+We wrote automated computer crash-tests for **20 different designs** across **16 strict bubble walls**. **18 out of 20 shattered immediately.** Literally only **two** blueprints survived every single wall—**"Knots" and "Bubbles"**—and without us forcing them to, those two survivors split cleanly into the two main halves of the real universe:
 
 ---
 
-## Quickstart & Verification
+### 1. Knots *(Winner #1 — Invisible Dark Matter)*
+A **Knot** is a tiny, permanent dimple made of **pure empty space**—there are zero particles inside. Instead of tearing into a black hole at the dead center, space simply "melts" smoothly.
+
+- **Why it is heavy (not atom-sized):** Because a knot has no inner bubble wall, it can *only* hold together when gravity itself twists space tightly.
+- **The "Eyelash Bullseye":** When we tested Winner #1 against real-sky telescopes, colliding galaxies, the Big Bang, and underground detectors—and asked its hidden force to have the same normal grip strength as regular electricity and magnetism—the whole surviving range shrank down to **the weight of a single human eyelash** (`32` to `105` millionths of a gram), squeezed trillions of times narrower than an atom.
+- **Ghost-smooth & testable:** These knots never evaporate like tiny black holes, glide straight through colliding galaxies like ghosts, and send roughly **one invisible knot drifting quietly through an average bedroom every two years**—right where next-generation underground dark-matter tanks and ultra-quiet gravity sensors are about to look.
+
+### 2. Bubbles *(Winner #2 — Ordinary Matter Everywhere)*
+A **Bubble** is a sharp little pocket of space **stuffed with matter particles**. Earlier tests rejected loose, free-floating nuclear matter—forcing matter particles to live sealed inside tiny bubbles.
+
+- **One Bubble = One Real Proton:** Put three quarks inside one bubble in normal everyday flat space (using real nuclear pressure, with zero extra tweaking). Gravity is basically zero for a single proton, so the bubble wall holds it together all by itself—matching a real proton's measured width to **98.5%**, average proton/neutron weight to **100.0%**, and magnetic ratio to **97.3%**.
+- **Why atoms don't melt into soup:** Trying to fuse separate proton bubbles (like the 56 bubbles inside an Iron atom) into one big quark blob costs **extra energy**, creating a safety wall that protects the Periodic Table, chemistry, and everyday solid objects.
+- **When a star dies:** Only when a collapsing star piles roughly a Sun's worth of protons together does gravity finally overpower that safety wall—popping the separate proton bubbles into one city-sized **9.4-kilometer crushed star core**.
+
+---
+
+### 3. The Rest of Nature's Menu *(Forces, Electrons & Open Questions)*
+- **Only Three Forces Pass the Clean-Wall Rule:** Long-range tangled forces (`89.5%` wall leak) and blurry tails (`33.8%` leak) break our bubble walls. That leaves only three legal force blueprints besides gravity:
+  1. *A clean single thread* $\to$ **Light, electricity, and dark-matter knots**.
+  2. *A tangled force sealed inside a sharp bubble* $\to$ **Strong nuclear force** (protons & neutrons).
+  3. *A tangled force that dies off ultra-fast before touching the wall* $\to$ **Weak radioactive decay**.
+- **Electrons & Ghost Neutrinos:** Protons mathematically *require* electrons and neutrinos to balance charge. Because electrons carry zero tangled nuclear force, they don't need a bubble and puff out into wide atomic clouds **63,000 times wider** than the proton marble at the center. Meanwhile, ghost neutrinos are over **2,000 times too light** to hold small galaxies together—so galaxies still need **Knots** for dark matter.
+- **Three Copies of Matter:** Checking survival limits from both sides pinches the number of duplicate particle families straight onto **3** (fewer leaves no matter after the Big Bang; more blurs or dissolves our sharp proton bubbles).
+- **Honest Open Questions (Still Unsolved):** This is a working blueprint, not a finished Theory of Everything. We explicitly flag what is *not* derived from scratch yet: why pure geometry picks the number `3`, why the three matter families have their exact `1 : 207 : 3,477` weights, why the weak force freezes at its specific softness, and what happens when real waves crash inside spinning black holes.
+
+---
+
+## Play With the Interactive Explorers (No Coding Needed)
+
+You can open any of these standalone HTML pages straight in your web browser:
+
+- [`dashboard.html`](dashboard.html) — Full 20-model crash-test scoreboard and interactive charts.
+- [`explorers/winner1_dark_matter_sky_explorer.html`](explorers/winner1_dark_matter_sky_explorer.html) — Live weight dial & 3-squeeze toggles showing the **Eyelash Bullseye** for dark-matter knots.
+- [`explorers/winner2_real_world_explorer.html`](explorers/winner2_real_world_explorer.html) — 4-step tour from **1 Proton** $\to$ **Iron Atom** $\to$ **Dead-Star Core**.
+- [`explorers/natures_menu_explorer.html`](explorers/natures_menu_explorer.html) — Interactive *"Delete Electrons!"* switch, 3-force wall test, and `1`-to-`10` particle-family slider.
+
+---
+
+## Run the Automated Checks Yourself
 
 ```bash
 pip install -e .
 
-# Fast real-world, dark-matter, ordinary-matter & Nature's Menu checks (~3 seconds, 19 tests)
+# Quick real-world check (~3 seconds, 19 tests across Knots, Bubbles, and Nature's Menu)
 pytest tests/test_patch_bounds.py -k "dark_matter or winner2 or menu" -v -W error
 
 # Full 75-test certified verification suite (zero warnings)
 pytest tests/test_patch_bounds.py -v -W error
 
-# Regenerate real-sky, Winner #2, and Nature's Menu charts (plot10 - plot14, ~8 seconds)
+# Regenerate the real-sky & ordinary-matter charts (plot10 - plot14)
 python -W error run_sky_explorer.py
 
-# Full 20-model ODE benchmark & certificate suite + adversarial tamper audit
+# Full 20-model benchmark suite & tamper-forgery audit
 python -W error run_benchmarks.py
 python -W error audit_adversarial.py
 ```
 
 ---
 
-## Repository Map
+## Folder Guide
 
-- [`certified_patch_bounds/`](certified_patch_bounds/) — Core Python package:
-  - `wall.py`, `mode_stability.py`, `core_inversion.py`, `gram_certificates.py`, `multivar_dilaton.py`, `desitter.py`, `super_nariai.py`, `three_infinities.py`, `building_blocks.py`, `crash_tester.py`
-  - `dark_matter_sky.py` — Winner #1 real-sky tests & 3-squeeze Eyelash Bullseye
-  - `winner2_matter_sky.py` — Winner #2 real-world exam & Ordinary-Matter Proton-to-Star ladder
-  - `natures_menu.py` — Electrons, 3-force wall classification, neutrinos, and `N_gen = 3` vise
-- [`tests/test_patch_bounds.py`](tests/test_patch_bounds.py) — 75 automated pytest checks (including 8 cryptographic tamper-forgery tests).
-- [`plots/`](plots/) — 14 publication-grade figures (`plot1` through `plot14`).
-- [`dashboard.html`](dashboard.html) & [`explorers/`](explorers/) — Standalone interactive HTML explorers (zero external dependencies; open directly in any browser).
-- [`MATH_SPEC.md`](MATH_SPEC.md) & [`PLAIN_ENGLISH_SUMMARY.md`](PLAIN_ENGLISH_SUMMARY.md) — Formal mathematical specification and plain-language walkthrough.
-- [`certificates.json`](certificates.json), [`results.json`](results.json), [`audit_adversarial_results.json`](audit_adversarial_results.json) — Machine-verifiable benchmark & audit artifacts.
-- [`MANIFEST_SHA256.txt`](MANIFEST_SHA256.txt) — Deterministic `SHA-256` fingerprint ledger of all files in `v0.6.0`.
+- [`certified_patch_bounds/`](certified_patch_bounds/) — Core Python modules (`building_blocks.py`, `dark_matter_sky.py`, `winner2_matter_sky.py`, `natures_menu.py`, plus the bubble-wall, stability, and certificate engines).
+- [`tests/test_patch_bounds.py`](tests/test_patch_bounds.py) — All 75 automated checks (including 8 cryptographic tamper-forgery tests).
+- [`plots/`](plots/) — All 14 charts (`plot1` through `plot14`).
+- [`PLAIN_ENGLISH_SUMMARY.md`](PLAIN_ENGLISH_SUMMARY.md) & [`MATH_SPEC.md`](MATH_SPEC.md) — Deeper plain-language walkthrough and full mathematical specification.
+- [`certificates.json`](certificates.json) & [`MANIFEST_SHA256.txt`](MANIFEST_SHA256.txt) — Machine-verifiable certificates and `SHA-256` file fingerprints.
