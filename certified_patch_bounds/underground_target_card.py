@@ -1,24 +1,32 @@
-"""Underground Lab Target Card for Winner #1 Superheavy Dark-Sector Knots (v0.9.1).
+"""Underground Laboratory Target Card for Superheavy Dark-Sector Cores (v1.0.0).
 
 Computes exact local kinematics, detector transit rates, low-velocity non-relativistic
-stopping powers (NO high-speed Bethe-Bloch!), falsification thresholds eps_min, and
-eps = 0 pure-gravity impulses for M in [108.6, 127.4] ug at e_D = e_EM:
+stopping powers (NO high-speed Bethe-Bloch!), falsification thresholds, and eps = 0
+pure-gravity impulses for M in [108.6, 127.4] ug at e_D = e_EM:
 
-  - Branch A (Screened Dual Dark-Electric Knot, q_eff = eps * e_D):
+  - Branch A (Effective Visible Millicharge Z_1 = q_eff / e_EM):
       Low-velocity Lindhard-Scharff electronic stopping + screened Thomas-Fermi
-      nuclear elastic stopping (smooth ZBL classical <-> quantum Born crossover).
-  - Branch B (Massless Dark-Magnetic Knot, g_eff = eps * 2*pi/e_D = eps * g_Dirac):
+      nuclear elastic stopping (smooth ZBL classical <-> quantum Born crossover),
+      with species-split Birks quenching in CH2 (q_nr = 0.12 for 1H, q_nr = 0.04 for 12C).
+      Two portal mappings:
+        (i) Weakly coupled magnetic monopole (e_D = e_EM, alpha_D = alpha_EM) + Witten-effect
+            portal (theta * e_EM * e_D / (16*pi^2) * (F*F_D_tilde + F_D*F_tilde)) -> Z_1 = theta/(2*pi),
+            avoiding strong coupling completely.
+        (ii) Dual dark-electric core preserving M in [108.6, 127.4] ug has q_D = g_D = 2*pi/e_EM
+            ~ 68.5*e_EM -> Z_1 = eps_kin / (2*alpha_EM) ~ 68.5*eps_kin, with alpha_D^dual
+            = 1/(4*alpha_EM) ~ 34.3 placing perturbative 1e-25 eV screening in a strongly coupled regime.
+  - Branch B (Massless Dark-Magnetic Core, g_eff = eps * 2*pi/e_D = eps * g_Dirac):
       Low-velocity Ahlen-Kinoshita Fermi-gas electronic stopping + gap-free
       nuclear magnetic-dipole elastic stopping (with explicit insulator band-gap,
       Drell level-crossing turn-off, and Dirac-string quantization caveats).
   - Labs evaluated:
       (a) JUNO (R = 17.7 m liquid scintillator, A_proj = pi*R^2 ~ 984 m^2):
           Optimistic floor (1.0 MeV_ee, gap-free electronic + zero dark noise) AND
-          Conservative slow-track row (20.0 MeV_ee, quenched nuclear recoils only),
+          Conservative slow-track row (20.0 MeV_ee, species-split quenched nuclear recoils only),
       (b) LZ / XENONnT inner LXe TPC (A_proj = 1.7 m^2) vs. LZ Gd-LS outer detector
-          (A_proj = 12.8 m^2) vs. full outer water tank (A_proj ~ 58-113 m^2),
-      (c) Paleo-detectors (100 cm^2 mica/halite over 500 Myr: classic chemical-etch
-          threshold vs. modern nanometer recoil-chain threshold),
+          (A_proj = 12.8 m^2, opt.) vs. full outer water tank (A_proj ~ 58-113 m^2),
+      (c) Paleo-detectors (100 cm^2 mica/halite slab -> Cauchy A_proj = A/2 = 50 cm^2 over 500 Myr:
+          classic chemical-etch threshold vs. modern nanometer recoil-chain threshold),
       (d) Windchime-class 1 m^3 accelerometer array (pure gravity delta_v at b = 1 cm, eps = 0).
 """
 
@@ -32,7 +40,9 @@ from scipy.optimize import brentq
 # Exact physical constants (CGS / eV / MeV)
 ALPHA_EM: float = 1.0 / 137.035999084
 E_EM_HL: float = math.sqrt(4.0 * math.pi * ALPHA_EM)
-G_DIRAC_OVER_E: float = 1.0 / (2.0 * ALPHA_EM)
+G_DIRAC_OVER_E: float = 1.0 / (2.0 * ALPHA_EM)  # ~68.5180
+ALPHA_D_DUAL: float = 1.0 / (4.0 * ALPHA_EM)    # ~34.2590 (strongly coupled dual electric regime)
+M_PL_G: float = 2.176434e-5
 HBAR_C_MEV_CM: float = 1.973269804e-11
 A0_CM: float = 5.291772109e-9
 HARTREE_EV: float = 27.211386245
@@ -47,26 +57,27 @@ GEV_TO_G: float = 1.78266192e-24
 SEC_PER_YR: float = 3.15576e7
 POISSON_90CL: float = -math.log(0.10)  # 2.302585093 expected events for 90% CL exclusion
 
-# v0.8 Winner #1 Twin-of-Light mass window (e_D = e_EM)
-WINNER1_M_MIN_UG: float = 108.6   # M_hat = 0.8527 (gentle-wall NEC floor)
-WINNER1_M_CONV_MAX_UG: float = 121.9  # M_hat = 0.9573 (gentle convex-wall ceiling)
-WINNER1_M_MAX_UG: float = 127.4   # M_hat -> 1.0^- (mode-stable reflex-corner ceiling)
+# Sub-extremal dark-sector core mass window at e_D = e_EM (computed dynamically from M_ext)
+M_EXT_EEM_UG: float = (math.sqrt(math.pi) / E_EM_HL) * M_PL_G * 1.0e6  # 127.389 ug
+WINNER1_M_MIN_UG: float = 0.8527 * M_EXT_EEM_UG       # 108.62 ug (gentle-wall NEC floor)
+WINNER1_M_CONV_MAX_UG: float = 0.9573 * M_EXT_EEM_UG  # 121.95 ug (gentle convex-wall ceiling)
+WINNER1_M_MAX_UG: float = M_EXT_EEM_UG                # 127.39 ug (M_hat -> 1.0^- reflex-corner ceiling)
 
 RHO_DM_CANONICAL_GEV_CM3: float = 0.30
 V0_HALO_KMS: float = 220.0
 V_EARTH_MEAN_KMS: float = 260.0   # Benchmark Earth-frame <v> in [250, 270] km/s
 
-# Target detector materials: (symbol, Z, A, stoichiometry, rms nuclear magnetic moment in mu_N)
+# Target detector materials: (symbol, Z, A, stoichiometry, rms nuclear magnetic moment in mu_N, species q_nr)
 TARGET_MATERIALS: Dict[str, Dict[str, Any]] = {
     "ch2_scint": {
         "name": "Liquid Scintillator (CH2)",
         "rho_gcm3": 0.86,
         "mol_mass": 14.027,
         "band_gap_ev": 4.5,
-        "quench_nr": 0.12,  # Birks quenching factor for keV nuclear recoils in LAB/CH2
+        "quench_nr": 0.12,  # 1H benchmark; species-split q_nr below applies 0.04 to 12C (<= 16.8 keV)
         "atoms": [
-            ("C", 6, 12.011, 1.0, 0.0),
-            ("H", 1, 1.008, 2.0, 2.7928),
+            ("C", 6, 12.011, 1.0, 0.0, 0.04),
+            ("H", 1, 1.008, 2.0, 2.7928, 0.12),
         ],
     },
     "lxe": {
@@ -77,7 +88,7 @@ TARGET_MATERIALS: Dict[str, Dict[str, Any]] = {
         "quench_nr": 0.18,  # Lindhard/NEST nuclear-recoil scintillation/charge quenching
         "atoms": [
             # Natural Xe: 26.4% 129Xe (mu=-0.778 mu_N), 21.2% 131Xe (mu=+0.692 mu_N)
-            ("Xe", 54, 131.293, 1.0, math.sqrt(0.264 * (0.778 ** 2) + 0.212 * (0.692 ** 2))),
+            ("Xe", 54, 131.293, 1.0, math.sqrt(0.264 * (0.778 ** 2) + 0.212 * (0.692 ** 2)), 0.18),
         ],
     },
     "mica": {
@@ -87,11 +98,11 @@ TARGET_MATERIALS: Dict[str, Dict[str, Any]] = {
         "band_gap_ev": 7.8,
         "quench_nr": 1.0,  # Nuclear elastic recoils create crystal lattice defects directly
         "atoms": [
-            ("K", 19, 39.098, 1.0, 0.3915),
-            ("Al", 13, 26.982, 3.0, 3.6415),
-            ("Si", 14, 28.085, 3.0, 0.12),
-            ("O", 8, 15.999, 12.0, 0.0),
-            ("H", 1, 1.008, 2.0, 2.7928),
+            ("K", 19, 39.098, 1.0, 0.3915, 1.0),
+            ("Al", 13, 26.982, 3.0, 3.6415, 1.0),
+            ("Si", 14, 28.085, 3.0, 0.12, 1.0),
+            ("O", 8, 15.999, 12.0, 0.0, 1.0),
+            ("H", 1, 1.008, 2.0, 2.7928, 1.0),
         ],
     },
 }
@@ -188,13 +199,16 @@ def compute_low_velocity_stopping_power(
     n_mol = (float(mat["rho_gcm3"]) / float(mat["mol_mass"])) * N_AVOGADRO
     q_nr = float(mat["quench_nr"])
 
-    # --- Branch A: Screened Dual Dark-Electric Millicharge (Z1 = eps at e_D = e_EM) ---
+    # --- Branch A: Model-Independent Visible Electric Millicharge (Z_1 = q_eff / e_EM) ---
+    # Evaluated at Z_1 = ep (maps to theta/(2*pi) on weakly coupled magnetic monopole via Witten effect,
+    # or eps_kin/(2*alpha_EM) ~ 68.5*eps_kin on the strongly coupled dual dark-electric branch).
     dedx_a_elec = 0.0
     dedx_a_nuc = 0.0
+    dedx_a_q_nuc = 0.0
     e2_mev_cm = ALPHA_EM * HBAR_C_MEV_CM
     if ep > 0.0:
         z1 = ep
-        for _sym, z2, a2, mult, _mu_nm in mat["atoms"]:
+        for _sym, z2, a2, mult, _mu_nm, q_sp in mat["atoms"]:
             n_a = n_mol * mult
             # 1. Low-velocity Lindhard-Scharff electronic stopping (bare point millicharge Z1^2 scaling)
             s_e_ev_cm2 = (
@@ -224,13 +238,15 @@ def compute_low_velocity_stopping_power(
             xi = (q_max_mev * a_tf_cm) / HBAR_C_MEV_CM
             born_log = 0.5 * (math.log(1.0 + xi * xi) - (xi * xi) / (1.0 + xi * xi))
             dedx_born = n_a * (4.0 * math.pi * ((z1 * z2 * e2_mev_cm) ** 2)) / (m2_mev * beta * beta) * born_log
-            dedx_a_nuc += min(dedx_zbl, dedx_born)
+            da_sp = min(dedx_zbl, dedx_born)
+            dedx_a_nuc += da_sp
+            dedx_a_q_nuc += float(q_sp) * da_sp
 
     dedx_a_tot = dedx_a_elec + dedx_a_nuc
-    dedx_a_vis = dedx_a_elec + q_nr * dedx_a_nuc
+    dedx_a_vis = dedx_a_elec + dedx_a_q_nuc
 
     # --- Branch B: Massless Dark-Magnetic Monopole (g_eff = eps * g_Dirac) ---
-    n_e_tot = sum(n_mol * mult * z2 for _sym, z2, _a2, mult, _mu in mat["atoms"])
+    n_e_tot = sum(n_mol * mult * z2 for _sym, z2, _a2, mult, _mu, _q in mat["atoms"])
     k_f_cm_inv = (3.0 * (math.pi ** 2) * n_e_tot) ** (1.0 / 3.0)
     beta_f = (HBAR_C_MEV_CM * k_f_cm_inv) / M_E_MEV
     c_ak = max(0.5, math.log(2.0 * k_f_cm_inv * A0_CM) - 0.5)
@@ -244,8 +260,9 @@ def compute_low_velocity_stopping_power(
 
     # Gap-free nuclear magnetic-dipole elastic stopping on spin-nonzero nuclei
     dedx_b_nuc_dip = 0.0
+    dedx_b_q_nuc_dip = 0.0
     if ep > 0.0:
-        for _sym, _z2, a2, mult, mu_nm in mat["atoms"]:
+        for _sym, _z2, a2, mult, mu_nm, q_sp in mat["atoms"]:
             if mu_nm <= 0.0:
                 continue
             n_a = n_mol * mult
@@ -253,31 +270,45 @@ def compute_low_velocity_stopping_power(
             r_nuc_cm = 1.2e-13 * (a2 ** (1.0 / 3.0))
             q_max_mev = min(2.0 * m2_mev * beta, math.sqrt(3.0) * HBAR_C_MEV_CM / r_nuc_cm)
             mu_g = mu_nm * (0.25 * ep) * (HBAR_C_MEV_CM ** 2) / M_P_MEV
-            dedx_b_nuc_dip += (
+            db_sp = (
                 n_a * (math.pi / 3.0) * (mu_g ** 2) * (q_max_mev ** 2)
                 / (m2_mev * (beta ** 2) * (HBAR_C_MEV_CM ** 2))
             )
+            dedx_b_nuc_dip += db_sp
+            dedx_b_q_nuc_dip += float(q_sp) * db_sp
 
     dedx_b_tot = dedx_b_ak_elec + dedx_b_nuc_dip
-    dedx_b_vis = dedx_b_ak_elec + q_nr * dedx_b_nuc_dip
+    dedx_b_vis = dedx_b_ak_elec + dedx_b_q_nuc_dip
 
     return {
         "material": material_key,
         "material_name": mat["name"],
         "eps": ep,
+        "Z1": ep,
         "v_kms": float(v_kms),
         "beta": beta,
         "branch_a_dual_electric": {
+            "Z1_effective_millicharge": ep,
+            "theta_witten_equiv": 2.0 * math.pi * ep,
+            "eps_kin_dual_electric_equiv": ep / G_DIRAC_OVER_E,
+            "dual_electric_alpha_D": ALPHA_D_DUAL,
             "dE_dx_elec_mev_cm": dedx_a_elec,
             "dE_dx_nuc_mev_cm": dedx_a_nuc,
-            "dE_dx_quenched_nuc_mev_ee_cm": q_nr * dedx_a_nuc,
+            "dE_dx_quenched_nuc_mev_ee_cm": dedx_a_q_nuc,
             "dE_dx_total_mev_cm": dedx_a_tot,
             "dE_dx_visible_mev_ee_cm": dedx_a_vis,
+            "portal_mapping_note": (
+                "Z_1 = q_eff/e_EM maps directly to theta/(2*pi) on a weakly coupled magnetic monopole "
+                "(e_D = e_EM) via the Witten-effect portal (theta*e_EM*e_D/(16*pi^2))*(F*F_D_tilde + F_D*F_tilde), "
+                "avoiding strong coupling; on a dual dark-electric core preserving M in [108.6, 127.4] ug, "
+                "q_D = g_D = 2*pi/e_EM ~ 68.5*e_EM gives Z_1 = eps_kin/(2*alpha_EM) ~ 68.5*eps_kin in the "
+                "strongly coupled regime alpha_D^dual = 1/(4*alpha_EM) ~ 34.3."
+            ),
         },
         "branch_b_dark_magnetic": {
             "dE_dx_ak_elec_mev_cm": dedx_b_ak_elec,
             "dE_dx_nuc_dipole_mev_cm": dedx_b_nuc_dip,
-            "dE_dx_quenched_nuc_mev_ee_cm": q_nr * dedx_b_nuc_dip,
+            "dE_dx_quenched_nuc_mev_ee_cm": dedx_b_q_nuc_dip,
             "dE_dx_total_mev_cm": dedx_b_tot,
             "dE_dx_visible_mev_ee_cm": dedx_b_vis,
             "drell_level_crossing_active": bool(ep >= 0.1),
@@ -370,7 +401,7 @@ def build_underground_lab_target_card(
     v0_kms: float = V0_HALO_KMS,
     v_mean_kms: float = V_EARTH_MEAN_KMS,
 ) -> Dict[str, Any]:
-    """Build complete v0.9.1 Underground Lab Target Card (transits, dE/dx, eps_min, and Windchime eps=0 impulse)."""
+    """Build complete v1.0.0 Underground Lab Target Card (transits, dE/dx, Branch A Z_1_min, Branch B eps_min, Windchime impulse)."""
     kin = compute_local_knot_kinematics(
         m_min_ug=m_min_ug,
         m_max_ug=m_max_ug,
@@ -450,6 +481,21 @@ def build_underground_lab_target_card(
     wc_impulse_hi = compute_windchime_gravitational_impulse(m_max_ug, b_cm=1.0, v_kms=v_mean_kms)
     wc_cube_side_for_90cl_5yr_m = math.sqrt((POISSON_90CL / (5.0 * phi_lo)) / 1.5)
 
+    def _branch_a_portal_fields(z1_val: Optional[float]) -> Dict[str, Optional[float]]:
+        if z1_val is None:
+            return {
+                "Z1_min_branch_a": None,
+                "eps_min_branch_a": None,  # backward-compatible alias (= Z_1)
+                "theta_witten_min_branch_a": None,
+                "eps_kin_dual_min_branch_a": None,
+            }
+        return {
+            "Z1_min_branch_a": float(z1_val),
+            "eps_min_branch_a": float(z1_val),
+            "theta_witten_min_branch_a": 2.0 * math.pi * float(z1_val),
+            "eps_kin_dual_min_branch_a": float(z1_val) / G_DIRAC_OVER_E,
+        }
+
     detectors = [
         {
             "id": "juno",
@@ -457,23 +503,23 @@ def build_underground_lab_target_card(
             "material": "ch2_scint",
             "mean_chord_cm": juno_chord_cm,
             "transit_time_us": (juno_chord_cm / v_cms) * 1.0e6,
-            "energy_threshold_desc": "Optimistic floor: 1.0 MeV_ee (~1,345 PE, Lindhard-Scharff + nuclear, zero dark noise)",
+            "energy_threshold_desc": "Optimistic floor: 1.0 MeV_ee (~1,345 PE, Lindhard-Scharff + species-split nuclear, zero dark noise)",
             **juno_tr,
-            "eps_min_branch_a": juno_eps_a,
+            **_branch_a_portal_fields(juno_eps_a),
             "eps_min_branch_b_ak": juno_eps_b,
             "falsification_status": "ACTIVE_FALSIFIER_5YR_OPTIMISTIC_FLOOR",
         },
         {
             "id": "juno_conservative",
-            "name": "JUNO Conservative (R = 17.7 m, 20 MeV_ee Slow-Track, Nuclear-Recoil Only)",
+            "name": "JUNO Conservative (R = 17.7 m, 20 MeV_ee Slow-Track, Species-Split Nuclear-Recoil Only)",
             "material": "ch2_scint",
             "mean_chord_cm": juno_chord_cm,
             "transit_time_us": (juno_chord_cm / v_cms) * 1.0e6,
             "pmt_dark_hits_over_transit": juno_pmt_dark_hits,
             "max_free_electron_transfer_ev": kin["max_elastic_electron_transfer_ev"],
-            "energy_threshold_desc": "Conservative: 20.0 MeV_ee slow-track trigger, gap-free quenched nuclear recoils only (q_nr * dE/dx_nuc)",
+            "energy_threshold_desc": "Conservative: 20.0 MeV_ee slow-track trigger, gap-free Birks-quenched nuclear recoils only (q_H=0.12, q_C=0.04)",
             **juno_tr,
-            "eps_min_branch_a": juno_cons_eps_a,
+            **_branch_a_portal_fields(juno_cons_eps_a),
             "eps_min_branch_b_ak": juno_cons_eps_b,
             "falsification_status": "ACTIVE_FALSIFIER_5YR_CONSERVATIVE_BRANCH_A",
         },
@@ -485,21 +531,22 @@ def build_underground_lab_target_card(
             "transit_time_us": (100.0 / v_cms) * 1.0e6,
             "energy_threshold_desc": "10 keV_ee (~300 S2 e-) multi-scatter track",
             **tpc_tr,
-            "eps_min_branch_a": None,  # Flux-limited (< 2.3 transits in 5 yr)!
+            **_branch_a_portal_fields(None),  # Flux-limited (< 2.3 transits in 5 yr)!
             "eps_min_branch_b_ak": None,
+            "Z1_energy_only_branch_a": tpc_eps_a_energy,
             "eps_energy_only_branch_a": tpc_eps_a_energy,
             "eps_energy_only_branch_b_ak": tpc_eps_b_energy,
             "falsification_status": "FLUX_LIMITED_IN_5YR_NEEDS_35YR_OR_XLZD",
         },
         {
             "id": "lz_gdls_outer_detector",
-            "name": "LZ Gd-LS Scintillator Outer Detector",
+            "name": "LZ Gd-LS Scintillator Outer Detector (opt.)",
             "material": "ch2_scint",
             "mean_chord_cm": 100.0,
             "transit_time_us": (100.0 / v_cms) * 1.0e6,
-            "energy_threshold_desc": "0.2 MeV_ee scintillator veto track",
+            "energy_threshold_desc": "0.2 MeV_ee scintillator veto track (optimistic electronic + species-split nuclear)",
             **od_tr,
-            "eps_min_branch_a": od_eps_a,
+            **_branch_a_portal_fields(od_eps_a),
             "eps_min_branch_b_ak": od_eps_b,
             "falsification_status": "MARGINAL_5YR_CLEARS_CONVEX_BAND",
         },
@@ -511,31 +558,33 @@ def build_underground_lab_target_card(
             "transit_time_us": (550.0 / v_cms) * 1.0e6,
             "energy_threshold_desc": "Cherenkov requires beta > 0.75 (0 light at beta = 8.7e-4!)",
             **water_tr,
-            "eps_min_branch_a": None,
+            **_branch_a_portal_fields(None),
             "eps_min_branch_b_ak": None,
             "falsification_status": "SUB_CHERENKOV_BLIND_TO_SLOW_DM",
         },
         {
             "id": "paleo_mica_classic_etch",
-            "name": "Paleo-Detector: Classic Chemical-Etch Mica (100 cm^2, 500 Myr)",
+            "name": "Paleo-Detector: Classic Chemical-Etch Mica (100 cm^2 slab, A_proj = 50 cm^2, 500 Myr)",
             "material": "mica",
+            "slab_area_cm2": 100.0,
             "mean_chord_cm": 1.0,
             "transit_time_us": (1.0 / v_cms) * 1.0e6,
             "energy_threshold_desc": "dE/dx_nuc >= 6,800 MeV/cm (2.4 GeV/(g/cm^2) etch gate)",
             **paleo_tr,
-            "eps_min_branch_a": paleo_etch_eps_a,
+            **_branch_a_portal_fields(paleo_etch_eps_a),
             "eps_min_branch_b_ak": paleo_etch_eps_b,
-            "falsification_status": "BELOW_CLASSIC_ETCH_THRESHOLD_FOR_EPS_LE_0p1",
+            "falsification_status": "BELOW_CLASSIC_ETCH_THRESHOLD_FOR_Z1_LE_0p1",
         },
         {
             "id": "paleo_nano_recoil_chain",
-            "name": "Paleo-Detector: Modern Nano-Track Mica/Halite (100 cm^2, 500 Myr)",
+            "name": "Paleo-Detector: Modern Nano-Track Mica/Halite (100 cm^2 slab, A_proj = 50 cm^2, 500 Myr)",
             "material": "mica",
+            "slab_area_cm2": 100.0,
             "mean_chord_cm": 1.0,
             "transit_time_us": (1.0 / v_cms) * 1.0e6,
             "energy_threshold_desc": "dE/dx_nuc >= 0.1 MeV/cm (>= 10 keV-scale recoils/mm)",
             **paleo_tr,
-            "eps_min_branch_a": paleo_nano_eps_a,
+            **_branch_a_portal_fields(paleo_nano_eps_a),
             "eps_min_branch_b_ak": paleo_nano_eps_b,
             "falsification_status": "ACTIVE_FALSIFIER_BRANCH_A_ONLY",
         },
@@ -545,9 +594,9 @@ def build_underground_lab_target_card(
             "material": "pure_gravity",
             "mean_chord_cm": 66.7,
             "transit_time_us": (66.7 / v_cms) * 1.0e6,
-            "energy_threshold_desc": "Pure gravity delta_v = 2GM/(bv) at b = 1 cm (zero eps needed!)",
+            "energy_threshold_desc": "Pure gravity delta_v = 2GM/(bv) at b = 1 cm (zero coupling needed!)",
             **wc_tr,
-            "eps_min_branch_a": 0.0,
+            **_branch_a_portal_fields(0.0),
             "eps_min_branch_b_ak": 0.0,
             "cube_side_m_for_90cl_5yr": wc_cube_side_for_90cl_5yr_m,
             "gravitational_impulse_b1cm_range": [wc_impulse_lo, wc_impulse_mid, wc_impulse_hi],

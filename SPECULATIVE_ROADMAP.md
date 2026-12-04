@@ -1,6 +1,6 @@
-# Excluded Extensions, Decoupled Phenomenology, and Open Directions (`v0.9.1`)
+# Excluded Extensions, Decoupled Phenomenology, and Open Directions (`v1.0.0`)
 
-> **Scope note:** To keep [`README.md`](README.md) and [`TECHNICAL_NOTE.md`](TECHNICAL_NOTE.md) strictly focused on the finite-patch Euclidean quantum-gravity bounds, the surviving regular $k = 12$ dark-sector core, and the `v0.9.1` Underground Laboratory Target Card, all **excluded claims**, **decoupled flat-space phenomenology**, and **open theoretical directions** are catalogued separately here with explicit status labels.
+> **Scope note:** To keep [`README.md`](README.md) and [`TECHNICAL_NOTE.md`](TECHNICAL_NOTE.md) strictly focused on the finite-patch Euclidean quantum-gravity bounds, the surviving regular $k = 12$ dark-sector core, and the `v1.0.0` Underground Laboratory Target Card, all **excluded claims**, **decoupled flat-space phenomenology**, and **open theoretical directions** are catalogued separately here with explicit status labels.
 
 ---
 

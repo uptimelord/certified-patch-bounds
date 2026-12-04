@@ -133,7 +133,7 @@ from .winner2_matter_sky import (
     winner2_bag_sky_point,
 )
 
-__version__ = "0.9.1"
+__version__ = "1.0.0"
 
 __all__ = [
     "__version__",

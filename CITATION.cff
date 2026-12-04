@@ -2,7 +2,7 @@ cff-version: 1.2.0
 title: "Finite-Patch Euclidean Quantum-Gravity Bounds and Superheavy Dark-Sector Core Phenomenology"
 message: "If you use this software or technical note, please cite it using these metadata."
 type: software
-version: "0.9.1"
+version: "1.0.0"
 date-released: "2026-12-05"
 license: MIT
 repository-code: "https://github.com/uptimelord/certified-patch-bounds"

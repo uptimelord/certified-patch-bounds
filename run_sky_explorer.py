@@ -1261,11 +1261,11 @@ def make_plot17(out_path: Path) -> None:
     tb = rel["true_gentle_band_impact"]
     ax1.text(
         4.52, 1.24,
-        f"TRUE GENTLE-WALL BAND (g_1 <= 1.0):\n"
+        f"GENTLE CONVEX-WALL BAND (g_1 <= 1.0):\n"
         f"M_hat in [{band['M_nec_floor']:.2f}, {band['M_kink_ceiling']:.2f}] (beta <= {band['beta_crash_max']:.2f})\n"
-        f"-> Twin-of-Light DM = {tb['M_knot_band_ug'][0]:.0f}-{tb['M_knot_band_ug'][1]:.0f} ug\n"
-        f"   (Still 1 Human Eyelash!)",
-        ha="right", va="center", fontsize=7.6, fontweight="bold", color="#14532d",
+        f"-> e_D = e_EM: {tb['M_knot_band_ug'][0]:.0f}-{tb['M_knot_band_ug'][1]:.0f} ug\n"
+        f"   (up to 127.4 ug with reflex corners)",
+        ha="right", va="center", fontsize=7.55, fontweight="bold", color="#14532d",
         bbox=dict(boxstyle="round,pad=0.32", facecolor="#f0fdf4", edgecolor="#16a34a", lw=1.05, alpha=0.97),
         zorder=7,
     )
@@ -1312,12 +1312,12 @@ def make_plot17(out_path: Path) -> None:
     ch = rel["channels"]
     ax2.text(
         10.65, 1.48,
-        "3 BIG BANG RELIC CHANNELS (Omega_DM h^2 = 0.12):\n"
+        "COSMOLOGICAL RELIC CHANNELS (Omega_DM h^2 = 0.12):\n"
         "1. Adiabatic Grav. -> RULED OUT (M/H ~ 10^6)\n"
         f"2. Late-Inflation Kibble -> VIABLE (N ~ {ch['late_inflation_kibble_dilution']['N_efolds_before_end']:.1f} e-folds)\n"
-        "3. Ultralight PBH Remnants -> VIABLE (BBN-safe!)\n"
-        "Optional m_gammaD ~ 10^-25 eV: 0 wall error",
-        ha="left", va="center", fontsize=7.55, fontweight="bold", color="#1e293b",
+        "3. PBH Remnants -> Needs sub-dom. Ch.2 bath\n"
+        "Optional m_gammaD=10^-25 eV: 64 pc (alpha_dual~34)",
+        ha="left", va="center", fontsize=7.4, fontweight="bold", color="#1e293b",
         bbox=dict(boxstyle="round,pad=0.38", facecolor="#ffffff", edgecolor="#4338ca", lw=1.1, alpha=0.96),
         zorder=7,
     )
@@ -1331,7 +1331,7 @@ def make_plot17(out_path: Path) -> None:
     ax2.grid(True, axis="x", ls=":", lw=0.7, color="#cbd5e1", alpha=0.85)
 
     fig.suptitle(
-        "Finite-Patch Pinch-Off Boundary & Dark-Plasma / Relic-Abundance Analysis (v0.9.1)",
+        "Finite-Patch Pinch-Off Boundary & Dark-Plasma / Relic-Abundance Analysis (v1.0.0)",
         fontsize=11.8, fontweight="bold", color="#0f172a", y=0.99,
     )
     fig.tight_layout(rect=(0.0, 0.0, 1.0, 0.95), w_pad=2.4)
@@ -1341,7 +1341,7 @@ def make_plot17(out_path: Path) -> None:
 
 
 def make_plot18(out_path: Path) -> None:
-    """Render 2-panel v0.9.1 Underground Lab Target Card (Low-Velocity dE/dx & Lab Transit/eps_min Reach)."""
+    """Render 2-panel v1.0.0 Underground Lab Target Card (Low-Velocity dE/dx & Lab Transit/Z_1 Reach)."""
     card = build_underground_lab_target_card()
     by_id = card["by_id"]
     wc = card["windchime_impulse_b1cm"]
@@ -1356,7 +1356,7 @@ def make_plot18(out_path: Path) -> None:
     fig.patch.set_facecolor("#ffffff")
 
     # ------------------------------------------------------------------
-    # PANEL A: Low-Velocity Stopping Power dE/dx vs. Kinetic Mixing eps
+    # PANEL A: Low-Velocity Stopping Power dE/dx vs. Branch A Z_1 / Branch B eps
     # ------------------------------------------------------------------
     ax1.set_facecolor("#f8fafc")
     eps_grid = np.logspace(-5.0, -1.0, 120)
@@ -1365,10 +1365,10 @@ def make_plot18(out_path: Path) -> None:
     y_mica_a = np.array([compute_low_velocity_stopping_power("mica", float(e))["branch_a_dual_electric"]["dE_dx_nuc_mev_cm"] for e in eps_grid])
     y_ch2_b = np.array([compute_low_velocity_stopping_power("ch2_scint", float(e))["branch_b_dark_magnetic"]["dE_dx_visible_mev_ee_cm"] for e in eps_grid])
 
-    ax1.loglog(eps_grid, y_mica_a, color="#4338ca", lw=2.2, ls="-", zorder=4, label="Branch A (Dual Dark-Electric): Mica Nuclear")
-    ax1.loglog(eps_grid, y_ch2_a, color="#0f766e", lw=2.5, ls="-", zorder=4, label="Branch A: CH2 Total Visible (Optimistic)")
-    ax1.loglog(eps_grid, y_ch2_a_nuc_q, color="#0d9488", lw=2.1, ls="-.", zorder=4, label="Branch A: CH2 Quenched Nuclear Only")
-    ax1.loglog(eps_grid, y_ch2_b, color="#d97706", lw=2.3, ls="--", zorder=4, label="Branch B (Dark-Magnetic, AK): CH2 Visible")
+    ax1.loglog(eps_grid, y_mica_a, color="#4338ca", lw=2.2, ls="-", zorder=4, label="Branch A (Millicharge Z_1): Mica Nuclear")
+    ax1.loglog(eps_grid, y_ch2_a, color="#0f766e", lw=2.5, ls="-", zorder=4, label="Branch A (Z_1): CH2 Total Visible (Optimistic)")
+    ax1.loglog(eps_grid, y_ch2_a_nuc_q, color="#0d9488", lw=2.1, ls="-.", zorder=4, label="Branch A (Z_1): CH2 Quenched Nuc (q_H=0.12, q_C=0.04)")
+    ax1.loglog(eps_grid, y_ch2_b, color="#d97706", lw=2.3, ls="--", zorder=4, label="Branch B (Dark-Magnetic, AK eps): CH2 Visible")
 
     # Detector stopping thresholds
     juno_thr = 1.0 / by_id["juno"]["mean_chord_cm"]               # 4.24e-4 MeV_ee/cm (Optimistic)
@@ -1383,21 +1383,21 @@ def make_plot18(out_path: Path) -> None:
 
     ax1.text(1.25e-5, nano_thr * 1.42, "Paleo Nano-Track Gate (0.1 MeV/cm nuc)", fontsize=7.3, fontweight="bold", color="#312e81")
     ax1.text(1.25e-5, juno_cons_thr * 1.38, "JUNO Conservative (20 MeV_ee / 23.6 m)", fontsize=7.3, fontweight="bold", color="#0f766e")
-    ax1.text(1.25e-5, od_thr * 0.56, "LZ Gd-LS Outer Det. (2e-3 MeV_ee/cm)", fontsize=7.2, fontweight="bold", color="#475569")
+    ax1.text(1.25e-5, od_thr * 0.56, "LZ Gd-LS Outer Det. (2e-3 MeV_ee/cm, opt.)", fontsize=7.2, fontweight="bold", color="#475569")
     ax1.text(1.25e-5, juno_thr * 0.34, "JUNO Optimistic (1 MeV_ee / 23.6 m)", fontsize=7.3, fontweight="bold", color="#14532d")
 
     # Exact falsification intersections
-    j_ea = by_id["juno"]["eps_min_branch_a"]
-    j_cons_ea = by_id["juno_conservative"]["eps_min_branch_a"]
+    j_ea = by_id["juno"]["Z1_min_branch_a"]
+    j_cons_ea = by_id["juno_conservative"]["Z1_min_branch_a"]
     j_eb = by_id["juno"]["eps_min_branch_b_ak"]
-    p_ea = by_id["paleo_nano_recoil_chain"]["eps_min_branch_a"]
+    p_ea = by_id["paleo_nano_recoil_chain"]["Z1_min_branch_a"]
     ax1.scatter([j_ea], [juno_thr], marker="*", s=210, color="#16a34a", edgecolor="#0f172a", lw=0.9, zorder=6)
     ax1.scatter([j_cons_ea], [juno_cons_thr], marker="*", s=220, color="#0d9488", edgecolor="#0f172a", lw=0.9, zorder=6)
     ax1.scatter([j_eb], [juno_thr], marker="*", s=195, color="#f59e0b", edgecolor="#0f172a", lw=0.9, zorder=6)
     ax1.scatter([p_ea], [nano_thr], marker="D", s=65, color="#4338ca", edgecolor="#ffffff", lw=0.9, zorder=6)
 
     ax1.annotate(
-        f"JUNO Opt A:\neps >= {j_ea:.2e}",
+        f"JUNO Opt A:\nZ_1 >= {j_ea:.2e}",
         xy=(j_ea, juno_thr), xytext=(2.4e-4, 6.5e-6),
         ha="center", va="center", fontsize=7.4, fontweight="bold", color="#14532d",
         bbox=dict(boxstyle="round,pad=0.25", facecolor="#f0fdf4", edgecolor="#16a34a", lw=1.0, alpha=0.96),
@@ -1405,8 +1405,8 @@ def make_plot18(out_path: Path) -> None:
         zorder=7,
     )
     ax1.annotate(
-        f"JUNO Cons A (nuc):\neps >= {j_cons_ea:.2e}",
-        xy=(j_cons_ea, juno_cons_thr), xytext=(4.0e-2, 4.5e-3),
+        f"JUNO Cons A (nuc):\nZ_1 >= {j_cons_ea:.2e}",
+        xy=(j_cons_ea, juno_cons_thr), xytext=(4.2e-2, 2.2e-3),
         ha="center", va="center", fontsize=7.3, fontweight="bold", color="#0f766e",
         bbox=dict(boxstyle="round,pad=0.25", facecolor="#f0fdfa", edgecolor="#0d9488", lw=1.0, alpha=0.96),
         arrowprops=dict(arrowstyle="->", color="#0d9488", lw=1.15, connectionstyle="arc3,rad=-0.14"),
@@ -1421,7 +1421,7 @@ def make_plot18(out_path: Path) -> None:
         zorder=7,
     )
     ax1.annotate(
-        f"Paleo Nano A:\neps >= {p_ea:.2e}",
+        f"Paleo Nano A:\nZ_1 >= {p_ea:.2e}",
         xy=(p_ea, nano_thr), xytext=(4.2e-3, 1.2e0),
         ha="center", va="center", fontsize=7.3, fontweight="bold", color="#312e81",
         bbox=dict(boxstyle="round,pad=0.25", facecolor="#eef2ff", edgecolor="#4338ca", lw=1.0, alpha=0.96),
@@ -1431,11 +1431,11 @@ def make_plot18(out_path: Path) -> None:
 
     ax1.set_xlim(1.0e-5, 1.0e-1)
     ax1.set_ylim(2.0e-7, 1.4e2)
-    ax1.set_xlabel("Kinetic Mixing Parameter  (eps)", fontsize=9.2, color="#1e293b")
+    ax1.set_xlabel("Effective Coupling  (Branch A: Z_1 = q_eff/e_EM  |  Branch B: eps)", fontsize=8.9, color="#1e293b")
     ax1.set_ylabel("Low-Velocity Stopping Power dE/dx  [MeV / cm]", fontsize=9.2, color="#1e293b")
     ax1.set_title("A. Low-Velocity Stopping (v = 260 km/s << v_Bohr) & Lab Gates", fontsize=10.4, fontweight="bold", color="#0f172a", pad=10)
     ax1.grid(True, which="major", ls=":", lw=0.7, color="#cbd5e1", alpha=0.85)
-    ax1.legend(loc="upper left", fontsize=7.1, framealpha=0.96, edgecolor="#cbd5e1")
+    ax1.legend(loc="upper left", fontsize=6.9, framealpha=0.96, edgecolor="#cbd5e1")
 
     # ------------------------------------------------------------------
     # PANEL B: Expected Transits (5 yr or 500 Myr) vs 2.3-Transit 90% CL Gate
@@ -1448,10 +1448,10 @@ def make_plot18(out_path: Path) -> None:
     ax2.text(2.6, 5.52, "90% CL Gate (2.3 Transits)", ha="left", va="bottom", fontsize=7.8, fontweight="bold", color="#991b1b", zorder=6)
 
     lab_rows = [
-        ("Paleo Mica/Halite\n(100 cm^2, 500 Myr)", by_id["paleo_nano_recoil_chain"]["expected_transits_mid"], "#4338ca", "93.5k | Nano A: 9.6e-3 (Etch blind)"),
-        ("JUNO Scintillator\n(R=17.7 m, 5 yr)", by_id["juno"]["expected_transits_mid"], "#0f766e", "183 | Opt A: 1.2e-3, Cons A: 1.3e-2"),
-        ("LZ Water Veto\n(57.9 m^2, 5 yr)", by_id["lz_xenonnt_water_veto"]["expected_transits_mid"], "#64748b", "10.8 | Sub-Cherenkov blind!"),
-        ("LZ Gd-LS Outer Det.\n(12.8 m^2, 5 yr)", by_id["lz_gdls_outer_detector"]["expected_transits_mid"], "#0d9488", "2.4 | Clears convex band"),
+        ("Paleo Mica/Halite\n(100 cm^2 slab, 500 Myr)", by_id["paleo_nano_recoil_chain"]["expected_transits_mid"], "#4338ca", f"93.5k | Nano Z_1: {p_ea:.2e} (Etch blind)"),
+        ("JUNO Scintillator\n(R=17.7 m, 5 yr)", by_id["juno"]["expected_transits_mid"], "#0f766e", f"183 | Opt Z_1: {j_ea:.2e}, Cons: {j_cons_ea:.2e}"),
+        ("LZ Water Veto\n(57.9 m^2, 5 yr)", by_id["lz_xenonnt_water_veto"]["expected_transits_mid"], "#64748b", "10.8 | Sub-Cherenkov blind"),
+        ("LZ Gd-LS Outer Det.\n(12.8 m^2, 5 yr)", by_id["lz_gdls_outer_detector"]["expected_transits_mid"], "#0d9488", "2.4 | Clears convex band (opt.)"),
         ("LZ/XENONnT TPC\n(1.7 m^2, 5 yr)", by_id["lz_xenonnt_inner_tpc"]["expected_transits_mid"], "#dc2626", "0.32 | Flux-limited (~36 yr)"),
         ("Windchime 1 m^3\n(eps = 0, 5 yr)", by_id["windchime_1m3"]["expected_transits_mid"], "#ea580c", "0.28 | Needs ~3 m cube"),
     ]
@@ -1459,24 +1459,24 @@ def make_plot18(out_path: Path) -> None:
     for y_pos, (_lbl, val, col, note) in zip(ys, lab_rows):
         ax2.barh(y_pos, val, height=0.50, color=col, alpha=0.88, edgecolor="#0f172a", lw=0.8, zorder=4)
         if y_pos == 5:
-            ax2.text(1.8e2, y_pos, note, ha="center", va="center", fontsize=7.6, fontweight="bold", color="#ffffff", zorder=6)
+            ax2.text(1.8e2, y_pos, note, ha="center", va="center", fontsize=7.4, fontweight="bold", color="#ffffff", zorder=6)
         else:
             x_txt = max(val * 1.45, 3.2)
-            ax2.text(x_txt, y_pos, note, ha="left", va="center", fontsize=7.55, fontweight="bold", color="#0f172a", zorder=6)
+            ax2.text(x_txt, y_pos, note, ha="left", va="center", fontsize=7.45, fontweight="bold", color="#0f172a", zorder=6)
 
     ax2.text(
         1.7e6, 2.25,
         f"PURE-GRAVITY TARGET (eps = 0, b = 1 cm):\n"
         f"delta_v = {wc['at_M_min']['delta_v_cms']:.2e} - {wc['at_M_max']['delta_v_cms']:.2e} cm/s\n"
         f"Flyby pulse = {wc['at_M_mid']['t_flyby_ns']:.1f} ns | 60 km spacing\n"
-        f"Earth 4pi transparent (< 3e-5 loss at eps=1)",
+        f"Earth 4pi transparent (< 3e-5 loss at Z_1=1)",
         ha="right", va="center", fontsize=7.35, fontweight="bold", color="#1e293b",
         bbox=dict(boxstyle="round,pad=0.34", facecolor="#ffffff", edgecolor="#ea580c", lw=1.05, alpha=0.96),
         zorder=7,
     )
 
     ax2.set_yticks(ys)
-    ax2.set_yticklabels([r[0] for r in lab_rows], fontsize=8.0, fontweight="bold", color="#1e293b")
+    ax2.set_yticklabels([r[0] for r in lab_rows], fontsize=7.9, fontweight="bold", color="#1e293b")
     ax2.set_xlim(0.08, 2.6e6)
     ax2.set_ylim(-0.65, 5.95)
     ax2.set_xlabel("Expected Core Transits  (log scale; 5-yr live run or 500 Myr crystal)", fontsize=9.0, color="#1e293b")
@@ -1484,7 +1484,7 @@ def make_plot18(out_path: Path) -> None:
     ax2.grid(True, axis="x", ls=":", lw=0.7, color="#cbd5e1", alpha=0.85)
 
     fig.suptitle(
-        "Underground Laboratory Target Card: Superheavy Dark-Sector Cores (v0.9.1, 108.6-127.4 ug, rho = 0.30 GeV/cm^3)",
+        "Underground Laboratory Target Card: Superheavy Dark-Sector Cores (v1.0.0, 108.6-127.4 ug, rho = 0.30 GeV/cm^3)",
         fontsize=11.5, fontweight="bold", color="#0f172a", y=0.99,
     )
     fig.tight_layout(rect=(0.0, 0.0, 1.0, 0.95), w_pad=2.4)

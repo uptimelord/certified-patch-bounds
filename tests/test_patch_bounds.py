@@ -1,4 +1,4 @@
-"""Comprehensive 93-test pytest suite for Certified Finite-Patch Holography (`certified_patch_bounds` v0.9.1)."""
+"""Comprehensive 94-test pytest suite for Certified Finite-Patch Holography (`certified_patch_bounds` v1.0.0)."""
 
 from __future__ import annotations
 
@@ -1529,9 +1529,62 @@ def test_v091_juno_conservative_nuclear_only_and_dirac_string_caveat():
     assert "Optimistic" in juno_opt["name"]
     assert juno_cons["clears_2p3_across_full_band"] is True
     assert juno_cons["pmt_dark_hits_over_transit"] > 40000.0
-    assert 1.20e-2 < juno_cons["eps_min_branch_a"] < 1.35e-2
+    assert 1.65e-2 < juno_cons["Z1_min_branch_a"] < 1.80e-2
+    assert juno_cons["eps_min_branch_a"] == pytest.approx(juno_cons["Z1_min_branch_a"])
     assert juno_cons["eps_min_branch_b_ak"] is None
 
     stop = compute_low_velocity_stopping_power("ch2_scint", 1.0e-3, v_kms=260.0)
     caveat = stop["branch_b_dark_magnetic"]["dirac_string_quantization_caveat"]
     assert "Dirac" in caveat and "Branch A" in caveat
+
+
+# =============================================================================
+# v1.0.0 Publication Polish (Continuum Hessian, P=17.13, Z_1 Portal & CH2 Split)
+# =============================================================================
+
+def test_v100_publication_polish_continuum_hessian_p17_z1_portal_and_species_quench():
+    # 1. Continuum-normalized Wick Hessian -H_face / du converges across n_grid=51 vs 101 at M=0.90
+    cfg35 = WallConfig(beta=3.5, g1=2.5, g_bar=0.0, w_eta=5.5, P_coupling=25.0)
+    h51 = certify_conformal_wall_hessian(0.90, 1.0, cfg=cfg35, n_grid=51)
+    h101 = certify_conformal_wall_hessian(0.90, 1.0, cfg=cfg35, n_grid=101)
+    assert h51["continuum_normalized"] is True and h101["continuum_normalized"] is True
+    assert 35.0 < h51["min_eig_wick_hessian"] < 43.0
+    rel_diff = abs(h51["min_eig_wick_hessian"] - h101["min_eig_wick_hessian"]) / h101["min_eig_wick_hessian"]
+    assert rel_diff < 0.02
+    assert "ell >= 2" in h51["scope_caveat"]
+
+    # 2. 260-digit Stieltjes crash & rescue survive at benchmark e_D = e_EM coupling P_0 = 1/(8*alpha_EM) = 17.13
+    p0_bench = 1.0 / (8.0 * (1.0 / 137.035999084))
+    cfg_bench = WallConfig(beta=3.1, g1=1.0, g_bar=0.0, w_eta=5.5, P_coupling=p0_bench)
+    cap_b = solve_wall_closure(0.0, 0.0, cfg=cfg_bench)
+    mono_b = solve_wall_closure(0.85, 1.0, cfg=cfg_bench)
+    pref_b = audit_one_loop_prefactor_robustness(
+        cap_b["I_weighted_over_P"], mono_b["I_weighted_over_P"], p_coupling=p0_bench, w_eta=5.5
+    )
+    assert pref_b["pure_em_crash_survives_all"] is True
+    assert pref_b["monopole_rescue_survives_all"] is True
+
+    # 3. Branch A Z_1 portal mappings (Witten theta/(2*pi) & strongly coupled dual electric 68.5*eps_kin)
+    card = build_underground_lab_target_card()
+    by_id = card["by_id"]
+    juno_opt = by_id["juno"]
+    juno_cons = by_id["juno_conservative"]
+    od = by_id["lz_gdls_outer_detector"]
+    paleo_nano = by_id["paleo_nano_recoil_chain"]
+
+    assert 127.3 < card["kinematics"]["at_M_max"]["M_ug"] < 127.5
+    assert 1.15e-3 < juno_opt["Z1_min_branch_a"] < 1.35e-3
+    assert 1.65e-2 < juno_cons["Z1_min_branch_a"] < 1.80e-2
+    assert 2.55e-3 < od["Z1_min_branch_a"] < 2.85e-3
+    assert juno_cons["theta_witten_min_branch_a"] == pytest.approx(2.0 * math.pi * juno_cons["Z1_min_branch_a"])
+    assert juno_cons["Z1_min_branch_a"] / juno_cons["eps_kin_dual_min_branch_a"] == pytest.approx(68.518, rel=1e-3)
+    assert paleo_nano["slab_area_cm2"] == 100.0
+    assert paleo_nano["A_proj_m2"] == pytest.approx(50.0e-4)
+
+    # 4. Dual electric alpha_D^dual ~ 34.3 strong-coupling caveat & PBH sub-dominant Channel 2 refinement
+    pl = evaluate_winner1_dark_plasma_instability(m_hat=0.905)
+    assert 34.0 < pl["optional_ultralight_screening"]["dual_electric_alpha_D"] < 34.5
+    rel = evaluate_winner1_relic_production_channels(e_dark=E_EM_HL)
+    pbh = rel["channels"]["evaporated_ultralight_pbh_remnants"]
+    assert "Channel 2" in pbh["charging_mechanism"]
+    assert "extremal RN" in pbh["multi_charge_remnant_note"]

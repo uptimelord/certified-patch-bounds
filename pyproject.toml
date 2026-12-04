@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "certified-patch-bounds"
-version = "0.9.1"
+version = "1.0.0"
 license = {text = "MIT"}
 authors = [{name = "Paul Maybituin Odantabao II"}]
 description = "Certified Patch Bounds: finite-patch S^1 x S^2 Euclidean quantum-gravity consistency analysis (260-digit centered Stieltjes LDLT & one-loop invariance, Wick wall Hessian Cholesky stability, positive-Lambda Nariai shielding, r = 0 core selection) + superheavy dark-sector core phenomenology & Underground Laboratory Target Card (JUNO, LZ/XENONnT, Paleo-detectors, Windchime)."

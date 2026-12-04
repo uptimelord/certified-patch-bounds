@@ -379,9 +379,11 @@ def evaluate_winner1_dark_plasma_instability(
 ) -> Dict[str, Any]:
     """Audit collective dark-magnetic plasma instabilities (Two-Stream & Weibel) in colliding halos.
 
-    Because F_dark_mag / F_grav = 1 / m_hat^2 is independent of e_dark and M_knot,
-    the dark plasma frequency omega_p = sqrt(4*pi*G*rho_DM / m_hat^2) is ALSO independent
-    of e_dark and M_knot!
+    In Heaviside-Lorentz units (g_D = 2*pi/e_D), because F_dark_mag / F_grav = 1 / m_hat^2 is
+    independent of e_dark and M_knot, the dark plasma frequency
+    omega_p = sqrt(n_DM * g_D^2 / M_core) = sqrt(4*pi*G*rho_DM / m_hat^2) is ALSO independent
+    of e_dark and M_knot. Full Vlasov-Poisson Landau damping at sigma_v / v_0 = 0.5 makes the
+    warm-fluid 0.82 e-fold Bullet Cluster bound conservative.
     """
     mh = float(m_hat)
     f_ratio = force_to_gravity_ratio(mh)
@@ -433,6 +435,8 @@ def evaluate_winner1_dark_plasma_instability(
     lambda_screen_pc = (hbar_c_ev_cm / m_dark_photon_ev) / 3.085677581e18
     r_wall_planck_cm = (math.sqrt(math.pi) / E_EM_HL) * L_PL_CM
     m_times_rw_planck = r_wall_planck_cm / (hbar_c_ev_cm / m_dark_photon_ev)
+    alpha_em = (E_EM_HL ** 2) / (4.0 * math.pi)
+    alpha_d_dual = 1.0 / (4.0 * alpha_em)  # ~34.26 >> 1 when preserving M in [108.6, 127.4] ug!
 
     return {
         "m_hat": mh,
@@ -461,13 +465,24 @@ def evaluate_winner1_dark_plasma_instability(
             "m_times_R_wall_planck": m_times_rw_planck,
             "planck_wall_unaffected": bool(m_times_rw_planck < 1.0e-50),
             "preferred_screened_realization": "electric_magnetic_dual_dark_electric_knot",
+            "dual_electric_alpha_D": alpha_d_dual,
+            "dual_electric_strong_coupling_caveat": (
+                f"Preserving M in [108.6, 127.4] ug on the dual dark-electric branch fixes "
+                f"q_D = g_D = 2*pi/e_EM ~ 68.5*e_EM, corresponding to alpha_D^dual = 1/(4*alpha_EM) "
+                f"= {alpha_d_dual:.2f} >> 1, which places perturbative 1e-25 eV Higgs/Stueckelberg "
+                "screening in a strongly coupled (non-perturbative) regime."
+            ),
             "abelian_higgs_monopole_flux_tube_caveat": (
                 "For magnetic monopoles, a Higgs/Meissner dark-photon mass confines magnetic flux into "
                 "Abrikosov-Nielsen-Olesen (ANO) flux tubes rather than Yukawa screening; using the "
                 "electric-magnetic dual dark-electric knot (identical Maxwell T_munu) gives clean 64 pc "
-                "Yukawa screening with zero strings."
+                "Yukawa screening with zero strings (subject to strong dual coupling alpha_D^dual ~ 34.3)."
             ),
         },
+        "vlasov_landau_damping_note": (
+            "Full Vlasov-Poisson Landau damping at Bullet Cluster thermal ratio sigma_v/v_0 = 0.5 "
+            "suppresses growth further, making the warm-fluid 0.82 e-fold bound conservative."
+        ),
         "long_time_caveat": (
             "Assuming 50/50 charge-neutral halos, virialized Maxwellian halos are Landau-stable and Bullet "
             "Cluster collisions accumulate < 1 e-fold (far below nonlinear saturation ~10-20 e-folds); "
@@ -550,10 +565,18 @@ def evaluate_winner1_relic_production_channels(
                 "requires_monopole_accretion_poisson_sqrt_N": True,
                 "naturally_produces_50_50_neutrality": True,
                 "charging_mechanism": (
-                    "Initially neutral PBHs only halt at |q_D| = 1 Winner #1 remnants if they accrete "
-                    "pre-existing dark monopoles from a primordial bath, acquiring net dark charge "
-                    "Q_D ~ +-sqrt(N_acc) via Poisson fluctuations—which also naturally produces the "
-                    "50/50 charge neutrality required for galactic halo stability."
+                    "Initially neutral PBHs only halt at |q_D| = 1 remnants if they accrete pre-existing "
+                    "dark monopoles from a trace primordial bath, acquiring net dark charge Q_D ~ +-sqrt(N_acc) "
+                    "via Poisson fluctuations (which naturally produces 50/50 neutrality). Because post-inflation "
+                    "Kibble and adiabatic gravitational production are closed, that trace bath must originate "
+                    "from a sub-dominant Channel 2 (late-inflation Kibble dilution) population whose un-accreted "
+                    "ambient density stays below Omega_DM h^2 = 0.120 while supplying N_acc ~ O(1) captures per PBH."
+                ),
+                "multi_charge_remnant_note": (
+                    "Sparse accretion (N_acc ~ O(1)) lands predominantly on unit-charge |q_D| = 1 horizonless "
+                    "remnants; larger N_acc >> 1 leaves multi-charge remnants |Q_D| ~ sqrt(N_acc) >= 2, which "
+                    "are not excluded by the Section 2.2 NEC floor and instead remain extremal RN black holes "
+                    "(F_dark / F_grav = 1) rather than horizonless cores."
                 ),
                 "viable": True,
                 "verdict": "VIABLE_BBN_SAFE_REMNANT_CHANNEL_VIA_POISSON_MONOPOLE_ACCRETION",

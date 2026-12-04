@@ -134,7 +134,12 @@ def certify_conformal_wall_hessian(
     cfg: WallConfig = WallConfig(),
     n_grid: int = 51,
 ) -> Dict[str, Any]:
-    """Certify positive definiteness of Wick-rotated conformal wall Hessian -nabla^2 I_off[r_cl]."""
+    """Certify positive definiteness of continuum-normalized Wick conformal wall Hessian -H_face / du.
+
+    Scope: certifies 1D spherically symmetric radial-wall (conformal) modes at fixed bulk RN
+    geometry and fixed joints (delta r(0) = delta r(beta/2) = 0), not ell >= 2 angular ripples
+    on S^2 or coupled bulk graviton/gauge fluctuations.
+    """
     w = solve_wall_closure(mass, charge, cfg=cfg, n_samples=n_grid)
     ok, sol = integrate_ket_wall(
         float(w["alpha0"]), mass, charge, cfg=cfg, n_samples=n_grid, coarse=False, dense_output=False
@@ -169,8 +174,11 @@ def certify_conformal_wall_hessian(
             hess[i, i + 1] = hij
             hess[i + 1, i] = hij
 
-    wick_h = -hess
+    du = float(u_vec[1] - u_vec[0])
+    wick_h_raw = -hess
+    wick_h = wick_h_raw / du  # L^2 Sturm-Liouville continuum normalization (grid-spacing independent)
     eigs = np.linalg.eigvalsh(wick_h)
+    eigs_raw = np.linalg.eigvalsh(wick_h_raw)
     try:
         _ = np.linalg.cholesky(wick_h)
         chol_ok = True
@@ -179,14 +187,22 @@ def certify_conformal_wall_hessian(
 
     return {
         "n_grid": int(n_grid),
+        "du": du,
+        "continuum_normalized": True,
         "I_off_over_Pw": f0,
         "I_ode_over_Pw": ode_iff,
         "on_shell_action_diff": abs(f0 - ode_iff),
         "max_abs_grad": float(np.max(np.abs(grad))),
         "min_eig_wick_hessian": float(eigs[0]),
         "max_eig_wick_hessian": float(eigs[-1]),
+        "min_eig_raw_unscaled": float(eigs_raw[0]),
         "wick_hessian_pd": bool(eigs[0] > 0.0 and chol_ok),
         "cholesky_certified": bool(chol_ok),
+        "scope_caveat": (
+            "Certifies 1D spherically symmetric radial-wall (conformal) modes at fixed bulk RN "
+            "geometry and fixed joints (delta r(0) = delta r(beta/2) = 0), not ell >= 2 angular "
+            "ripples on S^2 or coupled bulk graviton/gauge fluctuations."
+        ),
     }
 
 

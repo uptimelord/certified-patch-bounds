@@ -1,4 +1,4 @@
-"""160-digit centered Stieltjes Hankel Gram-matrix certifier & negative-norm witness extractor.
+"""260-digit centered Stieltjes Hankel Gram-matrix certifier & negative-norm witness extractor.
 
 Eliminates catastrophic cancellation at large weak-coupling parameter P = pi/(2 e^2)
 by applying the exact unimodular shift congruence Y = O_eta - kappa_1
@@ -49,7 +49,7 @@ def cumulants_from_log_over_p(
     log_kappa_over_p: Sequence[Optional[float]],
     p_coupling: float,
 ) -> List[Decimal]:
-    """Build exact 160-digit Decimal cumulants [kappa_1, ..., kappa_5] from log(kappa_n)/P.
+    """Build exact 260-digit Decimal cumulants [kappa_1, ..., kappa_5] from log(kappa_n)/P.
 
     A `None` entry denotes exact zero cumulant (used for factorized flat-screen models).
     """
@@ -91,7 +91,7 @@ def build_centered_stieltjes_matrices(
 
 
 def det3_decimal(mat: Sequence[Sequence[Decimal]]) -> Decimal:
-    """Exact 160-digit determinant of a 3x3 Decimal matrix."""
+    """Exact 260-digit determinant of a 3x3 Decimal matrix."""
     with localcontext() as ctx:
         ctx.prec = DECIMAL_PREC
         a = mat
@@ -143,7 +143,7 @@ def exact_ldlt_or_witness(
     mat: Sequence[Sequence[Decimal]],
     kappa1: Decimal,
 ) -> Dict[str, Any]:
-    """Run exact 160-digit sequential LDLT on symmetric 3x3 matrix `mat`.
+    """Run exact 260-digit sequential LDLT on symmetric 3x3 matrix `mat`.
 
     Returns:
       - `classification`: `"STRICT_PSD_CERTIFIED"`, `"RANK1_FACTORIZED"`, or `"INDEFINITE_CRASH"`
