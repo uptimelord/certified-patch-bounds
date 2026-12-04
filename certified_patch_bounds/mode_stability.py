@@ -16,12 +16,17 @@ Herderschee & Remmen, arXiv:2612.02568) by deriving from scratch:
 from __future__ import annotations
 
 import math
-from typing import Any, Dict, Optional, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 from scipy.optimize import brentq
 
-from .wall import WallConfig, integrate_ket_wall, solve_wall_closure
+from .gram_certificates import (
+    build_centered_stieltjes_matrices,
+    cumulants_from_log_over_p,
+    exact_ldlt_or_witness,
+)
+from .wall import WallConfig, integrate_ket_wall, solve_wall_closure, wormhole_action_over_p
 
 
 def solve_kink_stability_ceiling(
@@ -230,4 +235,99 @@ def certify_saddle_stability(
         "dbeta_sol_dM": None if math.isnan(dbeta_dm) else float(dbeta_dm),
         "canonical_convex": canonical_convex,
         "mode_stable": bool(kink_convex and hess_res["wick_hessian_pd"] and canonical_convex),
+    }
+
+
+def audit_reflex_corner_monopole_saddles(
+    masses: Sequence[float] = (0.85, 0.88, 0.90, 0.92, 0.95, 0.98),
+    beta: float = 3.5,
+    g1: float = 2.5,
+    w_eta: float = 5.5,
+    p_coupling: float = 25.0,
+    n_grid: int = 51,
+) -> Dict[str, Any]:
+    """Audit reflex-corner monopole saddles (Theta_1 < 0) past the convex-kink pinch-off (v0.8).
+
+    At steep walls such as (beta=3.5, g1=2.5) where M_kink < M_NEC, the strictly convex-corner
+    window (Theta_1 >= 0, r(u) <= R_w) pinches shut. This audit evaluates the exact reflex-corner
+    monopole saddle (Theta_1 < 0) for M in [0.85, 0.98], certifying:
+      - exact Wick-rotated conformal wall Hessian -H_face Cholesky min eigenvalue,
+      - canonical thermodynamic convexity d(beta_sol)/dM > 0,
+      - grazing NEC margin sigma = 3M - 2/r_min > 0,
+      - action margin 2*I_knot - I_2 and 260-digit Stieltjes Hankel C^(0), M^(1) positivity.
+    """
+    cfg = WallConfig(beta=float(beta), g1=float(g1), g_bar=0.0, w_eta=float(w_eta), P_coupling=float(p_coupling))
+    i2_over_p = wormhole_action_over_p(2, cfg)
+    wh_exps = [-wormhole_action_over_p(n, cfg) for n in (2, 3, 4, 5)]
+
+    rows: List[Dict[str, Any]] = []
+    for m_val in masses:
+        mf = float(m_val)
+        w = solve_wall_closure(mf, 1.0, cfg=cfg, n_samples=n_grid)
+        h = certify_conformal_wall_hessian(mf, 1.0, cfg=cfg, n_grid=n_grid)
+        dm = 1.0e-4
+        wp = solve_wall_closure(mf + dm, 1.0, cfg=cfg, n_samples=35)
+        wm = solve_wall_closure(mf - dm, 1.0, cfg=cfg, n_samples=35)
+        dbeta_dm = (float(wp["beta_sol"]) - float(wm["beta_sol"])) / (2.0 * dm)
+
+        i_knot = float(w["I_weighted_over_P"])
+        two_i_minus_i2 = 2.0 * i_knot - i2_over_p
+        cumulants = cumulants_from_log_over_p([-i_knot] + wh_exps, p_coupling)
+        c0_mat, m1_mat, _ = build_centered_stieltjes_matrices(cumulants)
+        c0_res = exact_ldlt_or_witness(c0_mat, cumulants[0])
+        m1_res = exact_ldlt_or_witness(m1_mat, cumulants[0])
+        c0_signs = [1 if d > 0 else (-1 if d < 0 else 0) for d in c0_res["D"]]
+        m1_signs = [1 if d > 0 else (-1 if d < 0 else 0) for d in m1_res["D"]]
+
+        rows.append(
+            {
+                "M": mf,
+                "alpha0": float(w["alpha0"]),
+                "theta1": float(w["theta1"]),
+                "theta2": float(w["theta2"]),
+                "is_reflex_corner": bool(float(w["theta1"]) < 0.0),
+                "r_min": float(w["r_min"]),
+                "r_max": float(w["r_max"]),
+                "sigma_grazing": float(w["sigma_grazing"]),
+                "I_knot_over_P": i_knot,
+                "I2_over_P": i2_over_p,
+                "two_I_knot_minus_I2": two_i_minus_i2,
+                "min_eig_wick_hessian": float(h["min_eig_wick_hessian"]),
+                "cholesky_certified": bool(h["cholesky_certified"]),
+                "wick_hessian_pd": bool(h["wick_hessian_pd"]),
+                "on_shell_action_diff": float(h["on_shell_action_diff"]),
+                "dbeta_sol_dM": float(dbeta_dm),
+                "canonical_convex": bool(dbeta_dm > 0.0),
+                "C0_signs": c0_signs,
+                "M1_signs": m1_signs,
+                "rescues_stieltjes_positivity": bool(
+                    two_i_minus_i2 < 0.0 and c0_signs == [1, 1, 1] and m1_signs == [1, 1, 1]
+                ),
+            }
+        )
+
+    all_reflex = all(r["is_reflex_corner"] for r in rows)
+    all_hess_pd = all(r["wick_hessian_pd"] and r["cholesky_certified"] for r in rows)
+    all_canon = all(r["canonical_convex"] for r in rows)
+    all_nec = all(r["sigma_grazing"] > 0.0 for r in rows)
+    all_rescue = all(r["rescues_stieltjes_positivity"] for r in rows)
+
+    return {
+        "beta": float(beta),
+        "g1": float(g1),
+        "w_eta": float(w_eta),
+        "I2_over_P": i2_over_p,
+        "rows": rows,
+        "all_reflex_corners": all_reflex,
+        "all_wick_hessian_pd": all_hess_pd,
+        "all_canonical_convex": all_canon,
+        "all_nec_positive": all_nec,
+        "all_rescue_stieltjes_positivity": all_rescue,
+        "min_eig_across_band": min(r["min_eig_wick_hessian"] for r in rows),
+        "max_two_I_knot_minus_I2": max(r["two_I_knot_minus_I2"] for r in rows),
+        "verdict": (
+            "REFLEX_CORNER_SADDLES_MODE_STABLE_AND_RESCUE_POSITIVITY"
+            if (all_reflex and all_hess_pd and all_canon and all_nec and all_rescue)
+            else "REFLEX_CORNER_UNSTABLE_OR_FAILS_POSITIVITY"
+        ),
     }

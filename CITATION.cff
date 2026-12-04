@@ -1,22 +1,24 @@
 cff-version: 1.2.0
-title: "Certified Patch Bounds: Finite-Patch Holographic Stability, Regular Cores, and Real-Sky Benchmarks"
-message: "If you reference this repository, its certified bounds, or its observational benchmarks, please cite it as below."
+title: "Certified Patch Bounds: Finite-Patch Euclidean Quantum-Gravity Consistency Filter, Winner #1 Superheavy Dark Matter, and Underground Lab Target Card"
+message: "If you reference this repository, its certified finite-patch bounds, or its underground dark-matter target card, please cite it as below."
 type: software
 authors:
   - alias: "uptimelord"
 repository-code: "https://github.com/uptimelord/certified-patch-bounds"
-version: "0.6.0"
+version: "0.9.1"
 date-released: "2026-12-05"
 keywords:
   - finite-patch holography
   - regular black holes
   - gravitational stability bounds
-  - dark matter
-  - MIT bag model
+  - superheavy dark matter
+  - underground dark matter detection
   - Stieltjes moment problem
 abstract: >-
-  A self-certified numerical and algebraic framework testing regular r = 0 gravitational cores
-  against finite S^1 x S^2 boundary-value ODE stability, Wick conformal Hessian positivity,
-  260-digit centered Stieltjes Hankel Gram-matrix LDLT certificates, positive cosmological
-  constant Nariai bounds, and real-sky dark-matter, ordinary-matter, and Standard Model
-  compatibility checks.
+  A self-certified numerical and algebraic framework combining a finite S^1 x S^2 Euclidean
+  Einstein-Maxwell-Lambda quantum-gravity consistency filter (260-digit centered Stieltjes
+  Hankel LDLT certificates with 1-loop prefactor robustness, Wick conformal wall Hessian
+  Cholesky stability on convex and reflex-corner saddles, positive-Lambda Nariai shielding,
+  and bottom-up r = 0 core shootouts) with a downstream Winner #1 superheavy dark-sector
+  working model (108.6-127.4 ug benchmark) and quantitative Underground Lab Target Card
+  for JUNO, LZ/XENONnT, paleo-detectors, and Windchime-class accelerometer arrays.

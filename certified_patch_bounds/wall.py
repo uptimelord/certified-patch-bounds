@@ -182,7 +182,7 @@ def solve_wall_closure(
             np.linspace(-0.15, -1.52, 20),
         ]
     )
-    pos_grid = np.array([0.0, 2.0e-4, 0.004, 0.02, 0.08, 0.2, 0.4])
+    pos_grid = np.array([0.0, 2.0e-4, 0.004, 0.02, 0.08, 0.2, 0.4, 0.6, 0.85, 1.1, 1.35])
 
     def resid_coarse(a0: float) -> float:
         ok, sol = integrate_ket_wall(a0, mass, charge, cfg=cfg, n_samples=2, coarse=True, dense_output=False)

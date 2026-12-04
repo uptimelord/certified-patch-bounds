@@ -1,4 +1,4 @@
-"""Comprehensive 78-test pytest suite for Certified Finite-Patch Holography (`certified_patch_bounds` v0.6+)."""
+"""Comprehensive 93-test pytest suite for Certified Finite-Patch Holography (`certified_patch_bounds` v0.9.1)."""
 
 from __future__ import annotations
 
@@ -15,33 +15,44 @@ from certified_patch_bounds import (
     LAMBDA_NARIAI_MAX,
     CertificateTamperError,
     WallConfig,
+    audit_one_loop_prefactor_robustness,
+    audit_reflex_corner_monopole_saddles,
     born_infeld_throat_and_masses,
     build_centered_stieltjes_matrices,
+    build_underground_lab_target_card,
     certify_conformal_wall_hessian,
     certify_saddle_stability,
     cold_extremal_horizon,
     compare_winner1_vs_winner2_real_world,
     compute_charge_nec_margins,
+    compute_local_knot_kinematics,
+    compute_low_velocity_stopping_power,
     compute_tightened_sky_bullseye,
     compute_two_sided_core_vise,
     compute_universal_16wall_bullseye,
+    compute_windchime_gravitational_impulse,
     constant_radius_throat_roots,
     constrained_offshell_wormhole_action_over_pw,
     cumulants_from_log_over_p,
     det3_decimal,
     emit_patch_certificate,
     evaluate_candidate_models,
+    evaluate_winner1_dark_plasma_instability,
+    evaluate_winner1_relic_production_channels,
     exact_ldlt_or_witness,
     find_valid_dilaton_monopole_filling,
     flat_throat_closure_deficit,
     force_to_gravity_ratio,
+    map_4d_pinch_off_boundary,
     nariai_gauge_coupling_floor,
     optimize_patch_ensemble,
     phase_melting_mass_constant,
+    run_black_hole_booby_trap_suite,
     run_natures_menu_audit,
     run_super_nariai_shielding_sweep,
     run_winner1_sky_sweep,
     scan_varying_radius_annular_wormholes,
+    simulate_knot_mass_inflation,
     solve_born_infeld_monopole_wall,
     solve_braided_su2_knot,
     solve_campfire_ledge_hypothesis_test,
@@ -60,6 +71,7 @@ from certified_patch_bounds import (
     solve_neutral_ds_cap_at_lam_tilde,
     solve_neutrino_pauli_and_ghost_check,
     solve_phase_melting_knot,
+    solve_stellar_bh_millisecond_stopwatch,
     solve_three_forces_wall_classification,
     solve_three_generations_vise_and_gaps,
     solve_wall_closure,
@@ -70,6 +82,7 @@ from certified_patch_bounds import (
     sweep_infinite_dimensions,
     sweep_overloaded_black_hole_bounce,
     sweep_york_stiffness_infinity,
+    test_degenerate_inner_horizon_tuning as check_degenerate_inner_horizon_tuning,
     verify_finite_eps_convergence,
     verify_patch_certificate,
     verify_super_nariai_monotonicity,
@@ -1252,3 +1265,273 @@ def test_campfire_ledge_exposes_honest_1d_muon_ceiling_and_ckm_crack():
     assert 0.20 < ckm["V_cb_pred"] < 0.35
     assert ckm["ckm_12_vs_23_inverted_in_1d"] is True
     assert res["verdict"] == "PARTIAL_SUCCESS_1D_CEILING_FOUND"
+
+
+# =============================================================================
+# v0.6+ Black-Hole Inner-Horizon 'Traffic-Jam Booby Trap' Crash Tests
+# =============================================================================
+
+def test_booby_trap_unclamped_fixed_core_explodes_exponentially():
+    res = simulate_knot_mass_inflation(m_adm=1.25, eps_pert=1.0e-12, price_power=12.0, v_max=65.0)
+    assert res["kappa_inner_blueshift"] > 1.9
+    assert res["fixed_core_explodes"] is True
+    assert res["K_unclamped_final"] > 1.0e40
+    assert 30.0 < res["v_melt_onset"] < 40.0
+
+
+def test_booby_trap_phase_melting_ceiling_caps_spacetime_without_infinity():
+    res = simulate_knot_mass_inflation(m_adm=1.25, eps_pert=1.0e-12, price_power=12.0, v_max=65.0)
+    assert res["spacetime_survives_finite"] is True
+    assert res["K_melted_final"] == pytest.approx(res["K_melt_ceiling"], rel=1.0e-12)
+    assert res["gentle_tunnel_destroyed"] is True
+
+    suite = run_black_hole_booby_trap_suite()
+    assert suite["spacetime_survives"] is True
+    assert suite["spaceship_survives"] is False
+    assert suite["verdict"] == "SPACETIME_SURVIVES_AT_MELTING_WALL_BUT_SPACESHIP_VAPORIZED"
+
+
+def test_booby_trap_10sun_black_hole_rips_protons_and_melts_in_submillisecond():
+    st = solve_stellar_bh_millisecond_stopwatch(mass_solar=10.0, q_over_m=0.5, eps_pert=1.0e-12)
+    assert 25.0 < st["r_outer_km"] < 30.0
+    assert 1.5 < st["r_inner_km"] < 2.5
+    assert 145.0 < st["decades_init_to_melt"] < 149.0
+    assert 0.08 < st["t_proton_rip_ms"] < 0.14
+    assert 0.16 < st["t_space_melts_caps_ms"] < 0.25
+    assert st["protons_shredded_before_melt"] is True
+    assert st["log10_K_melted"][-1] == pytest.approx(math.log10(st["K_melt_cm4"]), abs=1.0e-9)
+    assert st["log10_K_unclamped"][-1] > math.log10(st["K_melt_cm4"]) + 50.0
+
+
+def test_booby_trap_degenerate_zero_slope_bounce_cancels_blueshift_if_tuned():
+    deg = check_degenerate_inner_horizon_tuning(eps_pert=1.0e-12, price_power=12.0)
+    assert deg["kappa_inner_tuned"] == 0.0
+    assert deg["relative_curvature_shift"] < 1.0e-11
+    assert deg["exponential_blueshift_killed"] is True
+    assert deg["requires_razor_edge_tuning"] is True
+
+
+# =============================================================================
+# v0.7 Peer-Review Audit: 4D (beta, g_1) Pinch-Off, Dark Plasma & Relic Channels
+# =============================================================================
+
+def test_v07_4d_pinch_off_boundary_proves_08206_grid_artifact_and_true_band():
+    po = map_4d_pinch_off_boundary()
+    probe = po["past_old_grid_probe_35_25"]
+    band = po["gentle_wall_g1_1_crash_turnoff"]
+
+    # Pushing one step past (3.5, 2.2) to (3.5, 2.5) pinches convex-kink window shut while wormhole still crashes!
+    assert po["old_16wall_bullseye_was_grid_artifact"] is True
+    assert 0.03 < po["old_grid_corner_margin_g1_at_35"] < 0.06
+    assert probe["pinched_shut"] is True
+    assert probe["window_width"] < -0.04
+    assert probe["crash_over_P"] > 1.4
+
+    # True grid-independent gentle-wall band (up to wormhole-crash turnoff at beta ~ 4.75)
+    assert 4.70 < band["beta_crash_max"] < 4.82
+    assert 0.845 < band["M_nec_floor"] < 0.860
+    assert 0.950 < band["M_kink_ceiling"] < 0.965
+    assert band["true_gentle_band_width"] > 0.09
+
+
+def test_v07_winner1_survives_bullet_cluster_warm_two_stream_and_weibel_plasma():
+    pl = evaluate_winner1_dark_plasma_instability(m_hat=0.82062)
+    assert pl["independent_of_e_dark_and_mass"] is True
+    assert 1.21 < pl["omega_p_over_omega_jeans"] < 1.23
+    assert pl["survives_bullet_plasma_test"] is True
+
+    bc = pl["bullet_core"]
+    ba = pl["bullet_avg"]
+    assert bc["two_stream_warm_efolds"] < 1.0
+    assert ba["two_stream_warm_efolds"] < 1.0
+    assert bc["weibel_efolds"] < 0.05
+    assert ba["weibel_efolds"] < 0.05
+
+    scr = pl["optional_ultralight_screening"]
+    assert scr["planck_wall_unaffected"] is True
+    assert scr["m_times_R_wall_planck"] < 1.0e-50
+
+
+def test_v07_winner1_relic_production_rules_out_adiabatic_grav_and_certifies_kibble_and_pbh():
+    rel = evaluate_winner1_relic_production_channels(e_dark=E_EM_HL, m_hat=0.82062)
+    ch = rel["channels"]
+
+    # Honest kill: adiabatic inflationary gravitational production is exponentially dead at 105 ug!
+    assert ch["adiabatic_inflationary_gravitational"]["viable"] is False
+    assert ch["adiabatic_inflationary_gravitational"]["M_over_H_inf"] > 5.0e5
+
+    # Two viable production channels hitting Omega_DM h^2 = 0.120:
+    assert ch["late_inflation_kibble_dilution"]["viable"] is True
+    assert 15.0 < ch["late_inflation_kibble_dilution"]["N_efolds_before_end"] < 30.0
+    assert ch["evaporated_ultralight_pbh_remnants"]["viable"] is True
+    assert ch["evaporated_ultralight_pbh_remnants"]["all_bbn_safe"] is True
+
+
+def test_v07_true_subextremal_band_keeps_winner1_at_eyelash_scale():
+    po = map_4d_pinch_off_boundary()
+    lo_hat, hi_hat = po["gentle_wall_g1_1_crash_turnoff"]["true_subextremal_band"]
+    rel = evaluate_winner1_relic_production_channels(e_dark=E_EM_HL, true_m_hat_band=(lo_hat, hi_hat))
+    tb = rel["true_gentle_band_impact"]
+    assert tb["stays_at_eyelash_scale"] is True
+    assert 105.0 < tb["M_knot_band_ug"][0] < 112.0
+    assert 118.0 < tb["M_knot_band_ug"][1] < 126.0
+    assert 1.05 < tb["force_ratio_band"][0] < tb["force_ratio_band"][1] < 1.42
+
+
+# =============================================================================
+# v0.8 Reflex-Corner Saddle Stability, 1-Loop Prefactors & 64 pc / PBH Fixes
+# =============================================================================
+
+def test_v08_reflex_corner_monopole_saddles_mode_stable_and_rescue_positivity():
+    res = audit_reflex_corner_monopole_saddles(
+        masses=(0.85, 0.88, 0.90, 0.92, 0.95, 0.98),
+        beta=3.5,
+        g1=2.5,
+        w_eta=5.5,
+        n_grid=51,
+    )
+    assert res["all_reflex_corners"] is True
+    assert res["all_wick_hessian_pd"] is True
+    assert res["all_canonical_convex"] is True
+    assert res["all_nec_positive"] is True
+    assert res["all_rescue_stieltjes_positivity"] is True
+    assert res["min_eig_across_band"] > 1.0
+    assert res["max_two_I_knot_minus_I2"] < -2.5
+    assert res["verdict"] == "REFLEX_CORNER_SADDLES_MODE_STABLE_AND_RESCUE_POSITIVITY"
+    for row in res["rows"]:
+        assert row["theta1"] < -0.20
+        assert row["cholesky_certified"] is True
+        assert row["C0_signs"] == [1, 1, 1]
+        assert row["M1_signs"] == [1, 1, 1]
+
+
+def test_v08_one_loop_prefactors_and_o10_perturbations_preserve_crash_and_rescue():
+    cfg = WallConfig(beta=3.1, g1=1.0, g_bar=0.0, w_eta=5.5, P_coupling=25.0)
+    cap = solve_wall_closure(0.0, 0.0, cfg=cfg)
+    mono = solve_wall_closure(0.85, 1.0, cfg=cfg)
+    res = audit_one_loop_prefactor_robustness(
+        cap["I_weighted_over_P"],
+        mono["I_weighted_over_P"],
+        p_coupling=25.0,
+        w_eta=5.5,
+    )
+    assert res["pure_em_crash_survives_all"] is True
+    assert res["monopole_rescue_survives_all"] is True
+    # Confirm we explicitly broke N_2 * N_4 = N_3^2 in both directions by O(10)-O(100)
+    ratios = [r["N2_N4_over_N3_sq"] for r in res["rows"]]
+    assert min(ratios) <= 0.011
+    assert max(ratios) >= 99.0
+    for row in res["rows"]:
+        assert row["pure_em_M1_signs"] == [1, -1, 1]
+        assert row["monopole_C0_signs"] == [1, 1, 1]
+        assert row["monopole_M1_signs"] == [1, 1, 1]
+
+
+def test_v08_dark_plasma_64pc_neutrality_dual_electric_and_pbh_poisson_accretion():
+    pl = evaluate_winner1_dark_plasma_instability(m_hat=0.82062)
+    scr = pl["optional_ultralight_screening"]
+    # Exact screening length for m_gammaD = 1e-25 eV is ~63.95 pc (~64 pc), NOT 6.4 pc!
+    assert 63.5 < scr["screening_length_pc"] < 64.5
+    assert 4.7e-53 < scr["m_times_R_wall_planck"] < 4.9e-53
+    assert scr["preferred_screened_realization"] == "electric_magnetic_dual_dark_electric_knot"
+    assert "flux tubes" in scr["abelian_higgs_monopole_flux_tube_caveat"]
+    assert pl["charge_neutrality_requirement"]["equal_50_50_population_required"] is True
+
+    rel = evaluate_winner1_relic_production_channels(e_dark=E_EM_HL, m_hat=0.82062)
+    pbh = rel["channels"]["evaporated_ultralight_pbh_remnants"]
+    assert pbh["requires_monopole_accretion_poisson_sqrt_N"] is True
+    assert pbh["naturally_produces_50_50_neutrality"] is True
+
+
+# =============================================================================
+# v0.9 Underground Lab Target Card (JUNO, LZ/XENONnT, Paleo, Windchime)
+# =============================================================================
+
+def test_v09_local_knot_kinematics_spacing_and_earth_transparency():
+    kin = compute_local_knot_kinematics(m_min_ug=108.6, m_max_ug=127.4, rho_dm_gev_cm3=0.30, v0_kms=220.0, v_mean_kms=260.0)
+    assert kin["bethe_bloch_invalid"] is True
+    assert 0.10 < kin["v_over_v_bohr"] < 0.14
+    assert 58.0 < kin["at_M_min"]["mean_spacing_km"] < 60.0
+    assert 59.5 < kin["at_M_mid"]["mean_spacing_km"] < 61.5
+    assert 61.0 < kin["at_M_max"]["mean_spacing_km"] < 63.0
+    assert 0.033 < kin["at_M_max"]["phi_earth_m2_yr"] < kin["at_M_min"]["phi_earth_m2_yr"] < 0.042
+    assert kin["earth_transparent_4pi"] is True
+    assert kin["earth_diameter_max_energy_loss_frac_at_eps1"] < 1.0e-4
+
+
+def test_v09_low_velocity_stopping_power_branch_a_and_branch_b_benchmarks():
+    # At eps = 1, v = 260 km/s (beta = 8.67e-4):
+    # Branch A matches NIST slow-proton regime (~100-170 MeV/cm in CH2); Branch B matches Ahlen-Kinoshita (~15-55 MeV/cm)
+    ch2_1 = compute_low_velocity_stopping_power("ch2_scint", 1.0, v_kms=260.0)
+    lxe_1 = compute_low_velocity_stopping_power("lxe", 1.0, v_kms=260.0)
+    mica_1 = compute_low_velocity_stopping_power("mica", 1.0, v_kms=260.0)
+
+    assert 80.0 < ch2_1["branch_a_dual_electric"]["dE_dx_elec_mev_cm"] < 160.0
+    assert 120.0 < ch2_1["branch_a_dual_electric"]["dE_dx_nuc_mev_cm"] < 210.0
+    assert 15.0 < ch2_1["branch_b_dark_magnetic"]["dE_dx_ak_elec_mev_cm"] < 35.0
+    assert lxe_1["branch_a_dual_electric"]["dE_dx_nuc_mev_cm"] > 5.0 * lxe_1["branch_a_dual_electric"]["dE_dx_elec_mev_cm"]
+    assert mica_1["branch_a_dual_electric"]["dE_dx_nuc_mev_cm"] < 600.0  # far below 6,800 MeV/cm classic etch gate!
+
+    # Quadratic eps^2 scaling in perturbative small-eps regime (eps = 1e-4 vs 1e-6 -> exact 10^4 ratio)
+    s4 = compute_low_velocity_stopping_power("ch2_scint", 1.0e-4, v_kms=260.0)
+    s6 = compute_low_velocity_stopping_power("ch2_scint", 1.0e-6, v_kms=260.0)
+    assert s4["branch_a_dual_electric"]["dE_dx_elec_mev_cm"] / s6["branch_a_dual_electric"]["dE_dx_elec_mev_cm"] == pytest.approx(1.0e4, rel=1.0e-2)
+    assert s4["branch_b_dark_magnetic"]["dE_dx_ak_elec_mev_cm"] / s6["branch_b_dark_magnetic"]["dE_dx_ak_elec_mev_cm"] == pytest.approx(1.0e4, rel=1.0e-9)
+    assert s4["branch_b_dark_magnetic"]["drell_level_crossing_active"] is False
+
+
+def test_v09_underground_target_card_juno_tpc_paleo_and_windchime_thresholds():
+    card = build_underground_lab_target_card()
+    by_id = card["by_id"]
+
+    # JUNO actively falsifies both branches in 5 yr (> 165 transits, ~91 us dead-straight slow track)
+    juno = by_id["juno"]
+    assert 980.0 < juno["A_proj_m2"] < 988.0
+    assert juno["clears_2p3_across_full_band"] is True
+    assert juno["expected_transits_range"][0] > 165.0
+    assert 85.0 < juno["transit_time_us"] < 96.0
+    assert 8.0e-4 < juno["eps_min_branch_a"] < 2.0e-3
+    assert 3.0e-3 < juno["eps_min_branch_b_ak"] < 7.0e-3
+
+    # LZ/XENONnT inner TPC is flux-limited in 5 yr (< 2.3 transits), water veto is sub-Cherenkov blind
+    tpc = by_id["lz_xenonnt_inner_tpc"]
+    assert tpc["clears_2p3_at_midpoint"] is False
+    assert tpc["expected_transits_range"][1] < 0.5
+    assert tpc["eps_min_branch_a"] is None
+    assert 5.0e-4 < tpc["eps_energy_only_branch_a"] < 1.0e-3
+    assert by_id["lz_xenonnt_water_veto"]["clears_2p3_across_full_band"] is True
+    assert by_id["lz_xenonnt_water_veto"]["eps_min_branch_a"] is None
+
+    # Paleo: huge 500 Myr flux, classic etch blind for eps <= 0.1, modern nano-track active for Branch A
+    assert by_id["paleo_mica_classic_etch"]["expected_transits_range"][0] > 8.0e4
+    assert by_id["paleo_mica_classic_etch"]["eps_min_branch_a"] is None
+    assert 5.0e-3 < by_id["paleo_nano_recoil_chain"]["eps_min_branch_a"] < 2.0e-2
+    assert by_id["paleo_nano_recoil_chain"]["eps_min_branch_b_ak"] is None
+
+    # Windchime 1 m^3: flux-limited for 5 yr direct hits, exact eps = 0 impulse at b = 1 cm
+    wc = by_id["windchime_1m3"]
+    assert wc["clears_2p3_at_midpoint"] is False
+    assert 2.8 < wc["cube_side_m_for_90cl_5yr"] < 3.2
+    imp = card["windchime_impulse_b1cm"]["at_M_mid"]
+    assert 5.5e-19 < imp["delta_v_cms"] < 6.6e-19
+    assert 35.0 < imp["t_flyby_ns"] < 42.0
+
+
+def test_v091_juno_conservative_nuclear_only_and_dirac_string_caveat():
+    card = build_underground_lab_target_card()
+    kin = card["kinematics"]
+    # Max elastic electron transfer at v = 260 km/s is ~0.77 eV (< ~3.5-4.5 eV organic scintillator gap)
+    assert 0.75 < kin["max_elastic_electron_transfer_ev"] < 0.80
+    assert kin["max_elastic_electron_transfer_ev"] < 3.5
+
+    juno_opt = card["by_id"]["juno"]
+    juno_cons = card["by_id"]["juno_conservative"]
+    assert "Optimistic" in juno_opt["name"]
+    assert juno_cons["clears_2p3_across_full_band"] is True
+    assert juno_cons["pmt_dark_hits_over_transit"] > 40000.0
+    assert 1.20e-2 < juno_cons["eps_min_branch_a"] < 1.35e-2
+    assert juno_cons["eps_min_branch_b_ak"] is None
+
+    stop = compute_low_velocity_stopping_power("ch2_scint", 1.0e-3, v_kms=260.0)
+    caveat = stop["branch_b_dark_magnetic"]["dirac_string_quantization_caveat"]
+    assert "Dirac" in caveat and "Branch A" in caveat

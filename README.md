@@ -1,88 +1,75 @@
-# Certified Patch Bounds — An Experimental "Knots and Bubbles" Blueprint
+# Certified Patch Bounds (`v0.9.1`)
 
-**An experimental math & physics notebook testing what shapes survive strict finite-bubble gravity bounds.**
+**A finite-patch Euclidean quantum-gravity consistency filter and superheavy dark-matter working model — with a quantitative Underground Lab Target Card.**
 
-> **What this repo is (and isn't):** This is **not** a finished physical theory or grand claim—it is an experimental blueprint built step-by-step from numerical stability bounds we tested in code, recording what broke, what survived, how those surviving shapes compare to real-world measurements, and where the open gaps still are.
+> **Scope & Epistemic Identity:**
+> This repository is a self-contained, machine-verified computational physics study with two tightly coupled parts:
+> 1. **Part I — The Bound-Finding Experiment (Stages I–IV):** A finite-bubble ($S^1 \times S^2$) Euclidean Einstein–Maxwell–$\Lambda$ quantum-gravity consistency filter using 260-digit centered Stieltjes Hankel $LDL^T$ certificates, 1-loop prefactor robustness checks, exact Wick-rotated wall Hessian ($-H_{\mathrm{face}}$) Cholesky certification, de Sitter / Super-Nariai bounds, and $r = 0$ ODE/BVP core shootouts.
+> 2. **Part II — Downstream Phenomenology (Stage V):** The surviving smooth-cored, horizonless sub-extremal candidate (**Winner #1**, `~108.6–127.4 μg` at $e_D = e_{\mathrm{EM}}$) mapped onto Bullet Cluster scattering & collective dark-plasma checks, Big Bang relic-abundance channels, dynamic black-hole inner-horizon mass inflation, and a quantitative **Underground Lab Target Card** (`JUNO`, `LZ / XENONnT`, `Paleo-detectors`, and `Windchime`).
 >
-> **Timestamped Ledger Notice:** Every tracked file in this repository is fingerprinted in [`MANIFEST_SHA256.txt`](MANIFEST_SHA256.txt), and all 20 candidate models carry tamper-proof numerical certificates in [`certificates.json`](certificates.json).
+> All decoupled / speculative extensions (flat-space MIT proton bags, 3-generation phenomenology, baby-universe & broader unification ideas) and explicit peer-review retractions live separately in [`SPECULATIVE_ROADMAP.md`](SPECULATIVE_ROADMAP.md).
 >
 > **Copyright (c) 2026 uptimelord. All rights reserved.**
 
 ---
 
-## The Experiment in Plain English
+## 1. Part I — The Finite-Patch Consistency Filter (Stages I–IV)
 
-In standard black-hole math, gravity crushes space down to an infinite spike at the dead center.
-
-We set up an automated numerical sandbox around one constraint: **What shapes survive if the center has to stay smooth, and every finite "bubble wall" of space around it has to balance without buckling?**
-
-We crash-tested **20 candidate designs** across **16 strict bubble walls**. **18 out of 20 broke.** Only **two** toy blueprints survived every wall—**"Knots"** and **"Bubbles"**—so we plugged real-sky and nuclear numbers into both to see where they break and where they line up with nature:
+- **Wormhole Stieltjes Positivity Crash & 1-Loop Robustness:** On finite $S^1 \times S^2$ York-weighted walls, $n$-boundary Bertotti–Robinson wormholes obey $I_2 + I_4 = 2I_3$ by 2D Gauss–Bonnet, driving pure 4D Einstein–Maxwell to a negative-norm Stieltjes pivot ($D_1 < 0$). Rescuing unitarity requires a horizonless unit-charge core ($|q| = 1$) obeying NEC ($\sigma = 3M - 2/r_{\min} \ge 0$). Both the pure-EM crash and monopole rescue survive canonical 1-loop prefactors $N_n = (2\pi P)^{1 - n/2}$ and $\mathcal{O}(10)$ perturbations breaking $N_2 N_4 = N_3^2$ by $0.01\times$–$100\times$.
+- **Exact $(\beta, g_1)$ Pinch-Off & Mode-Stable Reflex Corners (`v0.7`–`v0.8`):** Mapping $M_{\mathrm{kink}}(\beta, g_1) = M_{\mathrm{NEC}}$ showed our earlier `0.8206` 16-wall sliver was a grid-edge artifact near `(3.5, 2.2)`. Exact Wick-rotated Hessian ($-H_{\mathrm{face}}$) Cholesky audits at `(3.5, 2.5)` further prove that **reflex-corner monopole saddles ($\Theta_1 < 0$) across $M \in [0.85, 0.98]$ ARE mode-stable ($\lambda_{\min} = +1.12 \to +3.06$) and rescue Stieltjes positivity** ($2I_{\mathrm{knot}} - I_2 = -6.82 \to -2.64\,P$). The steep-wall pinch-off closes only the stricter convex-corner cut $\Theta_1 \ge 0$ (`[0.8527, 0.9573]` on gentle walls), leaving the full horizonless sub-extremal band open up to $\hat{M} < 1$.
+- **Bottom-Up $r = 0$ Core Shootout:** Across $\hat{M} \in [0.85, 1.0)$, fuzzy $k = 1$ cores (`>25%` wall leak), gravitating `SU(2)` 't Hooft–Polyakov monopoles (`89.6%` non-Abelian hair leak), and unconfined TOV Fermi gases fail. The primary survivor is **Winner #1** (`sharp_phase_melting_knot_k12`): a WEC/NEC-legal nonlinear electrodynamics core with `< 0.1%` Maxwell wall deviation and a smooth de Sitter center ($f(0) = 1$, finite Kretschmann curvature).
 
 ---
 
-### 1. Knots *(Winner #1 — Dark-Matter Candidate)*
-A **Knot** is a tiny dimple made of **pure empty space** with zero particles inside—instead of tearing into a black hole at the dead center, space "melts" smoothly.
+## 2. Part II — Winner #1 Superheavy Dark Matter & Underground Lab Target Card (`v0.9.1`)
 
-- **Why it is heavy (not atom-sized):** Because a knot has no inner bubble wall, our bounds only let it hold together when gravity itself twists space tightly.
-- **The "Eyelash" Test Window:** Checking Winner #1 against real-sky telescopes, colliding galaxies, the Big Bang, and underground detectors—assuming its hidden force has roughly the same strength as regular electricity and magnetism—narrows the surviving dark-matter test window down to **the weight of a single human eyelash** (`32` to `105` millionths of a gram), squeezed trillions of times narrower than an atom.
-- **What that predicts:** Under those assumptions, knots never evaporate like tiny black holes, glide straight through colliding galaxies like ghosts, and would send roughly **one knot drifting quietly through an average bedroom every two years**—giving a concrete weight class that next-generation underground tanks and gravity sensors can test or rule out.
+At Twin-of-Light dark coupling ($e_D = e_{\mathrm{EM}} = 0.302822$), Winner #1 sits at the **human-eyelash mass window $M \in [108.6,\, 127.4]\,\mu\text{g}$** (`~109–122 μg` convex gentle-wall band, extending to `127.4 μg` with mode-stable reflex corners):
 
-### 2. Bubbles *(Winner #2 — Ordinary-Matter Analog)*
-A **Bubble** is a sharp pocket of space **holding matter particles inside**. Our wall tests rejected loose, unconfined nuclear matter—forcing matter particles inside this framework to sit inside sharp little bubbles.
+- **Fixed Force-to-Gravity Ratio & Plasma Survival:** $F_{\mathrm{dark}}/F_{\mathrm{grav}} = 1/\hat{M}^2 \in (1.0,\, 1.38]$ independently of $e_D$. In 50/50 charge-neutral halos, 2-body scattering is negligible ($\sigma_T/M \ll 10^{-14}\,\mathrm{cm^2/g}$) and Bullet Cluster collective dark-plasma growth stays below `1` e-fold (`0.82` warm two-stream, `0.034` Weibel vs. `10–20` needed for drag). Optional ultra-light $m_{\gamma_D} = 10^{-25}\text{ eV}$ screening (`63.95 pc`, $m_{\gamma_D} R_w = 4.8\times 10^{-53}$) works cleanly in the **electric-magnetic dual dark-electric branch** without Abelian–Higgs magnetic flux tubes.
+- **Big Bang Relic Channels ($\Omega_{\mathrm{DM}} h^2 = 0.120$):** Adiabatic inflationary gravitational production is ruled out ($M/H_{\mathrm{inf}} \gtrsim 10^6$). Two viable channels remain: (1) late-inflation Kibble dilution ($N_{\mathrm{rem}} \approx 21.8$ e-folds before inflation ends) and (2) BBN-safe evaporated ultralight PBHs ($1\text{–}10^8\text{ g}$, $\tau < 1\text{ ms}$) that halt at $|q_D| = 1$ Winner #1 remnants in the sparse-accretion regime ($N_{\mathrm{acc}} \sim \mathcal{O}(1)$) via Poisson $\pm\sqrt{N_{\mathrm{acc}}}$ monopole capture (naturally producing 50/50 neutrality).
+- **Dynamic Black-Hole Inner Horizon ($M > 1$):** Overloading Winner #1 past $M > 1$ cures the $r = 0$ singularity smoothly, while infalling perturbations trigger rapid mass inflation that shreds protons at `0.110 ms` and caps smoothly at Winner #1's melting ceiling at `0.201 ms` in a `10-Sun` black hole.
 
-- **One Bubble vs. One Real Proton:** Putting three quarks inside one bubble in everyday flat space (using the measured nuclear bag pressure, with zero extra tweaking) needs zero magnetic cushion (gravity is basically zero at one proton) and lands close to a real proton: **98.5%** on width, **100.0%** on the average proton/neutron weight scale, and **97.3%** on the magnetic ratio.
-- **Why atoms stay separate:** Under this bag model, merging separate proton bubbles (like the 56 inside an Iron atom) into one big quark blob costs **extra energy**, leaving a safety wall that keeps Periodic Table atoms separate.
-- **When a star dies:** Only when a collapsing star packs roughly a Sun's worth of protons together does gravity overcome that energy wall—merging separate bubbles into a city-sized **9.4-kilometer crushed star core**.
+### Underground Lab Target Card ($\rho_{\mathrm{DM}} = 0.30\,\mathrm{GeV/cm^3}$, $v_0 = 220\text{ km/s}$, $\langle v \rangle = 260\text{ km/s}$)
+Local density $n = 4.20\text{–}4.92 \times 10^{-21}\,\mathrm{cm^{-3}}$, mean inter-knot spacing **`58.8–62.0 km` (`~60 km`)**, isotropic crossing flux $\Phi = 0.0344\text{–}0.0404\,\mathrm{m^{-2}\,yr^{-1}}$, Earth diameter energy loss `< 3e-5` even at $\varepsilon = 1$ (`4pi` transparent). Low-velocity ($v/v_{\mathrm{Bohr}} = 0.119 \ll 1$) stopping uses Lindhard–Scharff + screened Thomas–Fermi nuclear elastic stopping (**Branch A: dual dark-electric**) and Ahlen–Kinoshita + nuclear magnetic-dipole stopping (**Branch B: dark-magnetic**). *Branch B Dirac-string note:* under pure kinetic mixing with a massless dark photon, a fractional visible magnetic charge $g_{\mathrm{eff}} = \varepsilon g_{\mathrm{Dirac}}$ violates Dirac quantization with ordinary electrons (observable Aharonov–Bohm Dirac string); a string-free visible portal instead requires magnetic/$\theta$-mixing, inducing a standard electric millicharge that maps onto **Branch A**.
 
----
-
-### 3. Checking the Rest of Nature's Menu *(What Fits & What's Still Open)*
-- **Three Force Patterns Pass the Clean-Wall Rule:** Long-range tangled forces (`89.5%` wall leak) and blurry tails (`33.8%` leak) fail our bubble-wall bound. That leaves only three force patterns besides gravity that pass:
-  1. *A clean single thread* $\to$ **Light, electricity, and dark-matter knots**.
-  2. *A tangled force sealed inside a sharp bubble* $\to$ **Strong nuclear force** (protons & neutrons).
-  3. *A tangled force that dies off ultra-fast before touching the wall* $\to$ **Weak radioactive decay**.
-- **Electrons & Ghost Neutrinos:** Standard quantum charge balance requires pairing protons with electrons and neutrinos. Because electrons carry zero tangled nuclear force, they pass our wall test without needing a bubble and spread into wide atomic clouds **63,000 times wider** than the proton marble. Meanwhile, real neutrinos are over **2,000 times too light** to hold small galaxies together—so galaxies would still need something heavier like **Knots** for dark matter.
-- **Three Copies of Matter:** Combining matter-antimatter, collider, and sharp-proton-bubble bounds pinches the number of duplicate particle families onto **3** (while a naive "drum overtones of a bubble" guess was **falsified** cleanly by our tests).
-- **Honest Open Gaps:** Because this is a bounds-based blueprint rather than a complete micro-theory, several big pieces remain open and untested here: why pure geometry would pick the number `3`, why the three matter families have their exact `1 : 207 : 3,477` weights, why the weak force freezes at its specific softness, full microscopic quantum gravity, and real-time spinning or waving black-hole interiors.
+| Experiment | $A_{\mathrm{proj}}$ | Expected Transits | Branch A $\varepsilon_{\min}$ | Branch B $\varepsilon_{\min}$ (AK) | 90% CL Falsification Status |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **JUNO Optimistic Floor** (`17.7 m` CH2, `1.0 MeV_ee`, 5 yr) | `984.2 m²` | **`170–199`** | **`1.18 × 10⁻³`** | **`4.69 × 10⁻³`** | **Optimistic floor** (gap-free elec + zero dark noise) |
+| **JUNO Conservative** (`17.7 m` CH2, `20 MeV_ee`, 5 yr) | `984.2 m²` | **`170–199`** | **`1.28 × 10⁻²`** | *Not reached* (`ε ≤ 0.1`) | **Conservative 5-yr falsifier** (quenched nuclear recoils only; beats `~49k` PMT dark hits & `0.77 eV < 4 eV` gap) |
+| **LZ / XENONnT Inner TPC** (5 yr) | `1.7 m²` | `0.29–0.34` | *Flux-limited* (`7.4e-4` energy) | *Flux-limited* (`1.6e-3` energy) | Needs `~36 yr` or XLZD for `≥ 2.3` hits |
+| **LZ Gd-LS Outer Detector** (5 yr) | `12.8 m²` | `2.20–2.59` | **`2.58 × 10⁻³`** | **`1.02 × 10⁻²`** | Clears `≥ 2.3` across convex `[108.6, 121.9] μg` |
+| **LZ / XENONnT Water Veto** (5 yr) | `57.9 m²` | `10.0–11.7` | *Blind* | *Blind* | Zero Cherenkov light ($\beta = 8.7\times 10^{-4} \ll 0.75$) |
+| **Paleo Mica (Classic Etch, 500 Myr)** | `50 cm²` | `86k–101k` | *Not reached* (`ε ≤ 0.1`) | *Not reached* (`ε ≤ 0.1`) | Below `6,800 MeV/cm` chemical-etch gate |
+| **Paleo Nano-Track (500 Myr)** | `50 cm²` | `86k–101k` | **`9.55 × 10⁻³`** | *Not reached* (`ε ≤ 0.1`) | **Active Branch A falsifier** (`≥ 0.1 MeV/cm` nuc) |
+| **Windchime `1 m³` Array** (`ε = 0`, 5 yr) | `1.5 m²` | `0.26–0.30` | `0` *(pure gravity)* | `0` *(pure gravity)* | Needs `~3.0 m` cube & sub-SQL array (`Δv = 5.6–6.5×10⁻¹⁹ cm/s` at `b = 1 cm`) |
 
 ---
 
-## Play With the Interactive Explorers (No Coding Needed)
+## 3. Standalone Verifier & Automated Tests
 
-You can open any of these standalone HTML pages straight in your web browser:
-
-- [`dashboard.html`](dashboard.html) — Full 20-model crash-test scoreboard and interactive charts.
-- [`explorers/winner1_dark_matter_sky_explorer.html`](explorers/winner1_dark_matter_sky_explorer.html) — Live weight dial & 3-squeeze toggles showing the **Eyelash Bullseye** for dark-matter knots.
-- [`explorers/winner2_real_world_explorer.html`](explorers/winner2_real_world_explorer.html) — 4-step tour from **1 Proton** $\to$ **Iron Atom** $\to$ **Dead-Star Core**.
-- [`explorers/natures_menu_explorer.html`](explorers/natures_menu_explorer.html) — Interactive *"Delete Electrons!"* switch, 3-force wall test, and `1`-to-`10` particle-family slider.
-
----
-
-## Run the Automated Checks Yourself
+- **Independent AI / Physicist Verification:** Copy and run the self-contained 11-check Python script at the bottom of [`FULL_DERIVATION_FOR_AI_VERIFIER.md`](FULL_DERIVATION_FOR_AI_VERIFIER.md) (`python -I -W error`, zero repo dependencies).
+- **Full Repository Test Suite (`93` tests, zero warnings):**
 
 ```bash
 pip install -e .
 
-# Quick real-world check (~3 seconds, 19 tests across Knots, Bubbles, and Nature's Menu)
-pytest tests/test_patch_bounds.py -k "dark_matter or winner2 or menu" -v -W error
+# Run core v0.7 - v0.9.1 audits (pinch-off, reflex-corner Hessian, 1-loop, dark plasma, lab target card)
+pytest tests/test_patch_bounds.py -k "v07 or v08 or v09" -v -W error
 
-# Full 75-test certified verification suite (zero warnings)
+# Full 93-test certified verification suite
 pytest tests/test_patch_bounds.py -v -W error
 
-# Regenerate the real-sky & ordinary-matter charts (plot10 - plot14)
+# Regenerate target-card and dark-matter sky charts
 python -W error run_sky_explorer.py
-
-# Full 20-model benchmark suite & tamper-forgery audit
-python -W error run_benchmarks.py
-python -W error audit_adversarial.py
 ```
 
 ---
 
-## Folder Guide
+## 4. Folder Guide
 
-- [`certified_patch_bounds/`](certified_patch_bounds/) — Core Python modules (`building_blocks.py`, `dark_matter_sky.py`, `winner2_matter_sky.py`, `natures_menu.py`, plus the bubble-wall, stability, and certificate engines).
-- [`tests/test_patch_bounds.py`](tests/test_patch_bounds.py) — All 75 automated checks (including 8 cryptographic tamper-forgery tests).
-- [`plots/`](plots/) — All 14 charts (`plot1` through `plot14`).
-- [`PLAIN_ENGLISH_SUMMARY.md`](PLAIN_ENGLISH_SUMMARY.md) & [`MATH_SPEC.md`](MATH_SPEC.md) — Deeper plain-language walkthrough and full mathematical specification.
-- [`certificates.json`](certificates.json) & [`MANIFEST_SHA256.txt`](MANIFEST_SHA256.txt) — Machine-verifiable certificates and `SHA-256` file fingerprints.
+- [`FULL_DERIVATION_FOR_AI_VERIFIER.md`](FULL_DERIVATION_FOR_AI_VERIFIER.md) — Self-contained `v0.9.1` derivation, explicit peer-review retractions ledger, Underground Lab Target Card, and zero-dependency 11-check Python verification script.
+- [`SPECULATIVE_ROADMAP.md`](SPECULATIVE_ROADMAP.md) — Explicitly separated decoupled phenomenology (Winner #2 flat-space MIT bag, `N_gen` checks) and speculative baby-universe / UV unification roadmap.
+- [`certified_patch_bounds/`](certified_patch_bounds/) — Core Python modules (`wall.py`, `mode_stability.py`, `gram_certificates.py`, `desitter.py`, `super_nariai.py`, `three_infinities.py`, `building_blocks.py`, `dark_matter_sky.py`, `black_hole_booby_trap.py`, `underground_target_card.py`).
+- [`tests/test_patch_bounds.py`](tests/test_patch_bounds.py) — All 93 automated verification tests (including cryptographic tamper-forgery audits).
+- [`plots/`](plots/) — Charts `plot1` through `plot18` (including `plot17_pinch_off_and_plasma_audit.png` and `plot18_underground_lab_target_card.png`).
+- [`certificates.json`](certificates.json) & [`MANIFEST_SHA256.txt`](MANIFEST_SHA256.txt) — Machine-verifiable 260-digit certificates and `SHA-256` fingerprints.

@@ -498,3 +498,95 @@ def verify_patch_certificate(cert: Dict[str, Any]) -> bool:
             raise CertificateTamperError(f"Unknown certificate status: {status}")
 
     return True
+
+
+def audit_one_loop_prefactor_robustness(
+    i_cap_over_p: float,
+    i_mono_over_p: float,
+    p_coupling: float = 25.0,
+    w_eta: float = 5.5,
+) -> Dict[str, Any]:
+    """Audit 1-loop prefactor robustness of Stieltjes pure-EM crash & monopole rescue (v0.8).
+
+    Tests:
+      1. Tree level: N_n = 1.
+      2. Canonical 1-loop zero-mode scaling: N_n = (2*pi*P)^(1 - n/2) (still satisfies N_2*N_4 == N_3^2).
+      3. O(10) perturbations explicitly breaking N_2*N_4 == N_3^2 in both directions, plus
+         worst-case adversarial O(10) shifts across all 5 cumulants kappa_1..kappa_5.
+    """
+    scenarios: List[Tuple[str, Tuple[float, float, float, float, float], bool]] = [
+        ("tree_level", (1.0, 1.0, 1.0, 1.0, 1.0), False),
+        ("canonical_1loop_2piP", (1.0, 1.0, 1.0, 1.0, 1.0), True),
+        ("o10_break_N3_x10", (1.0, 1.0, 10.0, 1.0, 1.0), True),
+        ("o10_break_N3_div10", (1.0, 1.0, 0.1, 1.0, 1.0), True),
+        ("o10_break_N2x10_N4div10", (1.0, 10.0, 1.0, 0.1, 1.0), True),
+        ("o10_break_N2div10_N4x10", (1.0, 0.1, 1.0, 10.0, 1.0), True),
+        ("o10_adversarial_favor_cap", (10.0, 0.1, 0.1, 10.0, 0.1), True),
+        ("o10_adversarial_stress_mono", (0.1, 10.0, 10.0, 0.1, 10.0), True),
+    ]
+
+    def _eval_signs(i1_val: float, mults: Tuple[float, ...], canonical: bool) -> Dict[str, Any]:
+        with localcontext() as ctx:
+            ctx.prec = DECIMAL_PREC
+            p_dec = Decimal(str(p_coupling))
+            two_pi_p = Decimal(str(2.0 * math.pi * p_coupling))
+            exps = [
+                -float(i1_val),
+                2.0 * float(w_eta),
+                -2.0 * math.pi + 3.0 * float(w_eta),
+                -4.0 * math.pi + 4.0 * float(w_eta),
+                -6.0 * math.pi + 5.0 * float(w_eta),
+            ]
+            cumulants: List[Decimal] = []
+            prefs: List[float] = []
+            for n_idx, (ex, mu) in enumerate(zip(exps, mults), start=1):
+                pref = Decimal(str(mu))
+                if canonical:
+                    pref *= two_pi_p ** (Decimal(1) - Decimal(n_idx) / Decimal(2))
+                prefs.append(float(pref))
+                cumulants.append(pref * (Decimal(str(ex)) * p_dec).exp())
+            c0_mat, m1_mat, _ = build_centered_stieltjes_matrices(cumulants)
+            c0_res = exact_ldlt_or_witness(c0_mat, cumulants[0])
+            m1_res = exact_ldlt_or_witness(m1_mat, cumulants[0])
+            c0_signs = [1 if d > 0 else (-1 if d < 0 else 0) for d in c0_res["D"]]
+            m1_signs = [1 if d > 0 else (-1 if d < 0 else 0) for d in m1_res["D"]]
+            n2n4_over_n3sq = (prefs[1] * prefs[3]) / (prefs[2] * prefs[2])
+            return {
+                "C0_signs": c0_signs,
+                "M1_signs": m1_signs,
+                "C0_classification": c0_res["classification"],
+                "M1_classification": m1_res["classification"],
+                "N2_N4_over_N3_sq": n2n4_over_n3sq,
+            }
+
+    rows: List[Dict[str, Any]] = []
+    for name, mults, canonical in scenarios:
+        cap_r = _eval_signs(i_cap_over_p, mults, canonical)
+        mono_r = _eval_signs(i_mono_over_p, mults, canonical)
+        rows.append(
+            {
+                "scenario": name,
+                "canonical_2piP_scaling": canonical,
+                "multipliers": list(mults),
+                "N2_N4_over_N3_sq": cap_r["N2_N4_over_N3_sq"],
+                "pure_em_C0_signs": cap_r["C0_signs"],
+                "pure_em_M1_signs": cap_r["M1_signs"],
+                "pure_em_crashed": bool(cap_r["M1_classification"] == "INDEFINITE_CRASH"),
+                "monopole_C0_signs": mono_r["C0_signs"],
+                "monopole_M1_signs": mono_r["M1_signs"],
+                "monopole_strict_psd": bool(
+                    mono_r["C0_classification"] == "STRICT_PSD_CERTIFIED"
+                    and mono_r["M1_classification"] == "STRICT_PSD_CERTIFIED"
+                ),
+            }
+        )
+
+    return {
+        "P_coupling": float(p_coupling),
+        "w_eta": float(w_eta),
+        "i_cap_over_P": float(i_cap_over_p),
+        "i_mono_over_P": float(i_mono_over_p),
+        "rows": rows,
+        "pure_em_crash_survives_all": all(r["pure_em_crashed"] for r in rows),
+        "monopole_rescue_survives_all": all(r["monopole_strict_psd"] for r in rows),
+    }

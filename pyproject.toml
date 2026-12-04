@@ -4,9 +4,9 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "certified-patch-bounds"
-version = "0.5.0"
-description = "Certified Finite-Patch Holography: outside-in finite-bubble RNdS ODE bounds, self-certified mode stability, super-Nariai cosmic horizon shielding, York p->1/2 & inf stiffness sweeps, D->inf dimensional isomorphism, Einstein-Born-Infeld field-ceiling tests, bottom-up r=0 building-block shootout (phase-melting, SU(2) braided, Dirac Fermi-bag) & black-hole bounce, and 260-digit centered Stieltjes Gram-matrix SOS certificates."
-readme = "PLAIN_ENGLISH_SUMMARY.md"
+version = "0.9.1"
+description = "Certified Patch Bounds: finite-patch S^1 x S^2 Euclidean quantum-gravity consistency filter (260-digit centered Stieltjes LDLT & 1-loop robustness, Wick wall Hessian Cholesky stability, positive-Lambda Nariai shielding, r = 0 core shootout) + Winner #1 superheavy dark-matter model & Underground Lab Target Card (JUNO, LZ/XENONnT, Paleo-detectors, Windchime)."
+readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "numpy>=1.26",

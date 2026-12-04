@@ -13,9 +13,16 @@ An outside-in & bottom-up finite-bubble holographic bootstrap framework combinin
   - Universal 20-model candidate theory crash-testing (`crash_tester.py`).
 """
 
+from .black_hole_booby_trap import (
+    run_black_hole_booby_trap_suite,
+    simulate_knot_mass_inflation,
+    solve_stellar_bh_millisecond_stopwatch,
+    test_degenerate_inner_horizon_tuning,
+)
 from .building_blocks import (
     compute_universal_16wall_bullseye,
     evaluate_knot_across_16_walls,
+    map_4d_pinch_off_boundary,
     phase_melting_mass_constant,
     run_building_blocks_prototype_suite,
     solve_braided_su2_knot,
@@ -37,6 +44,8 @@ from .dark_matter_sky import (
     E_EM_HL,
     E_STRONG_MZ_HL,
     compute_tightened_sky_bullseye,
+    evaluate_winner1_dark_plasma_instability,
+    evaluate_winner1_relic_production_channels,
     force_to_gravity_ratio,
     run_winner1_sky_sweep,
     winner1_knot_sky_point,
@@ -49,6 +58,7 @@ from .desitter import (
 )
 from .gram_certificates import (
     CertificateTamperError,
+    audit_one_loop_prefactor_robustness,
     build_centered_stieltjes_matrices,
     cumulants_from_log_over_p,
     det3_decimal,
@@ -57,6 +67,7 @@ from .gram_certificates import (
     verify_patch_certificate,
 )
 from .mode_stability import (
+    audit_reflex_corner_monopole_saddles,
     certify_conformal_wall_hessian,
     certify_saddle_stability,
     off_shell_wall_action,
@@ -99,6 +110,13 @@ from .three_infinities import (
     sweep_infinite_dimensions,
     sweep_york_stiffness_infinity,
 )
+from .underground_target_card import (
+    build_underground_lab_target_card,
+    compute_local_knot_kinematics,
+    compute_low_velocity_stopping_power,
+    compute_windchime_gravitational_impulse,
+    sweep_stopping_power_grid,
+)
 from .wall import (
     LAMBDA_NARIAI_MAX,
     WallConfig,
@@ -115,13 +133,14 @@ from .winner2_matter_sky import (
     winner2_bag_sky_point,
 )
 
-__version__ = "0.5.0"
+__version__ = "0.9.1"
 
 __all__ = [
     "__version__",
     "phase_melting_mass_constant",
     "compute_universal_16wall_bullseye",
     "evaluate_knot_across_16_walls",
+    "map_4d_pinch_off_boundary",
     "solve_phase_melting_knot",
     "solve_braided_su2_knot",
     "verify_unconfined_fermi_repulsion",
@@ -131,6 +150,8 @@ __all__ = [
     "E_EM_HL",
     "E_STRONG_MZ_HL",
     "compute_tightened_sky_bullseye",
+    "evaluate_winner1_dark_plasma_instability",
+    "evaluate_winner1_relic_production_channels",
     "force_to_gravity_ratio",
     "winner1_knot_sky_point",
     "run_winner1_sky_sweep",
@@ -145,6 +166,7 @@ __all__ = [
     "off_shell_wall_action",
     "certify_conformal_wall_hessian",
     "certify_saddle_stability",
+    "audit_reflex_corner_monopole_saddles",
     "cold_extremal_horizon",
     "nariai_gauge_coupling_floor",
     "solve_desitter_patch_vise",
@@ -166,12 +188,18 @@ __all__ = [
     "born_infeld_throat_and_masses",
     "solve_born_infeld_monopole_wall",
     "sweep_born_infeld_field_ceiling",
+    "compute_local_knot_kinematics",
+    "compute_low_velocity_stopping_power",
+    "sweep_stopping_power_grid",
+    "compute_windchime_gravitational_impulse",
+    "build_underground_lab_target_card",
     "inward_core_shoot_finite_eps",
     "solve_mass_for_target_sigma",
     "verify_finite_eps_convergence",
     "compute_charge_nec_margins",
     "compute_two_sided_core_vise",
     "CertificateTamperError",
+    "audit_one_loop_prefactor_robustness",
     "cumulants_from_log_over_p",
     "build_centered_stieltjes_matrices",
     "det3_decimal",
@@ -196,4 +224,8 @@ __all__ = [
     "solve_three_generations_vise_and_gaps",
     "solve_campfire_ledge_hypothesis_test",
     "run_natures_menu_audit",
+    "simulate_knot_mass_inflation",
+    "solve_stellar_bh_millisecond_stopwatch",
+    "test_degenerate_inner_horizon_tuning",
+    "run_black_hole_booby_trap_suite",
 ]

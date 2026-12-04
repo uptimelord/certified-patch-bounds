@@ -880,3 +880,102 @@ def run_building_blocks_prototype_suite(w_eta: float = 5.5) -> Dict[str, Any]:
         "unconfined_fermi_repulsion": repulsion,
         "overloaded_bh_bounce": bounce,
     }
+
+
+@lru_cache(maxsize=4)
+def map_4d_pinch_off_boundary(
+    betas: Tuple[float, ...] = (2.2, 2.6, 3.1, 3.5, 4.0, 4.5),
+    w_eta: float = 5.5,
+) -> Dict[str, Any]:
+    """Map the exact 4D (beta, g_1) convex-kink pinch-off curve where M_kink == M_NEC (v0.7 audit).
+
+    Directly tests whether the v0.5 16-wall sliver [0.8168, 0.8245] at (3.5, 2.2) was a
+    physical mass lock or a grid-cutoff artifact near g1_pinch(beta), and computes the true
+    grid-independent gentle-wall sub-extremal band up to the wormhole-crash turnoff.
+    """
+    curve_rows: List[Dict[str, float]] = []
+    # Tight pre-checked brackets keep exact brentq root-finding fast (~4-6s total instead of ~4 min)
+    g_bracket_map = {
+        2.2: (2.75, 2.96),
+        2.6: (2.55, 2.76),
+        3.1: (2.34, 2.50),
+        3.5: (2.16, 2.32),
+        4.0: (1.96, 2.12),
+        4.5: (1.78, 1.95),
+    }
+
+    for b in betas:
+        bf = float(b)
+
+        def gap(g1_val: float) -> float:
+            cfg_g = WallConfig(beta=bf, g1=float(g1_val), g_bar=0.0, w_eta=float(w_eta))
+            sol_n = solve_mass_for_target_sigma(0.0, cfg=cfg_g, charge=1.0)
+            if sol_n is None:
+                raise RuntimeError(f"NEC solve failed at beta={bf}, g1={g1_val}")
+            m_k = float(solve_kink_stability_ceiling(cfg=cfg_g, charge=1.0)["M_kink"])
+            return m_k - float(sol_n["M_crit"])
+
+        g_lo, g_hi = g_bracket_map.get(round(bf, 1), (1.0, 2.5))
+        while gap(g_lo) < 0.0 and g_lo > 0.4:
+            g_lo -= 0.2
+        while gap(g_hi) > 0.0 and g_hi < 4.5:
+            g_hi += 0.25
+        g_star = float(brentq(gap, g_lo, g_hi, xtol=1.5e-3))
+        cfg_s = WallConfig(beta=bf, g1=g_star, g_bar=0.0, w_eta=float(w_eta))
+        m_star = float(solve_mass_for_target_sigma(0.0, cfg=cfg_s, charge=1.0)["M_crit"])
+        cap_s = solve_wall_closure(0.0, 0.0, cfg=cfg_s, n_samples=40)
+        crash_s = float(2.0 * cap_s["I_weighted_over_P"] - wormhole_action_over_p(2, cfg_s))
+        curve_rows.append(
+            {
+                "beta": bf,
+                "g1_pinch": g_star,
+                "M_pinch": m_star,
+                "crash_at_pinch_over_P": crash_s,
+            }
+        )
+
+    # Explicit probe one step past old (3.5, 2.2) corner -> proves convex-kink window pinches shut!
+    cfg_past = WallConfig(beta=3.5, g1=2.5, g_bar=0.0, w_eta=float(w_eta))
+    cap_past = solve_wall_closure(0.0, 0.0, cfg=cfg_past, n_samples=40)
+    m_nec_past = float(solve_mass_for_target_sigma(0.0, cfg=cfg_past, charge=1.0)["M_crit"])
+    m_kink_past = float(solve_kink_stability_ceiling(cfg=cfg_past, charge=1.0)["M_kink"])
+    crash_past = float(2.0 * cap_past["I_weighted_over_P"] - wormhole_action_over_p(2, cfg_past))
+
+    # Find exact wormhole-crash turnoff beta_crash_max along gentle wall g1 = 1.0
+    def crash_g1_1(beta_val: float) -> float:
+        cfg_b = WallConfig(beta=float(beta_val), g1=1.0, g_bar=0.0, w_eta=float(w_eta))
+        cap_b = solve_wall_closure(0.0, 0.0, cfg=cfg_b, n_samples=40)
+        return float(2.0 * cap_b["I_weighted_over_P"] - wormhole_action_over_p(2, cfg_b))
+
+    beta_crash_max = float(brentq(crash_g1_1, 4.0, 5.2, xtol=1.0e-4))
+    cfg_off = WallConfig(beta=beta_crash_max, g1=1.0, g_bar=0.0, w_eta=float(w_eta))
+    m_nec_off = float(solve_mass_for_target_sigma(0.0, cfg=cfg_off, charge=1.0)["M_crit"])
+    m_kink_off = float(solve_kink_stability_ceiling(cfg=cfg_off, charge=1.0)["M_kink"])
+
+    row_35 = next((r for r in curve_rows if abs(r["beta"] - 3.5) < 1.0e-6), None)
+    margin_from_old_grid = (float(row_35["g1_pinch"]) - 2.2) if row_35 is not None else None
+
+    return {
+        "w_eta": float(w_eta),
+        "pinch_off_curve": curve_rows,
+        "past_old_grid_probe_35_25": {
+            "beta": 3.5,
+            "g1": 2.5,
+            "crash_over_P": crash_past,
+            "M_nec": m_nec_past,
+            "M_kink": m_kink_past,
+            "window_width": m_kink_past - m_nec_past,
+            "pinched_shut": bool(m_kink_past < m_nec_past),
+        },
+        "old_grid_corner_margin_g1_at_35": margin_from_old_grid,
+        "old_16wall_bullseye_was_grid_artifact": bool(
+            (m_kink_past < m_nec_past) and (crash_past > 0.0)
+        ),
+        "gentle_wall_g1_1_crash_turnoff": {
+            "beta_crash_max": beta_crash_max,
+            "M_nec_floor": m_nec_off,
+            "M_kink_ceiling": m_kink_off,
+            "true_gentle_band_width": m_kink_off - m_nec_off,
+            "true_subextremal_band": [m_nec_off, m_kink_off],
+        },
+    }

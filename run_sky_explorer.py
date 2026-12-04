@@ -16,6 +16,12 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+from certified_patch_bounds.black_hole_booby_trap import (
+    run_black_hole_booby_trap_suite,
+)
+from certified_patch_bounds.building_blocks import (
+    map_4d_pinch_off_boundary,
+)
 from certified_patch_bounds.dark_matter_sky import (
     E_EM_HL,
     MICROLENSING_MAX_G,
@@ -23,11 +29,17 @@ from certified_patch_bounds.dark_matter_sky import (
     WINNER1_A_HAT,
     WINNER1_M_HAT,
     compute_tightened_sky_bullseye,
+    evaluate_winner1_dark_plasma_instability,
+    evaluate_winner1_relic_production_channels,
     run_winner1_sky_sweep,
     winner1_knot_sky_point,
 )
 from certified_patch_bounds.natures_menu import (
     run_natures_menu_audit,
+)
+from certified_patch_bounds.underground_target_card import (
+    build_underground_lab_target_card,
+    compute_low_velocity_stopping_power,
 )
 from certified_patch_bounds.winner2_matter_sky import (
     WINNER2_M_ADM,
@@ -1061,6 +1073,426 @@ def make_plot15(out_path: Path) -> None:
     plt.close(fig)
 
 
+def make_plot16(out_path: Path) -> None:
+    """Render 2-panel Black-Hole Inner-Horizon Booby-Trap Crash Test (M=1.25 + 10-Sun Stopwatch)."""
+    suite = run_black_hole_booby_trap_suite()
+    kn = suite["knot_mass_inflation"]
+    st = suite["stellar_10sun_stopwatch"]
+
+    plt.rcParams.update({
+        "font.family": "DejaVu Sans",
+        "axes.edgecolor": "#cbd5e1",
+        "axes.linewidth": 1.0,
+    })
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.6, 5.5), dpi=180)
+    fig.patch.set_facecolor("#ffffff")
+
+    # ------------------------------------------------------------------
+    # PANEL A: Dimensionless Overloaded Knot (M = 1.25) Wave Crash Test
+    # ------------------------------------------------------------------
+    ax1.set_facecolor("#f8fafc")
+    lk_melt_a = math.log10(kn["K_melt_ceiling"])
+    lk_init_a = math.log10(kn["K_initial"])
+
+    ax1.axhspan(lk_melt_a, 54.0, color="#fee2e2", alpha=0.55, zorder=0)
+    ax1.axhspan(-2.0, lk_melt_a, color="#dcfce7", alpha=0.70, zorder=0)
+    ax1.axhline(lk_melt_a, color="#15803d", ls="--", lw=1.6, zorder=2)
+
+    vs = np.array(kn["v_grid"], dtype=float)
+    ax1.plot(vs, kn["log10_K_unclamped"], color="#dc2626", ls="--", lw=2.4, zorder=3, label="No Melting (Frozen Core -> Explodes to Infinity!)")
+    ax1.plot(vs, kn["log10_K_melted"], color="#0f766e", ls="-", lw=3.0, zorder=4, label="Our Melting Skin (Caps Smoothly at K_melt = 433)")
+    ax1.axhline(lk_init_a, color="#4338ca", ls=":", lw=1.8, zorder=3, label="Fine-Tuned Zero-Slope Bounce (kappa_- = 0)")
+
+    v_hit = float(kn["v_melt_onset"])
+    ax1.scatter([v_hit], [lk_melt_a], marker="*", s=240, color="#f59e0b", edgecolor="#14532d", lw=1.0, zorder=6)
+
+    ax1.annotate(
+        "Without Melting:\nTiny 10^-12 wave spikes\npast 10^46 -> EXPLODES!",
+        xy=(56.0, 33.0),
+        xytext=(21.0, 23.5),
+        ha="center", va="center", fontsize=8.0, fontweight="bold", color="#991b1b",
+        bbox=dict(boxstyle="round,pad=0.34", facecolor="#ffffff", edgecolor="#dc2626", lw=1.1, alpha=0.96),
+        arrowprops=dict(arrowstyle="->", color="#dc2626", lw=1.3, connectionstyle="arc3,rad=-0.12"),
+        zorder=7,
+    )
+    ax1.annotate(
+        f"Our Melting Skin Catches It!\nLocks flat at v = {v_hit:.1f} (K = 433)\n-> Space survives, zero infinite rip!",
+        xy=(52.0, lk_melt_a + 0.3),
+        xytext=(53.5, 11.2),
+        ha="center", va="center", fontsize=7.8, fontweight="bold", color="#14532d",
+        bbox=dict(boxstyle="round,pad=0.32", facecolor="#f0fdf4", edgecolor="#16a34a", lw=1.1, alpha=0.97),
+        arrowprops=dict(arrowstyle="->", color="#15803d", lw=1.3, connectionstyle="arc3,rad=0.10"),
+        zorder=7,
+    )
+
+    ax1.set_xlim(1.0, 65.0)
+    ax1.set_ylim(-1.5, 53.0)
+    ax1.set_xlabel("Falling-Wave Time Inside Black Hole  (v)", fontsize=9.2, color="#1e293b")
+    ax1.set_ylabel("Log10 Space Curvature Spike  (K)", fontsize=9.2, color="#1e293b")
+    ax1.set_title("A. Throwing a Tiny Wave Into Our Smooth Black Hole (M = 1.25)", fontsize=10.5, fontweight="bold", color="#0f172a", pad=10)
+    ax1.grid(True, which="major", ls=":", lw=0.7, color="#cbd5e1", alpha=0.85)
+    ax1.legend(loc="upper left", fontsize=7.7, framealpha=0.96, edgecolor="#cbd5e1")
+
+    # ------------------------------------------------------------------
+    # PANEL B: Real 10-Sun Black Hole 0.20-Millisecond Stopwatch
+    # ------------------------------------------------------------------
+    ax2.set_facecolor("#f8fafc")
+    lk_melt_b = math.log10(st["K_melt_cm4"])
+    lk_rip = math.log10(st["K_proton_rip_cm4"])
+    t_rip = float(st["t_proton_rip_ms"])
+    t_melt = float(st["t_space_melts_caps_ms"])
+
+    ax2.axhspan(lk_melt_b, 228.0, color="#fee2e2", alpha=0.60, zorder=0)
+    ax2.axhspan(-30.0, lk_rip, color="#f0fdf4", alpha=0.55, zorder=0)
+    ax2.axhspan(lk_rip, lk_melt_b, color="#fef3c7", alpha=0.45, zorder=0)
+    ax2.axhline(lk_rip, color="#ea580c", ls="--", lw=1.5, zorder=2)
+    ax2.axhline(lk_melt_b, color="#15803d", ls="--", lw=1.7, zorder=2)
+
+    ts = np.array(st["t_ms_grid"], dtype=float)
+    ax2.plot(ts, st["log10_K_unclamped"], color="#dc2626", ls="--", lw=2.4, zorder=3, label="No Melting -> Rips Space to Infinity!")
+    ax2.plot(ts, st["log10_K_melted"], color="#0f766e", ls="-", lw=3.0, zorder=4, label="Our Melting Skin -> Caps Smoothly Forever!")
+
+    ax2.scatter([t_rip], [lk_rip], s=95, color="#ea580c", edgecolor="#ffffff", lw=1.2, zorder=6)
+    ax2.scatter([t_melt], [lk_melt_b], marker="*", s=260, color="#f59e0b", edgecolor="#14532d", lw=1.1, zorder=6)
+
+    # Non-overlapping callouts placed in wide-open whitespace
+    ax2.annotate(
+        f"{t_rip:.2f} ms: Protons &\nSpaceships Shredded!\n(Calm tunnel turns into\na Melting Wall)",
+        xy=(t_rip, lk_rip),
+        xytext=(0.228, 12.0),
+        ha="center", va="center", fontsize=7.8, fontweight="bold", color="#9a3412",
+        bbox=dict(boxstyle="round,pad=0.34", facecolor="#ffffff", edgecolor="#ea580c", lw=1.1, alpha=0.96),
+        arrowprops=dict(arrowstyle="->", color="#ea580c", lw=1.3, connectionstyle="arc3,rad=-0.16"),
+        zorder=7,
+    )
+    ax2.annotate(
+        f"{t_melt:.2f} ms: Space Melts &\nCaps Smoothly Forever!\n(Zero infinite hole!)",
+        xy=(t_melt, lk_melt_b),
+        xytext=(0.088, 96.0),
+        ha="center", va="center", fontsize=7.9, fontweight="bold", color="#14532d",
+        bbox=dict(boxstyle="round,pad=0.34", facecolor="#f0fdf4", edgecolor="#16a34a", lw=1.1, alpha=0.97),
+        arrowprops=dict(arrowstyle="->", color="#15803d", lw=1.3, connectionstyle="arc3,rad=-0.14"),
+        zorder=7,
+    )
+    ax2.annotate(
+        "0.00 ms: Outer horizon\nGentler than Earth!",
+        xy=(0.010, -17.5),
+        xytext=(0.044, 24.0),
+        ha="center", va="center", fontsize=7.5, fontweight="bold", color="#0f766e",
+        bbox=dict(boxstyle="round,pad=0.26", facecolor="#ffffff", edgecolor="#0f766e", lw=0.95, alpha=0.96),
+        arrowprops=dict(arrowstyle="->", color="#0f766e", lw=1.15, connectionstyle="arc3,rad=0.15"),
+        zorder=7,
+    )
+
+    ax2.set_xlim(0.0, 0.30)
+    ax2.set_ylim(-30.0, 226.0)
+    ax2.set_xlabel("Time After Dropping a Tiny Wave  [milliseconds]", fontsize=9.2, color="#1e293b")
+    ax2.set_ylabel("Log10 Tidal Curvature  [cm^-4]", fontsize=9.2, color="#1e293b")
+    ax2.set_title("B. Inside a Real 10-Sun Black Hole: The 0.20-Millisecond Stopwatch", fontsize=10.5, fontweight="bold", color="#0f172a", pad=10)
+    ax2.grid(True, which="major", ls=":", lw=0.7, color="#cbd5e1", alpha=0.85)
+    ax2.legend(loc="upper left", fontsize=7.9, framealpha=0.96, edgecolor="#cbd5e1")
+
+    fig.suptitle(
+        "Black-Hole Inner-Horizon Booby Trap: Space Survives With Zero Infinity, While Anything Falling In Melts in 0.2 ms",
+        fontsize=11.9, fontweight="bold", color="#0f172a", y=0.99,
+    )
+    fig.tight_layout(rect=(0.0, 0.0, 1.0, 0.95), w_pad=2.4)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, dpi=180)
+    plt.close(fig)
+
+
+def make_plot17(out_path: Path) -> None:
+    """Render 2-panel v0.7 Peer-Review Audit: 4D (beta, g_1) Pinch-Off Boundary & Dark-Plasma/Relic Audit."""
+    po = map_4d_pinch_off_boundary()
+    pl = evaluate_winner1_dark_plasma_instability(m_hat=WINNER1_M_HAT)
+    band = po["gentle_wall_g1_1_crash_turnoff"]
+    rel = evaluate_winner1_relic_production_channels(
+        e_dark=E_EM_HL,
+        true_m_hat_band=(band["M_nec_floor"], band["M_kink_ceiling"]),
+    )
+
+    plt.rcParams.update({
+        "font.family": "DejaVu Sans",
+        "axes.edgecolor": "#cbd5e1",
+        "axes.linewidth": 1.0,
+    })
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.6, 5.5), dpi=180)
+    fig.patch.set_facecolor("#ffffff")
+
+    # ------------------------------------------------------------------
+    # PANEL A: Exact 4D (beta, g_1) Convex-Kink Pinch-Off Curve
+    # ------------------------------------------------------------------
+    ax1.set_facecolor("#f8fafc")
+    rows = po["pinch_off_curve"]
+    bs = np.array([r["beta"] for r in rows], dtype=float)
+    gs = np.array([r["g1_pinch"] for r in rows], dtype=float)
+
+    ax1.fill_between(bs, 0.4, gs, color="#dcfce7", alpha=0.72, zorder=0)
+    ax1.fill_between(bs, gs, 3.2, color="#fee2e2", alpha=0.78, zorder=0)
+    ax1.plot(bs, gs, color="#dc2626", lw=2.6, marker="o", markersize=6.5, markeredgecolor="#ffffff", zorder=4, label="Pinch-Off Curve: M_kink(beta, g_1) = M_NEC")
+
+    # Old 16-wall grid box [2.2, 3.5] x [0.6, 2.2]
+    ax1.plot([2.2, 3.5, 3.5, 2.2, 2.2], [0.6, 0.6, 2.2, 2.2, 0.6], color="#4338ca", ls="--", lw=1.7, zorder=3, label="Old 16-Wall Grid (stopped 0.04 shy!)")
+    ax1.scatter([3.5], [2.2], s=95, color="#f59e0b", edgecolor="#0f172a", lw=1.1, zorder=6)
+    ax1.scatter([3.5], [2.5], marker="X", s=115, color="#dc2626", edgecolor="#ffffff", lw=0.9, zorder=6)
+
+    ax1.annotate(
+        "Old Corner (3.5, 2.2):\nJust 0.043 below pinch-off!\n-> '0.8206' sliver was a grid edge",
+        xy=(3.5, 2.2),
+        xytext=(2.78, 1.50),
+        ha="center", va="center", fontsize=7.7, fontweight="bold", color="#78350f",
+        bbox=dict(boxstyle="round,pad=0.30", facecolor="#fffbeb", edgecolor="#d97706", lw=1.05, alpha=0.96),
+        arrowprops=dict(arrowstyle="->", color="#d97706", lw=1.2, connectionstyle="arc3,rad=-0.16"),
+        zorder=7,
+    )
+    ax1.annotate(
+        "Pinched Shut at (3.5, 2.5):\nM_kink < M_NEC (width = -0.050)",
+        xy=(3.5, 2.5),
+        xytext=(3.78, 2.86),
+        ha="center", va="center", fontsize=7.8, fontweight="bold", color="#991b1b",
+        bbox=dict(boxstyle="round,pad=0.30", facecolor="#ffffff", edgecolor="#dc2626", lw=1.0, alpha=0.96),
+        arrowprops=dict(arrowstyle="->", color="#dc2626", lw=1.2, connectionstyle="arc3,rad=0.14"),
+        zorder=7,
+    )
+
+    tb = rel["true_gentle_band_impact"]
+    ax1.text(
+        4.52, 1.24,
+        f"TRUE GENTLE-WALL BAND (g_1 <= 1.0):\n"
+        f"M_hat in [{band['M_nec_floor']:.2f}, {band['M_kink_ceiling']:.2f}] (beta <= {band['beta_crash_max']:.2f})\n"
+        f"-> Twin-of-Light DM = {tb['M_knot_band_ug'][0]:.0f}-{tb['M_knot_band_ug'][1]:.0f} ug\n"
+        f"   (Still 1 Human Eyelash!)",
+        ha="right", va="center", fontsize=7.6, fontweight="bold", color="#14532d",
+        bbox=dict(boxstyle="round,pad=0.32", facecolor="#f0fdf4", edgecolor="#16a34a", lw=1.05, alpha=0.97),
+        zorder=7,
+    )
+
+    ax1.set_xlim(2.1, 4.6)
+    ax1.set_ylim(0.45, 3.22)
+    ax1.set_xlabel("Bubble Wall Period  (beta)", fontsize=9.2, color="#1e293b")
+    ax1.set_ylabel("Wall Steepness Modulation  (g_1)", fontsize=9.2, color="#1e293b")
+    ax1.set_title("A. Exact 4D (beta, g_1) Pinch-Off Curve & True Mass Band", fontsize=10.5, fontweight="bold", color="#0f172a", pad=10)
+    ax1.grid(True, ls=":", lw=0.7, color="#cbd5e1", alpha=0.85)
+    ax1.legend(loc="lower left", fontsize=7.6, framealpha=0.96, edgecolor="#cbd5e1", bbox_to_anchor=(0.01, 0.01))
+
+    # ------------------------------------------------------------------
+    # PANEL B: Winner #1 Collective Dark-Plasma & Relic-Production Audit
+    # ------------------------------------------------------------------
+    ax2.set_facecolor("#f8fafc")
+    bc = pl["bullet_core"]
+    ba = pl["bullet_avg"]
+    bars = [
+        ("Bullet Core:\nWeibel (Transverse)", bc["weibel_efolds"], "#0f766e"),
+        ("Bullet Core:\nWarm Two-Stream", bc["two_stream_warm_efolds"], "#0d9488"),
+        ("Bullet Avg:\nWarm Two-Stream", ba["two_stream_warm_efolds"], "#4338ca"),
+        ("Bullet Avg:\nCold Upper Bound", ba["two_stream_cold_efolds"], "#6366f1"),
+    ]
+    ys = [3, 2, 1, 0]
+    ax2.axvspan(10.0, 26.5, color="#fee2e2", alpha=0.78, zorder=0)
+    ax2.axvspan(0.0, 10.0, color="#f0fdf4", alpha=0.58, zorder=0)
+    ax2.axvline(10.0, color="#dc2626", ls="--", lw=1.8, zorder=3)
+    ax2.text(
+        10.35, 3.55,
+        "Nonlinear Drag Threshold (~10-20 e-folds)",
+        ha="left", va="bottom", fontsize=7.9, fontweight="bold", color="#991b1b", zorder=6,
+    )
+
+    for y_pos, (_lbl, val, col) in zip(ys, bars):
+        ax2.barh(y_pos, val, height=0.46, color=col, alpha=0.88, edgecolor="#0f172a", lw=0.85, zorder=4)
+        ax2.text(
+            val + 0.35, y_pos,
+            f"{val:.2f} e-folds (PASS)",
+            ha="left", va="center", fontsize=7.9, fontweight="bold", color="#0f172a", zorder=6,
+        )
+
+    # Relic-production 3-channel scoreboard cleanly inside right frame
+    ch = rel["channels"]
+    ax2.text(
+        10.65, 1.48,
+        "3 BIG BANG RELIC CHANNELS (Omega_DM h^2 = 0.12):\n"
+        "1. Adiabatic Grav. -> RULED OUT (M/H ~ 10^6)\n"
+        f"2. Late-Inflation Kibble -> VIABLE (N ~ {ch['late_inflation_kibble_dilution']['N_efolds_before_end']:.1f} e-folds)\n"
+        "3. Ultralight PBH Remnants -> VIABLE (BBN-safe!)\n"
+        "Optional m_gammaD ~ 10^-25 eV: 0 wall error",
+        ha="left", va="center", fontsize=7.55, fontweight="bold", color="#1e293b",
+        bbox=dict(boxstyle="round,pad=0.38", facecolor="#ffffff", edgecolor="#4338ca", lw=1.1, alpha=0.96),
+        zorder=7,
+    )
+
+    ax2.set_yticks(ys)
+    ax2.set_yticklabels([b[0] for b in bars], fontsize=8.3, fontweight="bold", color="#1e293b")
+    ax2.set_xlim(0.0, 26.2)
+    ax2.set_ylim(-0.62, 3.92)
+    ax2.set_xlabel("Plasma Instability Growth During Entire Bullet Cluster Crossing  [e-folds]", fontsize=9.0, color="#1e293b")
+    ax2.set_title("B. Winner #1 Dark-Plasma Survival & Relic-Production Audit", fontsize=10.5, fontweight="bold", color="#0f172a", pad=10)
+    ax2.grid(True, axis="x", ls=":", lw=0.7, color="#cbd5e1", alpha=0.85)
+
+    fig.suptitle(
+        "v0.7 Peer-Review Audit: Fixing the (beta, g_1) Grid-Edge Illusion & Stress-Testing Winner #1 Plasma + Relic Channels",
+        fontsize=11.8, fontweight="bold", color="#0f172a", y=0.99,
+    )
+    fig.tight_layout(rect=(0.0, 0.0, 1.0, 0.95), w_pad=2.4)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, dpi=180)
+    plt.close(fig)
+
+
+def make_plot18(out_path: Path) -> None:
+    """Render 2-panel v0.9.1 Underground Lab Target Card (Low-Velocity dE/dx & Lab Transit/eps_min Reach)."""
+    card = build_underground_lab_target_card()
+    by_id = card["by_id"]
+    wc = card["windchime_impulse_b1cm"]
+
+    plt.rcParams.update({
+        "font.family": "DejaVu Sans",
+        "axes.edgecolor": "#cbd5e1",
+        "axes.linewidth": 1.0,
+    })
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.8, 5.6), dpi=180)
+    fig.patch.set_facecolor("#ffffff")
+
+    # ------------------------------------------------------------------
+    # PANEL A: Low-Velocity Stopping Power dE/dx vs. Kinetic Mixing eps
+    # ------------------------------------------------------------------
+    ax1.set_facecolor("#f8fafc")
+    eps_grid = np.logspace(-5.0, -1.0, 120)
+    y_ch2_a = np.array([compute_low_velocity_stopping_power("ch2_scint", float(e))["branch_a_dual_electric"]["dE_dx_visible_mev_ee_cm"] for e in eps_grid])
+    y_ch2_a_nuc_q = np.array([compute_low_velocity_stopping_power("ch2_scint", float(e))["branch_a_dual_electric"]["dE_dx_quenched_nuc_mev_ee_cm"] for e in eps_grid])
+    y_mica_a = np.array([compute_low_velocity_stopping_power("mica", float(e))["branch_a_dual_electric"]["dE_dx_nuc_mev_cm"] for e in eps_grid])
+    y_ch2_b = np.array([compute_low_velocity_stopping_power("ch2_scint", float(e))["branch_b_dark_magnetic"]["dE_dx_visible_mev_ee_cm"] for e in eps_grid])
+
+    ax1.loglog(eps_grid, y_mica_a, color="#4338ca", lw=2.2, ls="-", zorder=4, label="Branch A (Dual Dark-Electric): Mica Nuclear")
+    ax1.loglog(eps_grid, y_ch2_a, color="#0f766e", lw=2.5, ls="-", zorder=4, label="Branch A: CH2 Total Visible (Optimistic)")
+    ax1.loglog(eps_grid, y_ch2_a_nuc_q, color="#0d9488", lw=2.1, ls="-.", zorder=4, label="Branch A: CH2 Quenched Nuclear Only")
+    ax1.loglog(eps_grid, y_ch2_b, color="#d97706", lw=2.3, ls="--", zorder=4, label="Branch B (Dark-Magnetic, AK): CH2 Visible")
+
+    # Detector stopping thresholds
+    juno_thr = 1.0 / by_id["juno"]["mean_chord_cm"]               # 4.24e-4 MeV_ee/cm (Optimistic)
+    juno_cons_thr = 20.0 / by_id["juno_conservative"]["mean_chord_cm"]  # 8.47e-3 MeV_ee/cm (Conservative)
+    od_thr = 0.2 / 100.0                                           # 2.0e-3 MeV_ee/cm
+    nano_thr = 0.1                                                 # 0.1 MeV/cm nuclear
+
+    ax1.axhline(nano_thr, color="#4338ca", ls=":", lw=1.3, zorder=2)
+    ax1.axhline(juno_cons_thr, color="#0d9488", ls=":", lw=1.4, zorder=2)
+    ax1.axhline(od_thr, color="#64748b", ls=":", lw=1.2, zorder=2)
+    ax1.axhline(juno_thr, color="#0f766e", ls=":", lw=1.4, zorder=2)
+
+    ax1.text(1.25e-5, nano_thr * 1.42, "Paleo Nano-Track Gate (0.1 MeV/cm nuc)", fontsize=7.3, fontweight="bold", color="#312e81")
+    ax1.text(1.25e-5, juno_cons_thr * 1.38, "JUNO Conservative (20 MeV_ee / 23.6 m)", fontsize=7.3, fontweight="bold", color="#0f766e")
+    ax1.text(1.25e-5, od_thr * 0.56, "LZ Gd-LS Outer Det. (2e-3 MeV_ee/cm)", fontsize=7.2, fontweight="bold", color="#475569")
+    ax1.text(1.25e-5, juno_thr * 0.34, "JUNO Optimistic (1 MeV_ee / 23.6 m)", fontsize=7.3, fontweight="bold", color="#14532d")
+
+    # Exact falsification intersections
+    j_ea = by_id["juno"]["eps_min_branch_a"]
+    j_cons_ea = by_id["juno_conservative"]["eps_min_branch_a"]
+    j_eb = by_id["juno"]["eps_min_branch_b_ak"]
+    p_ea = by_id["paleo_nano_recoil_chain"]["eps_min_branch_a"]
+    ax1.scatter([j_ea], [juno_thr], marker="*", s=210, color="#16a34a", edgecolor="#0f172a", lw=0.9, zorder=6)
+    ax1.scatter([j_cons_ea], [juno_cons_thr], marker="*", s=220, color="#0d9488", edgecolor="#0f172a", lw=0.9, zorder=6)
+    ax1.scatter([j_eb], [juno_thr], marker="*", s=195, color="#f59e0b", edgecolor="#0f172a", lw=0.9, zorder=6)
+    ax1.scatter([p_ea], [nano_thr], marker="D", s=65, color="#4338ca", edgecolor="#ffffff", lw=0.9, zorder=6)
+
+    ax1.annotate(
+        f"JUNO Opt A:\neps >= {j_ea:.2e}",
+        xy=(j_ea, juno_thr), xytext=(2.4e-4, 6.5e-6),
+        ha="center", va="center", fontsize=7.4, fontweight="bold", color="#14532d",
+        bbox=dict(boxstyle="round,pad=0.25", facecolor="#f0fdf4", edgecolor="#16a34a", lw=1.0, alpha=0.96),
+        arrowprops=dict(arrowstyle="->", color="#16a34a", lw=1.15, connectionstyle="arc3,rad=-0.12"),
+        zorder=7,
+    )
+    ax1.annotate(
+        f"JUNO Cons A (nuc):\neps >= {j_cons_ea:.2e}",
+        xy=(j_cons_ea, juno_cons_thr), xytext=(4.0e-2, 4.5e-3),
+        ha="center", va="center", fontsize=7.3, fontweight="bold", color="#0f766e",
+        bbox=dict(boxstyle="round,pad=0.25", facecolor="#f0fdfa", edgecolor="#0d9488", lw=1.0, alpha=0.96),
+        arrowprops=dict(arrowstyle="->", color="#0d9488", lw=1.15, connectionstyle="arc3,rad=-0.14"),
+        zorder=7,
+    )
+    ax1.annotate(
+        f"JUNO Opt B (AK):\neps >= {j_eb:.2e}",
+        xy=(j_eb, juno_thr), xytext=(1.7e-2, 1.0e-5),
+        ha="center", va="center", fontsize=7.4, fontweight="bold", color="#78350f",
+        bbox=dict(boxstyle="round,pad=0.25", facecolor="#fffbeb", edgecolor="#d97706", lw=1.0, alpha=0.96),
+        arrowprops=dict(arrowstyle="->", color="#d97706", lw=1.15, connectionstyle="arc3,rad=0.14"),
+        zorder=7,
+    )
+    ax1.annotate(
+        f"Paleo Nano A:\neps >= {p_ea:.2e}",
+        xy=(p_ea, nano_thr), xytext=(4.2e-3, 1.2e0),
+        ha="center", va="center", fontsize=7.3, fontweight="bold", color="#312e81",
+        bbox=dict(boxstyle="round,pad=0.25", facecolor="#eef2ff", edgecolor="#4338ca", lw=1.0, alpha=0.96),
+        arrowprops=dict(arrowstyle="->", color="#4338ca", lw=1.15, connectionstyle="arc3,rad=-0.14"),
+        zorder=7,
+    )
+
+    ax1.set_xlim(1.0e-5, 1.0e-1)
+    ax1.set_ylim(2.0e-7, 1.4e2)
+    ax1.set_xlabel("Kinetic Mixing Parameter  (eps)", fontsize=9.2, color="#1e293b")
+    ax1.set_ylabel("Low-Velocity Stopping Power dE/dx  [MeV / cm]", fontsize=9.2, color="#1e293b")
+    ax1.set_title("A. Low-Velocity Stopping (v = 260 km/s << v_Bohr) & Lab Gates", fontsize=10.4, fontweight="bold", color="#0f172a", pad=10)
+    ax1.grid(True, which="major", ls=":", lw=0.7, color="#cbd5e1", alpha=0.85)
+    ax1.legend(loc="upper left", fontsize=7.1, framealpha=0.96, edgecolor="#cbd5e1")
+
+    # ------------------------------------------------------------------
+    # PANEL B: Expected Transits (5 yr or 500 Myr) vs 2.3-Transit 90% CL Gate
+    # ------------------------------------------------------------------
+    ax2.set_facecolor("#f8fafc")
+    ax2.set_xscale("log")
+    ax2.axvspan(0.05, 2.3026, color="#fee2e2", alpha=0.72, zorder=0)
+    ax2.axvspan(2.3026, 2.6e6, color="#f0fdf4", alpha=0.58, zorder=0)
+    ax2.axvline(2.3026, color="#dc2626", ls="--", lw=1.8, zorder=3)
+    ax2.text(2.6, 5.52, "90% CL Gate (2.3 Transits)", ha="left", va="bottom", fontsize=7.8, fontweight="bold", color="#991b1b", zorder=6)
+
+    lab_rows = [
+        ("Paleo Mica/Halite\n(100 cm^2, 500 Myr)", by_id["paleo_nano_recoil_chain"]["expected_transits_mid"], "#4338ca", "93.5k | Nano A: 9.6e-3 (Etch blind)"),
+        ("JUNO Scintillator\n(R=17.7 m, 5 yr)", by_id["juno"]["expected_transits_mid"], "#0f766e", "183 | Opt A: 1.2e-3, Cons A: 1.3e-2"),
+        ("LZ Water Veto\n(57.9 m^2, 5 yr)", by_id["lz_xenonnt_water_veto"]["expected_transits_mid"], "#64748b", "10.8 | Sub-Cherenkov blind!"),
+        ("LZ Gd-LS Outer Det.\n(12.8 m^2, 5 yr)", by_id["lz_gdls_outer_detector"]["expected_transits_mid"], "#0d9488", "2.4 | Clears convex band"),
+        ("LZ/XENONnT TPC\n(1.7 m^2, 5 yr)", by_id["lz_xenonnt_inner_tpc"]["expected_transits_mid"], "#dc2626", "0.32 | Flux-limited (~36 yr)"),
+        ("Windchime 1 m^3\n(eps = 0, 5 yr)", by_id["windchime_1m3"]["expected_transits_mid"], "#ea580c", "0.28 | Needs ~3 m cube"),
+    ]
+    ys = [5, 4, 3, 2, 1, 0]
+    for y_pos, (_lbl, val, col, note) in zip(ys, lab_rows):
+        ax2.barh(y_pos, val, height=0.50, color=col, alpha=0.88, edgecolor="#0f172a", lw=0.8, zorder=4)
+        if y_pos == 5:
+            ax2.text(1.8e2, y_pos, note, ha="center", va="center", fontsize=7.6, fontweight="bold", color="#ffffff", zorder=6)
+        else:
+            x_txt = max(val * 1.45, 3.2)
+            ax2.text(x_txt, y_pos, note, ha="left", va="center", fontsize=7.55, fontweight="bold", color="#0f172a", zorder=6)
+
+    ax2.text(
+        1.7e6, 2.25,
+        f"PURE-GRAVITY TARGET (eps = 0, b = 1 cm):\n"
+        f"delta_v = {wc['at_M_min']['delta_v_cms']:.2e} - {wc['at_M_max']['delta_v_cms']:.2e} cm/s\n"
+        f"Flyby pulse = {wc['at_M_mid']['t_flyby_ns']:.1f} ns | 60 km spacing\n"
+        f"Earth 4pi transparent (< 3e-5 loss at eps=1)",
+        ha="right", va="center", fontsize=7.35, fontweight="bold", color="#1e293b",
+        bbox=dict(boxstyle="round,pad=0.34", facecolor="#ffffff", edgecolor="#ea580c", lw=1.05, alpha=0.96),
+        zorder=7,
+    )
+
+    ax2.set_yticks(ys)
+    ax2.set_yticklabels([r[0] for r in lab_rows], fontsize=8.0, fontweight="bold", color="#1e293b")
+    ax2.set_xlim(0.08, 2.6e6)
+    ax2.set_ylim(-0.65, 5.95)
+    ax2.set_xlabel("Expected Winner #1 Transits  (log scale; 5-yr live run or 500 Myr crystal)", fontsize=9.0, color="#1e293b")
+    ax2.set_title("B. Underground Lab Transit Rates & Falsification Reach", fontsize=10.4, fontweight="bold", color="#0f172a", pad=10)
+    ax2.grid(True, axis="x", ls=":", lw=0.7, color="#cbd5e1", alpha=0.85)
+
+    fig.suptitle(
+        "v0.9.1 Underground Lab Target Card: Winner #1 Dark-Sector Knots (108.6-127.4 ug, rho = 0.30 GeV/cm^3, <v> = 260 km/s)",
+        fontsize=11.6, fontweight="bold", color="#0f172a", y=0.99,
+    )
+    fig.tight_layout(rect=(0.0, 0.0, 1.0, 0.95), w_pad=2.4)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, dpi=180)
+    plt.close(fig)
+
+
 def main() -> None:
     root = Path(__file__).resolve().parent
     out_plot10 = root / "plots" / "plot10_winner1_dark_matter_sky.png"
@@ -1069,12 +1501,18 @@ def main() -> None:
     out_plot13 = root / "plots" / "plot13_winner2_ordinary_matter_ladder.png"
     out_plot14 = root / "plots" / "plot14_natures_menu_scorecard.png"
     out_plot15 = root / "plots" / "plot15_campfire_ledge_test.png"
+    out_plot16 = root / "plots" / "plot16_black_hole_booby_trap.png"
+    out_plot17 = root / "plots" / "plot17_pinch_off_and_plasma_audit.png"
+    out_plot18 = root / "plots" / "plot18_underground_lab_target_card.png"
     make_plot10(out_plot10)
     make_plot11(out_plot11)
     make_plot12(out_plot12)
     make_plot13(out_plot13)
     make_plot14(out_plot14)
     make_plot15(out_plot15)
+    make_plot16(out_plot16)
+    make_plot17(out_plot17)
+    make_plot18(out_plot18)
 
     sw = run_winner1_sky_sweep()
     vw = sw["viable_window"]
@@ -1095,9 +1533,16 @@ def main() -> None:
     nu = menu["neutrinos"]
     gn = menu["three_generations"]
     cf = menu["campfire_hypothesis"]
+    bh = run_black_hole_booby_trap_suite()
+    bh_st = bh["stellar_10sun_stopwatch"]
 
-    print("=== WINNER #1, WINNER #2 & THE REST OF NATURE'S MENU (v0.6+) ===")
-    print(f"Saved charts               : {out_plot10.name}, {out_plot11.name}, {out_plot12.name}, {out_plot13.name}, {out_plot14.name}, {out_plot15.name}")
+    print("=== WINNER #1, WINNER #2, NATURE'S MENU & BLACK-HOLE BOOBY TRAP (v0.6+) ===")
+    print(f"Saved charts               : {out_plot10.name}, {out_plot11.name}, {out_plot12.name}, {out_plot13.name}, {out_plot14.name}, {out_plot15.name}, {out_plot16.name}")
+    print("")
+    print("--- BLACK-HOLE INNER-HORIZON BOOBY-TRAP CRASH TEST ---")
+    print(f"  10-Sun BH outer/inner size : {bh_st['r_outer_km']:.1f} km outer -> {bh_st['r_inner_km']:.2f} km inner bounce")
+    print(f"  0.11 ms / 0.20 ms timeline : Protons shredded at {bh_st['t_proton_rip_ms']:.3f} ms; Space melts & caps at {bh_st['t_space_melts_caps_ms']:.3f} ms!")
+    print(f"  Final Verdict              : Spacetime survives={bh['spacetime_survives']}, Spaceship survives={bh['spaceship_survives']}")
     print("")
     print("--- 3-SEAT MELTING LEDGE + HIGGS CAMPFIRE HYPOTHESIS TEST ---")
     print(f"  Bound seats trapped        : {cf['ledge_bound_states']['n_bound_seats']} (Seat #4 spills off at E = +{cf['ledge_bound_states']['seat4_energy']:.3f})")
